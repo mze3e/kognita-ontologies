@@ -1,1 +1,41 @@
 # kognita-ontologies
+
+Ontology packs for [Kognos](https://github.com/mze3e/kognos), generated from the OWL and SHACL sources in [Kognita](https://github.com/mze3e/kognita/tree/main/docs/ontology/pwm). Not yet published to PyPI.
+
+| Pack | Covers |
+|---|---|
+| `kognita-agov-ontology` | Agent and AI governance: authority, evidence, gateways, lifecycle, assurance |
+| `kognita-pwm-full-ontology` | All of the above, plus private wealth management |
+
+Kognos keeps its own small `kognita-pwm-ontology` as the default. Installing this package changes nothing until you name a pack:
+
+```sh
+pip install -e .          # from a checkout of this repository
+kognos validate --pack kognita-agov-ontology ...
+```
+
+## What a pack is, and is not
+
+A pack checks the shape of a note: its class, properties, code values, relation endpoints and classification floor. **It is not a control.** Many PWM rules cannot be expressed in a pack, including its SPARQL constraints, relation cardinality and comparisons between values. A note that passes may still break them. Run the SHACL shapes for those rules, and enforce controls in Kognita.
+
+Every rule a pack leaves out is listed in [`tools/not_carried.json`](tools/not_carried.json). The build fails when that list changes, until someone reviews the change and accepts it.
+
+The `agov` pack has no wealth classes, so it rejects links into wealth data, such as `aboutClient` or `withClient`. Use the full pack for data that has them.
+
+Wealth classes have a `confidential` classification floor and governance classes `internal`, set in [`tools/packs.json`](tools/packs.json). PWM itself does not set floors.
+
+## Rebuilding
+
+The sources stay in Kognita for now. With a checkout of it:
+
+```sh
+pip install -e '.[build,test]'
+python tools/convert.py ../kognita            # add --accept after reviewing a changed list
+KOGNITA_CHECKOUT=../kognita python -m pytest  # also needs Kognos installed
+```
+
+Each pack records the source commit it was built from.
+
+## Other ontologies
+
+Kognos also loads a pack from a plain JSON file, and from any installed package that registers a `kognos.ontology_packs` entry point. A JSON file is only data. Installing a package runs its code, so install packs only from sources you trust.
