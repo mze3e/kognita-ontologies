@@ -1,0 +1,32 @@
+@prefix lib: <https://example.org/library#> .
+@prefix arc: <https://example.org/archive#> .
+@prefix ext: <https://example.org/elsewhere#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/library> a owl:Ontology ; owl:versionInfo "2.1" .
+
+# A class that is also a node shape targets its own instances and its subclasses'.
+lib:Item a owl:Class, sh:NodeShape ;
+    rdfs:subClassOf ext:Thing ;
+    sh:property [ sh:path lib:shelfMark ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path ext:colour ; sh:minCount 1 ] .
+lib:Book a rdfs:Class ; rdfs:subClassOf lib:Item .
+lib:Member a owl:Class .
+# The same local name in two namespaces.
+arc:Item a owl:Class .
+
+lib:shelfMark a owl:DatatypeProperty ; rdfs:domain lib:Item ; rdfs:range xsd:string .
+lib:pages a rdf:Property ; rdfs:domain lib:Book ; rdfs:range xsd:integer .
+lib:borrowedBy a rdf:Property ; rdfs:domain lib:Item ; rdfs:range lib:Member .
+lib:mystery a rdf:Property .
+lib:note a owl:DatatypeProperty ; rdfs:domain lib:Book, lib:Member .
+lib:origin a owl:DatatypeProperty ; rdfs:domain ext:Place .
+
+ext:Thing rdfs:subClassOf ext:Anything .
+[] a owl:Class ; rdfs:subClassOf lib:Member .
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual lib:someone ; owl:assertionProperty lib:borrowedBy ; owl:targetIndividual lib:something .

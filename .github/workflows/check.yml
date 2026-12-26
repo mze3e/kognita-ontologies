@@ -19,6 +19,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e '.[build,test]' -e ../kognos
+      - name: Fetch Brick, a public building ontology the converter is tested on
+        run: |
+          pip download -q --no-deps brickschema==0.9.0 -d ../brick-wheel
+          echo "c2f56d581510602668e3d85e89b01d3ba16efc7b50afd288441c0eb7fbef16f6  $(ls ../brick-wheel/*.whl)" | sha256sum -c
+          mkdir -p ../brick
+          unzip -p ../brick-wheel/*.whl brickschema/ontologies/1.4/Brick.ttl > ../brick/Brick.ttl
       - run: python -m pytest -q
         env:
           KOGNITA_CHECKOUT: ../kognita
+          BRICK_DIR: ../brick

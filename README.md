@@ -40,6 +40,35 @@ KOGNITA_CHECKOUT=../kognita python -m pytest  # also needs Kognos installed
 
 Each pack records the source commit it was built from.
 
-## Other ontologies
+## Converting another ontology
+
+`tools/convert.py` also builds a pack from any OWL or SHACL source in Turtle. You describe the source in a JSON file: its files, its main namespace, any other namespaces to include, and which packs to build. [`tools/examples/brick.json`](tools/examples/brick.json) does this for [Brick](https://brickschema.org), a public ontology of buildings (BSD-3-Clause, not included here):
+
+```sh
+pip install -e '.[build]'
+python tools/convert.py /path/to/brick-files --config tools/examples/brick.json --out build
+kognos validate --pack build/kognita-brick-ontology.json ...
+```
+
+- A term of the main namespace keeps its local name. A term of another listed namespace is written `prefix.name`. If two terms would share a name, the build stops.
+- Terms in modules are grouped by the files named in `module_files`. Without it, each namespace is a group, `main` or its prefix.
+- What the pack leaves out is written to `not_carried.json` in the output folder. Read it before relying on the pack. Once it is there, a changed list stops the build until you pass `--accept`.
+- The pack records the SHA-256 of each file read.
+- A pack name must have the form `kognita-<domain>-ontology`, because Kognos accepts no other yet.
+
+### OWL restrictions
+
+A restriction stated on a class, as a superclass or an equivalent class, also applies to its subclasses.
+
+- On a value, the type and the minimum and maximum count are checked. `owl:someValuesFrom` checks only that a value is there.
+- On a link, nothing is counted or typed for each class, because Kognos checks one link at a time. Each such rule is listed.
+- A choice (`owl:unionOf`) is listed, not checked.
+- A minimum count is not checked on a property that has subproperties, because a value of one would count in OWL.
+
+Set `"links_only_as_restricted": true` when the source means its restrictions as the complete list of where a link is used, as FHIR does. A link with no `rdfs:domain` or `rdfs:range` is then accepted only from the classes that restrict it, to the targets any of them allows, choices included. It stays open when a choice says only that some value is of a class, or when a use of it is written in a way that is not read. This is stricter than OWL, so it is off unless you set it.
+
+A large ontology makes a large pack. Brick 1.4 gives 1,507 classes and a 9 MB file, takes a few minutes to build, and takes about 0.5 s for each entity checked.
+
+## Other packs
 
 Kognos also loads a pack from a plain JSON file, and from any installed package that registers a `kognos.ontology_packs` entry point. A JSON file is only data. Installing a package runs its code, so install packs only from sources you trust.

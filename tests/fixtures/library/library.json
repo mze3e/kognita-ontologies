@@ -1,0 +1,7 @@
+{
+ "layout": {"graph": ["library.ttl"], "shapes": ["library.ttl"],
+            "namespace": "https://example.org/library#",
+            "other_namespaces": {"arc": "https://example.org/archive#"}},
+ "packs": {"kognita-library-ontology": {"modules": ["main", "arc"]}},
+ "classification_floors": {"default": "internal", "arc": "confidential"}
+}
