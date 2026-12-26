@@ -26,6 +26,8 @@ The `agov` pack has no wealth classes, so it rejects links into wealth data, suc
 
 Wealth classes have a `confidential` classification floor and governance classes `internal`, set in [`tools/packs.json`](tools/packs.json). PWM itself does not set floors.
 
+A [proposal](docs/domain-packages.md) covers adding Kognita control packs to this package. It is not built.
+
 ## Rebuilding
 
 The sources stay in Kognita for now. With a checkout of it:
