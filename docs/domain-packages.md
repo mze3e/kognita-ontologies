@@ -7,7 +7,7 @@
 Installing one package should let both tools find a domain, such as agent governance or private wealth. This proposal recommends:
 
 1. **One package, two parts per domain.** An ontology pack tells Kognos what the records are. A control pack tells Kognita what to refuse, escalate or send for approval.
-2. **Installing only makes a domain available.** A named person activates it, against an exact content hash.
+2. **Installing only makes a domain available.** Authenticated people activate it, against an exact content hash.
 3. **Fix how Kognita combines packs first.** Today, loading a second pack can weaken the first (see below).
 4. **Make both tools work for any regulated industry**, and prove it with a small healthcare domain before claiming it.
 
@@ -19,7 +19,11 @@ kognita packs show <pack>                      # version, hash, rules, facts it 
 kognita packs load <pack> --expect <sha256> --by <person>
 ```
 
-`--expect` and `--by` are new on `load`. Kognos gets a matching step that records the chosen ontology pack and its hash in the vault.
+`--expect` and `--by` are new on `load`. The hash is Kognita's existing `content_hash`, which covers `pack.toml` as well as the policy files, computed over the same bytes that are loaded and recorded in evidence. (The `source_hash` recorded today does not cover `pack.toml`.) `--by` must be an authenticated person: a typed name is not enough, because anyone with a shell, including an agent, could type one. How to authenticate is decision 5.
+
+**The rule applies to every path that writes policy,** or it is not a control. That includes `kognita policy load`, `packs load --overlay` and `serve --pack`. Today, `policy load` of a directory closes every rule outside it, and an overlay can replace any of a pack's rules while the output still names the original pack. Turning a pack off needs at least the approval that removing its rules needs.
+
+Kognos gets a matching step that records the chosen ontology pack and its hash in the vault.
 
 Kognita and Kognos still do not depend on each other. Each reads only its own part, and either works alone.
 
@@ -43,10 +47,12 @@ These are current behaviours, not consequences of this proposal. The six packs t
 | Rule names are shared by all packs | A second pack with a rule named `mandate` replaced the private-banking `mandate` rule. The load succeeded, and evidence recorded only "modified". | A rule belongs to its pack. A name clash stops the load. |
 | Loading a new version keeps rules that it dropped | Old rules stay in force and nobody is told. | Show removed rules, and close them only as part of the approved activation. |
 | Every loaded rule applies to every request | The private-banking `mandate` rule would refuse an unrelated payment, because the payment has no mandate. | Each pack declares its scope (see decision 2). |
-| A denylist passes when its fact is missing | If the location is unknown, the blocked-locations rule passes. | A pack declares the facts it needs. A missing fact escalates. |
+| A denylist passes when its fact is missing | If the location is unknown, the blocked-locations rule passes. | A pack declares the facts it needs. A missing fact escalates where the rule would pass today. Rules that already refuse still refuse. |
 | `packs load` needs no hash and records no person | The evidence names the command, not who ran it. | Require `--expect` and `--by` for installed packs. |
+| Adding a rule can switch off a safe default | Unverified and blocked claims reach nobody by default. Once any content policy sets `validator_audiences`, that rule's list replaces the default, and could let them reach a client. | A pack's list may only narrow the built-in one. |
+| Client communication is refused when no content, jurisdiction or disclosure rule is in force | Adding a permissive rule removes the refusal. | The same principle: a rule's presence is not enough, and activation shows what it changes. |
 
-A new rule on its own can only make decisions stricter, because DENY outranks everything and no rule can grant permission. The danger is **replacing or removing** a rule, which is why the first two rows matter most.
+So **a new pack can loosen decisions, not only tighten them**, even with new rule names. DENY outranks every other result, but some engine code behaves differently once a rule exists. Activation must therefore show the effect of added rules as well as replaced and removed ones.
 
 ## Control pack format
 
@@ -69,7 +75,9 @@ mandate = ["Mandate", "InvestmentRestriction"]
 
 - **Data only.** A pack contains no code. If it uses a rule type Kognita does not know, the load is refused, as it is today. New rule types are added to Kognita and reviewed there.
 - **Finding packs.** The package registers its control packs under a new `kognita.control_packs` entry point. Kognita reads the files without importing the package.
-- **Facts stay with the deployment.** A pack says it needs `within_mandate`. It cannot say where a bank stores it.
+- **Facts stay with the deployment.** A pack says it needs `within_mandate`. It cannot say where a bank stores it, and it cannot supply the value. Today `pack.toml` accepts `[clients]` and `[products]` tables that Kognita uses as facts. Those are test data, and must be refused in an installed pack.
+- **Undeclared facts stop the load.** If a rule reads a fact that `[facts]` does not list, the pack is refused.
+- **Names do not collide.** Two installed packages that offer a control pack of the same name are refused, and so is a user directory that would hide an installed pack.
 
 ## Seeing which rules have no control
 
@@ -98,8 +106,9 @@ Some banking ideas are written into Kognita's engine today:
 - Recommendations to a client need a suitability check and a relationship manager (`communication.py`).
 - Audiences for claims are fixed as `rm` and `client` (`claims.py`, `verification.py`).
 - Delegated authority is tied to a `client` (`authority.py`).
+- Client, product, mandate and relationship-manager facts are built into the pack loader (`packs/catalog.py`), and there is a contact-frequency rule type (`rules.py`).
 
-These become settings that a pack supplies, moved one at a time, with private banking as the first pack and no change to its decisions. **Moving a check into a pack must not make it optional.** A use case names the domain it needs, and Kognita refuses its requests while that domain's pack is not active.
+These become settings that a pack supplies, moved one at a time, with private banking as the first pack and no change to its decisions. **Moving a check into a pack must not make it optional.** A use case names the domain it needs, and Kognita refuses its requests while that domain's pack is not active. An existing deployment has no domain declared, so the engine keeps its own check until one is. No upgrade may remove a check silently.
 
 ## Importing other ontologies
 
@@ -139,8 +148,8 @@ Each is a separate reviewed change. Releases stay with the owner.
 1. **Kognita:** rules belong to their pack, name clashes stop the load, and dropped rules are shown.
 2. **Converter:** accept any OWL or SHACL source, tested on a public ontology that is not about banking.
 3. **Kognos:** accept other pack names, reject duplicates, and pin the ontology pack in the vault.
-4. **Kognita:** pack scope and declared facts.
-5. **Kognita:** find installed packs, and require a hash and a named person to load them.
+4. **Kognita:** pack scope, declared facts, and safe defaults that a pack can only narrow.
+5. **Kognita:** find installed packs, and require a hash and an authenticated person on every path that writes policy.
 6. **Kognita:** move the banking ideas out of the engine, one at a time.
 7. **This repository:** add the private-banking control pack with `[covers]`, and the coverage report.
 8. **Healthcare proof:** a small ontology pack and control pack.
@@ -149,7 +158,8 @@ Step 1 is worth doing even if the rest is not approved.
 
 ## Decisions needed
 
-1. **Does activation need one person or two?** Recommended: one to activate a new pack, and two when an update removes or replaces a rule.
-2. **What sets a pack's scope?** Recommended: the registered use case. The purpose on a request is supplied by the caller, so an agent could avoid a pack by naming a different purpose. A use case with no declared domain should get every active pack, so a gap makes decisions stricter.
+1. **Does activation need one person or two?** Recommended: two, unless Kognita can show that the change only tightens decisions. An added rule can loosen them, so "new pack" is not by itself a safe case.
+2. **What sets a pack's scope?** Recommended: the agent's registration or its authenticated client configuration. It cannot be the purpose on the request or the use case, which Kognita looks up by that same purpose: a caller with two use cases could pick the one without the strict pack. Where no domain is declared, every active pack applies, and client-facing work is refused if there is none.
 3. **Where does the private-banking pack live?** Recommended: keep the copy in Kognita until this package is released, then move it once. Two live copies would drift apart.
 4. **Should there be an agent governance control pack?** Recommended: not yet. Kognita already enforces much of that domain in code, so run the coverage report first and write rules only for real gaps.
+5. **How is the approver authenticated?** Recommended: reuse Kognita's existing approval identities rather than add a new login, after checking that an agent cannot act as one.
