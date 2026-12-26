@@ -5,6 +5,9 @@ listed in not_carried.json, and the build fails when that list changes until the
 change is accepted with --accept.
 
     python tools/convert.py /path/to/kognita [--accept] [--check]
+    python tools/convert.py /path/to/files --config domain.json --out build
+
+The config names the source files, the namespaces and the packs.
 """
 import argparse
 import hashlib
@@ -34,23 +37,55 @@ NODE_HANDLED = {SH.targetClass, SH.property, SH.message, SH.severity, SH.deactiv
 
 
 class Source:
+    """The graphs of one domain, and the names and group each of its terms gets in a pack.
+
+    A term of the main namespace keeps its local name. A term of another listed
+    namespace is written prefix.name. Any other term is external. Its group is
+    the module file that declares it, or its prefix when there are no modules.
+    """
+
     def __init__(self, folder, config):
-        self.ns = None
-        head_file = folder / "src" / "00-header.ttl"
-        prefixes = "".join(line for line in head_file.read_text().splitlines(True) if line.startswith("@prefix"))
-        self.graph = Graph().parse(folder / "pwm.ttl")
-        self.shapes = Graph().parse(folder / "pwm-shapes.ttl")
-        self.ns = str(dict(self.graph.namespaces())["pwm"])
+        layout = config["layout"]
+        head = ""
+        if "prefix_file" in layout:
+            head = "".join(line for line in (folder / layout["prefix_file"]).read_text().splitlines(True)
+                           if line.startswith("@prefix"))
+        self.files = sorted(set(layout["graph"]) | set(layout["shapes"]))
+        self.graph, self.shapes = Graph(), Graph()
+        for target, names in ((self.graph, layout["graph"]), (self.shapes, layout["shapes"])):
+            for name in names:
+                target.parse(folder / name, format="turtle")
+        main = layout.get("namespace") or str(dict(self.graph.namespaces())[layout["namespace_prefix"]])
+        spaces = [("", main), *layout.get("other_namespaces", {}).items()]
+        self.spaces = sorted(spaces, key=lambda item: -len(item[1]))  # The longest match wins.
         self.module = {}
-        for name in sorted({m for pack in config["packs"].values() for m in pack["modules"]}):
-            text = (folder / "src" / f"{name}.ttl").read_text()
-            if name == "00-header":
-                text = "".join(line for line in text.splitlines(True) if not line.startswith("@prefix"))
-            for subject in Graph().parse(data=prefixes + text, format="turtle").subjects(RDF.type, None):
-                self.module.setdefault(subject, name)
+        if "module_files" in layout:
+            for name in sorted({m for pack in config["packs"].values() for m in pack["modules"]}):
+                text = (folder / layout["module_files"].format(name)).read_text()
+                if layout.get("prefix_file") == layout["module_files"].format(name):
+                    text = "".join(line for line in text.splitlines(True) if not line.startswith("@prefix"))
+                for subject in Graph().parse(data=head + text, format="turtle").subjects(RDF.type, None):
+                    self.module.setdefault(subject, name)
+        else:
+            for subject in self.graph.subjects(RDF.type, None):
+                for prefix, space in self.spaces:
+                    if str(subject).startswith(space):
+                        self.module.setdefault(subject, prefix or "main")
+                        break
 
     def local(self, term):
-        return str(term)[len(self.ns):] if str(term).startswith(self.ns) else None
+        for prefix, space in self.spaces:
+            if str(term).startswith(space):
+                rest = str(term)[len(space):]
+                return f"{prefix}.{rest}" if prefix else rest
+        return None
+
+    def version(self):
+        for ontology in sorted(self.graph.subjects(RDF.type, OWL.Ontology), key=str):
+            value = self.graph.value(ontology, OWL.versionInfo)
+            if value is not None:
+                return str(value)
+        return str(next(self.graph.objects(None, OWL.versionInfo), ""))
 
     def members(self, node):
         """The named classes of a domain or range, which may be a union."""
@@ -90,7 +125,8 @@ AXIOMS_HANDLED = {RDFS.label, RDFS.comment, RDFS.isDefinedBy, RDFS.seeAlso, RDFS
 
 def build(source, config):
     g, s = source.graph, source.shapes
-    classes = {c for c in g.subjects(RDF.type, OWL.Class)
+    class_types = (OWL.Class, RDFS.Class)
+    classes = {c for kind in class_types for c in g.subjects(RDF.type, kind)
                if source.local(c) and c in source.module and not source.deprecated(c)}
 
     def ancestors(cls):
@@ -109,6 +145,50 @@ def build(source, config):
         for p in g.subjects(RDF.type, kind):
             if source.local(p) and p in source.module and not source.deprecated(p):
                 properties[p] = kind
+    unkinded = set()  # rdf:Property terms whose range does not say whether they hold a value or a link
+    for p in g.subjects(RDF.type, RDF.Property):
+        if source.local(p) and p in source.module and p not in properties and not source.deprecated(p):
+            ranged = g.value(p, RDFS.range)
+            if ranged is not None and str(ranged).startswith(str(XSD)):
+                properties[p] = OWL.DatatypeProperty
+            elif ranged in classes:
+                properties[p] = OWL.ObjectProperty
+            else:
+                unkinded.add(p)
+
+    for terms in (classes, set(properties)):
+        by_name = {}
+        for term in terms:
+            by_name.setdefault(source.local(term), []).append(str(term))
+        clashes = sorted(f"{name}: {', '.join(sorted(iris))}" for name, iris in by_name.items() if len(iris) > 1)
+        if clashes:
+            raise ValueError("Two terms would share a name in the pack: " + "; ".join(clashes))
+
+    def targets_of(shape):
+        """sh:targetClass, and the class itself when a node shape is also a class."""
+        found = list(s.objects(shape, SH.targetClass))
+        if (shape, RDF.type, SH.NodeShape) in s and any(
+                (shape, RDF.type, kind) in graph for kind in class_types for graph in (s, g)):
+            found.append(shape)
+        return found
+
+    def short_hash(values):
+        return hashlib.sha256("\n".join(sorted(values)).encode()).hexdigest()[:12]
+
+    # Axioms whose subject is not a term of this source belong to no module, so every pack lists them.
+    elsewhere = set()
+    for subject, predicate, value in g:
+        if not str(predicate).startswith((str(OWL), str(RDFS))) or predicate in AXIOMS_HANDLED:
+            continue
+        if isinstance(subject, BNode):
+            general_axiom = predicate in (RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith) \
+                and next(g.subjects(None, subject), None) is None
+            if general_axiom:
+                elsewhere.add(f"unnamed class {predicate.rsplit('#', 1)[-1]} {source.describe(g, value)}")
+        elif source.local(subject) is None and (subject, RDF.type, OWL.Ontology) not in g:
+            elsewhere.add(f"{subject} {predicate.rsplit('#', 1)[-1]} {source.describe(g, value)}")
+    for node in g.subjects(RDF.type, OWL.NegativePropertyAssertion):
+        elsewhere.add(f"negative property assertion {source.describe(g, node)}")
 
     def active(node):
         return str(s.value(node, SH.deactivated)) != "true"
@@ -171,6 +251,17 @@ def build(source, config):
 
         for c in names:
             axioms(c)
+        outside = {f"{source.local(c)} {parent}" for c in names for parent in g.objects(c, RDFS.subClassOf)
+                   if not isinstance(parent, BNode) and parent != OWL.Thing and parent not in names}
+        if outside:
+            note(pack_name, "superclasses", f"{len(outside)} links to classes outside this pack are not followed "
+                                            f"[{short_hash(outside)}]")
+        if elsewhere:
+            note(pack_name, "axioms", f"{len(elsewhere)} on external terms, unnamed classes or negative assertions "
+                                      f"not carried [{short_hash(elsewhere)}]")
+        for p in unkinded:
+            if source.module[p] in spec["modules"]:
+                note(pack_name, source.local(p), "property of no stated kind left out")
         for group in (OWL.AllDisjointClasses, OWL.AllDisjointProperties, OWL.AllDifferent):
             for node in g.subjects(RDF.type, group):
                 members = [m for head in g.objects(node, OWL.members) for m in Collection(g, head)]
@@ -190,6 +281,7 @@ def build(source, config):
                     if not source.members(node):  # Only a union is read. Anything else restricts nothing.
                         note(pack_name, name, f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(g, node)}")
             domain = [m for node in g.objects(p, RDFS.domain) for m in source.members(node)]
+            stated = list(g.objects(p, RDFS.domain))
             open_domain = any(source.local(m) is None for m in domain)  # An external term does not restrict.
             if open_domain:
                 domain = []
@@ -198,6 +290,11 @@ def build(source, config):
                 holders = set(names)  # A property with no domain is general, wherever it is defined.
             if holders:
                 used.add(p)
+                if len(stated) > 1:
+                    note(pack_name, name, "several domains are read as any of them, which is looser than OWL")
+                if (kind == OWL.DatatypeProperty or p in coded) and (
+                        open_domain or any(not source.members(node) for node in stated)):
+                    note(pack_name, name, "domain is external or unreadable, so every class may hold it")
                 axioms(p)
                 for flag in g.objects(p, RDF.type):
                     if flag not in (OWL.ObjectProperty, OWL.DatatypeProperty):
@@ -236,7 +333,7 @@ def build(source, config):
             label = source.local(shape) or str(shape).rsplit("#", 1)[-1]
             if not active(shape):
                 continue
-            classes_targeted = list(s.objects(shape, SH.targetClass))
+            classes_targeted = targets_of(shape)
             subjects = list(s.objects(shape, SH.targetSubjectsOf))
             targets = [t for t in classes_targeted if t in names]
             # Left out only when every target is known to be absent from this pack.
@@ -270,6 +367,9 @@ def build(source, config):
                 name = source.local(path) if isinstance(path, URIRef) else None
                 if name is None:
                     note(pack_name, label, f"constraint on a path that is not a single pack property: {source.describe(s, constraint)}")
+                    continue
+                if path not in properties and path not in coded:
+                    note(pack_name, label, f"constraint on an undeclared property not carried: {source.describe(s, constraint)}")
                     continue
                 level = severity(shape, constraint)
                 if level != SH.Violation:
@@ -323,31 +423,47 @@ def build(source, config):
         for cls in sorted(names, key=source.local):
             shapes.append({"shape_id": f"declared:{source.local(cls)}", "target_class": source.local(cls),
                            "properties": [declared[cls][k] for k in sorted(declared[cls])]})
-        packs[pack_name] = {"name": pack_name, "version": str(next(g.objects(None, OWL.versionInfo), "")),
+        shape_ids = [shape["shape_id"] for shape in shapes]
+        if len(shape_ids) != len(set(shape_ids)):
+            raise ValueError(f"{pack_name}: two shapes would share an id")
+        packs[pack_name] = {"name": pack_name, "version": source.version(),
                             "entity_types": entity_types, "relations": relations, "shapes": shapes}
     return packs, {name: sorted(items) for name, items in sorted(lost.items())}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("kognita", type=Path, help="a checkout of the source repository")
+    parser.add_argument("source", type=Path, help="a checkout of the source repository, or a folder of source files")
+    parser.add_argument("--config", type=Path, default=ROOT / "tools" / "packs.json")
+    parser.add_argument("--out", type=Path, help="where to write the packs; required with another --config")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--accept", action="store_true", help="accept a changed list of what is not carried")
     mode.add_argument("--check", action="store_true", help="fail if the committed packs are out of date")
     args = parser.parse_args()
-    config = json.loads((ROOT / "tools" / "packs.json").read_text())
-    folder = args.kognita / config["source_path"]
-    packs, lost = build(Source(folder, config), config)
+    default = args.config.resolve() == ROOT / "tools" / "packs.json"
+    if not default and not args.out:
+        parser.error("--out is required with another --config")
+    out, baseline = args.out or PACKS, args.out / "not_carried.json" if args.out else BASELINE
+    config = json.loads(args.config.read_text())
+    folder = args.source / config.get("source_path", "")
+    source = Source(folder, config)
+    packs, lost = build(source, config)
 
-    def git(*command):
-        return subprocess.run(["git", "-C", str(folder), *command, "--", "pwm.ttl", "pwm-shapes.ttl", "src"],
-                              capture_output=True, text=True, check=True).stdout.strip()
+    if "source_repository" in config:
+        def git(*command):
+            return subprocess.run(["git", "-C", str(folder), *command, "--", *source.files, "src"],
+                                  capture_output=True, text=True, check=True).stdout.strip()
 
-    if git("status", "--porcelain"):
-        sys.exit("The source has uncommitted changes, so its commit would not describe the packs.")
-    commit = git("log", "-1", "--format=%H")
-    old = json.loads(BASELINE.read_text()) if BASELINE.exists() else {}
-    if lost != old and not args.accept:
+        if git("status", "--porcelain"):
+            sys.exit("The source has uncommitted changes, so its commit would not describe the packs.")
+        origin = {"repository": config["source_repository"], "path": config["source_path"],
+                  "commit": git("log", "-1", "--format=%H")}
+    else:  # Downloaded files have no commit, so their hashes identify them.
+        origin = {"files": {name: hashlib.sha256((folder / name).read_bytes()).hexdigest() for name in source.files}}
+
+    old = json.loads(baseline.read_text()) if baseline.exists() else {}
+    # A first conversion elsewhere has nothing to compare with.
+    if lost != old and not args.accept and (default or baseline.exists()):
         for pack in sorted(set(lost) | set(old)):
             for line in sorted(set(lost.get(pack, [])) - set(old.get(pack, []))):
                 print(f"newly not carried  {pack}  {line}")
@@ -355,10 +471,12 @@ def main():
                 print(f"no longer listed   {pack}  {line}")
         sys.exit("The list of what packs do not carry changed. Review it, then rerun with --accept.")
     stale = []
+    if not args.check:
+        out.mkdir(parents=True, exist_ok=True)
     for name, pack in packs.items():
-        pack["source"] = {"repository": config["source_repository"], "path": config["source_path"], "commit": commit}
+        pack["source"] = origin
         text = json.dumps(pack, indent=1, sort_keys=True) + "\n"
-        path = PACKS / f"{name}.json"
+        path = out / f"{name}.json"
         if args.check:
             if not path.exists() or path.read_text() != text:
                 stale.append(name)
@@ -366,7 +484,7 @@ def main():
             path.write_text(text)
     if args.check:
         sys.exit(f"Out of date: {', '.join(stale)}" if stale else 0)
-    BASELINE.write_text(json.dumps(lost, indent=1, sort_keys=True) + "\n")
+    baseline.write_text(json.dumps(lost, indent=1, sort_keys=True) + "\n")
     for name, pack in packs.items():
         print(f"{name}: {len(pack['entity_types'])} classes, {len(pack['relations'])} relations, "
               f"{len(pack['shapes'])} shapes, {len(lost.get(name, []))} not carried")

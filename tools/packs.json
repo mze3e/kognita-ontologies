@@ -1,6 +1,7 @@
 {
   "source_repository": "mze3e/kognita",
   "source_path": "docs/ontology/pwm",
+  "layout": {"graph": ["pwm.ttl"], "shapes": ["pwm-shapes.ttl"], "namespace_prefix": "pwm", "prefix_file": "src/00-header.ttl", "module_files": "src/{}.ttl"},
   "packs": {
     "kognita-agov-ontology": {
       "modules": ["00-header", "06-governance", "07-evidence", "09-gateways-run-replay", "10-ingestion-policy-lifecycle", "11-agents-authority-fleets", "12-trust-resilience-assurance"]

@@ -40,6 +40,24 @@ KOGNITA_CHECKOUT=../kognita python -m pytest  # also needs Kognos installed
 
 Each pack records the source commit it was built from.
 
-## Other ontologies
+## Converting another ontology
+
+`tools/convert.py` also builds a pack from any OWL or SHACL source in Turtle. You describe the source in a JSON file: its files, its main namespace, any other namespaces to include, and which packs to build. [`tools/examples/brick.json`](tools/examples/brick.json) does this for [Brick](https://brickschema.org), a public ontology of buildings (BSD-3-Clause, not included here):
+
+```sh
+pip install -e '.[build]'
+python tools/convert.py /path/to/brick-files --config tools/examples/brick.json --out build
+kognos validate --pack build/kognita-brick-ontology.json ...
+```
+
+- A term of the main namespace keeps its local name. A term of another listed namespace is written `prefix.name`. If two terms would share a name, the build stops.
+- Terms in modules are grouped by the files named in `module_files`. Without it, each namespace is a group, `main` or its prefix.
+- What the pack leaves out is written to `not_carried.json` in the output folder. Read it before relying on the pack. Once it is there, a changed list stops the build until you pass `--accept`.
+- The pack records the SHA-256 of each source file.
+- A pack name must have the form `kognita-<domain>-ontology`, because Kognos accepts no other yet.
+
+A large ontology makes a large pack. Brick 1.4 gives 1,507 classes and a 9 MB file, takes a few minutes to build, and takes about 0.5 s for each entity checked.
+
+## Other packs
 
 Kognos also loads a pack from a plain JSON file, and from any installed package that registers a `kognos.ontology_packs` entry point. A JSON file is only data. Installing a package runs its code, so install packs only from sources you trust.

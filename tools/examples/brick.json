@@ -1,0 +1,29 @@
+{
+ "layout": {
+  "graph": [
+   "Brick.ttl"
+  ],
+  "shapes": [
+   "Brick.ttl"
+  ],
+  "namespace": "https://brickschema.org/schema/Brick#",
+  "other_namespaces": {
+   "rec": "https://w3id.org/rec#",
+   "ref": "https://brickschema.org/schema/Brick/ref#",
+   "shape": "https://brickschema.org/schema/BrickShape#"
+  }
+ },
+ "packs": {
+  "kognita-brick-ontology": {
+   "modules": [
+    "main",
+    "rec",
+    "ref",
+    "shape"
+   ]
+  }
+ },
+ "classification_floors": {
+  "default": "internal"
+ }
+}
