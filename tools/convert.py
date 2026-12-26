@@ -29,6 +29,12 @@ DATATYPES = {XSD.boolean: "boolean", XSD.integer: "integer", XSD.nonNegativeInte
 DATATYPES.update({kind: "integer" for kind in (XSD.int, XSD.long, XSD.short, XSD.byte, XSD.unsignedInt,
                                                XSD.unsignedLong, XSD.unsignedShort, XSD.unsignedByte,
                                                XSD.negativeInteger, XSD.nonPositiveInteger)})
+# Values of these are text. A datatype in neither table is left unstated, so no valid value is refused.
+DATATYPES.update({kind: "string" for kind in (XSD.string, XSD.normalizedString, XSD.token, XSD.language, XSD.anyURI,
+                                              XSD.date, XSD.dateTime, XSD.time, XSD.gYear, XSD.gYearMonth,
+                                              XSD.gMonthDay, XSD.duration, RDF.langString)})
+# The languages themselves: their terms are not domain terms.
+CORE = tuple(str(space) for space in (RDF, RDFS, OWL, SH, XSD))
 # Terms of these vocabularies are named by their last part in the list; any other external term keeps its IRI.
 KNOWN = ("http://www.w3.org/",)
 # Subjects of these types, or with these axioms, are the terms a pack must carry or list.
@@ -144,32 +150,22 @@ AXIOMS_HANDLED = {RDFS.label, RDFS.comment, RDFS.isDefinedBy, RDFS.seeAlso, RDFS
 
 def build(source, config):
     g, s = source.graph, source.shapes
+    stated_in = g + s  # Superclasses and axioms count wherever they are written.
     class_types = (OWL.Class, RDFS.Class)
     classes = {c for graph in (g, s) for kind in class_types for c in graph.subjects(RDF.type, kind)
                if source.local(c) and c in source.module and not source.deprecated(c)}
-
-    def ancestors(cls):
-        found, todo = {cls}, [cls]
-        while todo:
-            for parent in g.objects(todo.pop(), RDFS.subClassOf):
-                if parent in classes and parent not in found:
-                    found.add(parent)
-                    todo.append(parent)
-        return found
 
     def all_ancestors(cls):
         """Every named superclass, whether or not it is a class of this source."""
         found, todo = {cls}, [cls]
         while todo:
-            for parent in g.objects(todo.pop(), RDFS.subClassOf):
+            for parent in stated_in.objects(todo.pop(), RDFS.subClassOf):
                 if not isinstance(parent, BNode) and parent not in found:
                     found.add(parent)
                     todo.append(parent)
         return found
 
     up = {c: all_ancestors(c) for c in classes}
-    lineage = {c: ancestors(c) for c in classes}
-    below = {c: {d for d in classes if c in lineage[d]} for c in classes}
     properties = {}
     for kind in (OWL.ObjectProperty, OWL.DatatypeProperty):
         for p in g.subjects(RDF.type, kind):
@@ -212,18 +208,21 @@ def build(source, config):
 
     # Axioms whose subject is not a term of this source belong to no module, so every pack lists them.
     elsewhere = set()
-    for subject, predicate, value in g:
+    for subject, predicate, value in stated_in:
         if not str(predicate).startswith((str(OWL), str(RDFS))) or predicate in AXIOMS_HANDLED \
                 or predicate in (OWL.imports, OWL.members, OWL.unionOf, OWL.versionInfo):
             continue
         if isinstance(subject, BNode):
             general_axiom = predicate in (RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith) \
-                and next(g.subjects(None, subject), None) is None
+                and next(stated_in.subjects(None, subject), None) is None
             if general_axiom:
-                elsewhere.add(f"unnamed class {predicate.rsplit('#', 1)[-1]} {source.describe(g, value)}")
-        elif subject not in classes and subject not in properties and (subject, RDF.type, OWL.Ontology) not in g \
+                elsewhere.add(f"unnamed class {predicate.rsplit('#', 1)[-1]} {source.describe(stated_in, value)}")
+        elif subject not in classes and subject not in properties and (subject, RDF.type, OWL.Ontology) not in stated_in \
                 and not source.deprecated(subject):
-            elsewhere.add(f"{subject} {predicate.rsplit('#', 1)[-1]} {source.describe(g, value)}")
+            elsewhere.add(f"{subject} {predicate.rsplit('#', 1)[-1]} {source.describe(stated_in, value)}")
+    for shape in s.subjects(RDF.type, SH.PropertyShape):
+        if shape in classes or (shape, SH.targetClass, None) in s:
+            elsewhere.add(f"property shape {shape} has its own target, which is not carried")
     loaded = set(g.subjects(RDF.type, OWL.Ontology))
     for value in g.objects(None, OWL.imports):
         if value not in loaded:
@@ -279,20 +278,22 @@ def build(source, config):
             if not terms <= {SH.path, SH["in"], SH.pattern} or (properties.get(prop) != OWL.DatatypeProperty and prop not in coded):
                 continue  # Reported below.
             bad_pattern = SH.pattern in terms and not (usable(str(s.value(constraint, SH.pattern)))
-                          and DATATYPES.get(g.value(prop, RDFS.range), "string") == "string")
+                          and DATATYPES.get(g.value(prop, RDFS.range)) == "string")
             if not bad_pattern:
                 general.add(constraint)  # One that cannot be enforced is reported below.
             if SH["in"] in terms:
                 allowed = notations(s.value(constraint, SH["in"]))
                 codes[prop] = [c for c in allowed if c in codes.get(prop, allowed)]
             if SH.pattern in terms and usable(str(s.value(constraint, SH.pattern))) \
-                    and DATATYPES.get(g.value(prop, RDFS.range), "string") == "string":
+                    and DATATYPES.get(g.value(prop, RDFS.range)) == "string":
                 patterns.setdefault(prop, set()).add(str(s.value(constraint, SH.pattern)))
 
-    packs, lost = {}, {}
+    packs, lost, listed = {}, {}, {}
 
-    def note(pack, where, what):
+    def note(pack, where, what, term=None):
         lost.setdefault(pack, set()).add(f"{where}: {what}")
+        if term is not None:  # The term is accounted for, so it is not reported again as left out.
+            listed.setdefault(pack, set()).add(term)
 
     for pack_name, spec in config["packs"].items():
         names = {c for c in classes if source.module[c] in spec["modules"]}
@@ -306,7 +307,7 @@ def build(source, config):
 
         def axioms(term):
             """Report every axiom on a term that nothing here handles."""
-            for predicate, value in g.predicate_objects(term):
+            for predicate, value in stated_in.predicate_objects(term):
                 if not str(predicate).startswith((str(OWL), str(RDFS))) or predicate in AXIOMS_HANDLED:
                     continue
                 if predicate == OWL.imports:
@@ -314,13 +315,13 @@ def build(source, config):
                 if predicate == RDFS.subClassOf and not isinstance(value, BNode):
                     continue  # Named superclasses are flattened into the pack.
                 kind = "class restriction" if predicate == RDFS.subClassOf else predicate.rsplit("#", 1)[-1]
-                note(pack_name, source.local(term), f"OWL {kind} not carried: {source.describe(g, value)}")
+                note(pack_name, source.local(term), f"OWL {kind} not carried: {source.describe(stated_in, value)}", term)
 
         for c in names:
             axioms(c)
         outside = {}
         for c in names:
-            for parent in g.objects(c, RDFS.subClassOf):
+            for parent in stated_in.objects(c, RDFS.subClassOf):
                 if not isinstance(parent, BNode) and parent != OWL.Thing and parent not in names:
                     outside.setdefault(source.describe(g, parent), set()).add(source.local(c))
         for parent, children in outside.items():
@@ -329,7 +330,7 @@ def build(source, config):
             note(pack_name, "source", text)
         for p in unkinded:
             if source.module[p] in spec["modules"]:
-                note(pack_name, source.local(p), "property of no stated kind left out")
+                note(pack_name, source.local(p), "property of no stated kind left out", p)
         for group in (OWL.AllDisjointClasses, OWL.AllDisjointProperties, OWL.AllDifferent):
             for node in g.subjects(RDF.type, group):
                 members = [m for head in g.objects(node, OWL.members) for m in Collection(g, head)]
@@ -340,50 +341,62 @@ def build(source, config):
 
         for term in g.subjects(OWL.deprecated, None):
             if source.local(term) and source.deprecated(term) and source.module.get(term) in spec["modules"]:
-                note(pack_name, source.local(term), "deprecated term left out")
+                note(pack_name, source.local(term), "deprecated term left out", term)
 
         for p, kind in sorted(properties.items(), key=lambda item: source.local(item[0])):
             name = source.local(p)
+
+            def about(what, pack=pack_name, label=name, term=p):
+                note(pack, label, what, term)
             for predicate in (RDFS.domain, RDFS.range):
                 for node in g.objects(p, predicate):
                     if not source.members(node):  # Only a union is read. Anything else restricts nothing.
-                        note(pack_name, name, f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(g, node)}")
+                        about(f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(g, node)}")
             domain = [m for node in g.objects(p, RDFS.domain) for m in source.members(node)]
             stated = list(g.objects(p, RDFS.domain))
             open_domain = any(source.local(m) is None for m in domain)  # An external term does not restrict.
             if open_domain:
                 domain = []
-            holders = {d for m in domain if m in classes for d in below[m]} & names
+            holders = {c for c in names if up[c] & set(domain)}
             if not domain:
                 holders = set(names)  # A property with no domain is general, wherever it is defined.
             if not holders and source.module[p] in spec["modules"] and (kind == OWL.DatatypeProperty or p in coded):
-                note(pack_name, name, "property left out: no class of this pack is in its domain")
+                about("property left out: no class of this pack is in its domain")
             if holders:
                 used.add(p)
+                for predicate, word in ((RDFS.domain, "domain"), (RDFS.range, "range")):
+                    for member in (m for node in g.objects(p, predicate) for m in source.members(node)):
+                        if kind == OWL.ObjectProperty or predicate == RDFS.domain:
+                            if source.local(member) and member not in classes:
+                                about(f"{word} names {source.local(member)}, not a class of this source")
                 for predicate, word in ((RDFS.domain, "domains"), (RDFS.range, "ranges")):
                     if len(list(g.objects(p, predicate))) > 1:
-                        note(pack_name, name, f"several {word} are read as any of them, which is looser than OWL")
+                        about(f"several {word} are read as any of them, which is looser than OWL")
                 if (kind == OWL.DatatypeProperty or p in coded) and (
                         open_domain or any(not source.members(node) for node in stated)):
-                    note(pack_name, name, "domain is external or unreadable, so every class may hold it")
+                    about("domain is external or unreadable, so every class may hold it")
                 axioms(p)
                 for flag in g.objects(p, RDF.type):
                     if flag not in (OWL.ObjectProperty, OWL.DatatypeProperty, RDF.Property):
-                        note(pack_name, name, f"OWL {str(flag).rsplit('#', 1)[-1]} not carried")
+                        about(f"OWL {str(flag).rsplit('#', 1)[-1]} not carried")
             if kind == OWL.DatatypeProperty or p in coded:
                 ranges = list(g.objects(p, RDFS.range))
                 ranged = ranges[0] if len(ranges) == 1 else None
                 entry = {"path": name}
                 if p in coded:  # Codes are text, unless the list holds numbers or booleans.
-                    kinds = {type(v) for v in codes.get(p, [])}
-                    entry["datatype"] = {frozenset({int}): "integer", frozenset({bool}): "boolean",
-                                         frozenset({float}): "number"}.get(frozenset(kinds), "string")
-                elif ranged is not None:
-                    entry["datatype"] = DATATYPES.get(ranged, "string")
+                    kinds = frozenset(type(v) for v in codes.get(p, []))
+                    held = {frozenset({str}): "string", frozenset({int}): "integer", frozenset({bool}): "boolean",
+                            frozenset({float}): "number", frozenset({int, float}): "number"}.get(kinds)
+                    if not kinds:  # The list is not enforced, so only the range says what the values are.
+                        held = DATATYPES.get(ranged)
+                    if held:
+                        entry["datatype"] = held
+                elif ranged in DATATYPES:
+                    entry["datatype"] = DATATYPES[ranged]
                 if p in codes:
                     entry["allowed_values"] = codes[p]
                 if ranged is not None and ranged not in EXACT and p not in coded:
-                    note(pack_name, name, f"range {source.describe(g, ranged)} only partly carried")
+                    about(f"range {source.describe(g, ranged)} only partly carried")
                 for c in holders:
                     declared[c][name] = dict(entry)
                     for i, pattern in enumerate(sorted(patterns.get(p, set()) | ({FORMATS[ranged]} if ranged in FORMATS else set()))):
@@ -395,13 +408,13 @@ def build(source, config):
             open_target = any(source.local(m) is None for m in target)
             if open_target:
                 target = []
-            targets = {d for m in target if m in classes for d in below[m]} & names
+            targets = {c for c in names if up[c] & set(target)}
             # An empty list means "any class" to Kognos, so a restriction that left the pack drops the relation.
             if (domain and not holders) or (target and not targets):
-                note(pack_name, name, "relation dropped: its source or target classes are not in this pack")
+                about("relation dropped: its source or target classes are not in this pack")
                 continue
             if open_domain or open_target:
-                note(pack_name, name, "relation not restricted: its source or target is an external term")
+                about("relation not restricted: its source or target is an external term")
             relations.append({"name": name, "source_classes": sorted(source.local(c) for c in holders) if domain else [],
                               "target_classes": sorted(source.local(c) for c in targets) if target else []})
 
@@ -421,10 +434,12 @@ def build(source, config):
             if labels.count(label) > 1 and not isinstance(shape, BNode):
                 label = f"{label}-{hashlib.sha256(str(shape).encode()).hexdigest()[:8]}"
             labelled[shape] = label
+        done = set()
         for shape in sorted(every_shape, key=labelled.get):
             label = labelled[shape]
-            if not active(shape):
+            if not active(shape) or label in done:  # Unnamed shapes that say the same thing are one.
                 continue
+            done.add(label)
             classes_targeted = targets_of(shape)
             subjects = list(s.objects(shape, SH.targetSubjectsOf))
             # SHACL targets include subclass instances, however the chain of superclasses runs.
@@ -436,6 +451,13 @@ def build(source, config):
                 if any(t not in classes for t in classes_targeted) or any(t not in properties for t in subjects):
                     note(pack_name, label, "shape not carried: its target is not a term of this source")
                 continue
+            # One kind of target can be carried while another is lost.
+            for target_class in classes_targeted:
+                if target_class not in classes and not any(target_class in up[c] for c in classes):
+                    note(pack_name, label, f"target class {source.describe(s, target_class)} not carried")
+            for prop in subjects:
+                if prop not in properties:
+                    note(pack_name, label, f"target sh:targetSubjectsOf {source.describe(s, prop)} not carried")
             constraints = [c for c in s.objects(shape, SH.property) if active(c)]
             for predicate, value in s.predicate_objects(shape):
                 if not str(predicate).startswith(str(SH)) or predicate in NODE_HANDLED:
@@ -477,7 +499,7 @@ def build(source, config):
                 minimum, maximum = s.value(constraint, SH.minCount), s.value(constraint, SH.maxCount)
                 datatype, values = s.value(constraint, SH.datatype), s.value(constraint, SH["in"])
                 pattern = s.value(constraint, SH.pattern)
-                effective = DATATYPES.get(datatype if datatype is not None else g.value(path, RDFS.range), "string")
+                effective = DATATYPES.get(datatype if datatype is not None else g.value(path, RDFS.range))
                 if pattern is not None and (effective != "string" or not usable(str(pattern))):
                     note(pack_name, label, f"{name}: sh:pattern {source.describe(s, pattern)} not carried")
                     pattern = None
@@ -488,7 +510,8 @@ def build(source, config):
                     continue
                 rule = {"path": name}
                 if datatype is not None:
-                    rule["datatype"] = DATATYPES.get(datatype, "string")
+                    if datatype in DATATYPES:
+                        rule["datatype"] = DATATYPES[datatype]
                     if datatype not in EXACT:
                         note(pack_name, label, f"{name}: sh:datatype {source.describe(s, datatype)} only partly carried")
                     if datatype in FORMATS:
@@ -525,23 +548,31 @@ def build(source, config):
         for cls in sorted(names, key=source.local):
             shapes.append({"shape_id": f"declared:{source.local(cls)}", "target_class": source.local(cls),
                            "properties": [declared[cls][k] for k in sorted(declared[cls])]})
-        listed = {line.split(": ", 1)[0] for line in lost.get(pack_name, ())}
         terms = {t for kind in TERM_TYPES for graph in (g, s) for t in graph.subjects(RDF.type, kind)} \
-            | {t for predicate in TERM_AXIOMS for t in g.subjects(predicate, None)}
-        foreign = {}  # terms of no listed namespace or module, one line for each namespace
-        for term in terms:
-            if isinstance(term, BNode) or str(term).startswith(KNOWN) or term in names or term in used \
-                    or (term, RDF.type, OWL.AnnotationProperty) in g:  # An annotation restricts nothing.
+            | {t for predicate in TERM_AXIOMS for t in stated_in.subjects(predicate, None)}
+        annotations = set(stated_in.subjects(RDF.type, OWL.AnnotationProperty))
+        carried = {r["name"] for r in relations}
+        foreign, undeclared = {}, {}  # one line for each namespace
+        for term in terms | annotations:
+            if isinstance(term, BNode) or term in names or term in used:
                 continue
             name = source.local(term)
-            if name is None or term not in source.module:
-                head = str(term).rsplit("#" if "#" in str(term) else "/", 1)[0]
+            if name is None and str(term).startswith(CORE):
+                continue
+            head = str(term).rsplit("#" if "#" in str(term) else "/", 1)[0]
+            outside_source = name is None or term not in source.module
+            if not outside_source and source.module[term] not in spec["modules"]:
+                continue
+            if term in annotations:  # It restricts nothing, but Kognos refuses a property a pack does not declare.
+                undeclared.setdefault(head, set()).add(str(term)[len(head) + 1:])
+            elif outside_source:
                 foreign.setdefault(head, set()).add(str(term)[len(head) + 1:])
-            elif source.module[term] in spec["modules"] and name not in listed \
-                    and name not in {r["name"] for r in relations}:
+            elif term not in listed.get(pack_name, ()) and name not in carried:
                 note(pack_name, name, "term not carried")
         for head, members in foreign.items():
             note(pack_name, head, f"terms outside the listed namespaces or modules, not carried: {', '.join(sorted(members))}")
+        for head, members in undeclared.items():
+            note(pack_name, head, f"annotation properties not declared, so a value for one is refused: {', '.join(sorted(members))}")
         shape_ids = [shape["shape_id"] for shape in shapes]
         if len(shape_ids) != len(set(shape_ids)):
             raise ValueError(f"{pack_name}: two shapes would share an id")

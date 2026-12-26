@@ -209,3 +209,60 @@ def test_check_fails_without_the_list(tmp_path):
     assert result.returncode != 0 and "is missing" in result.stderr
     result = build(tmp_path, "lib:x owl:sameAs lib:y .")[0]
     assert result.returncode != 0 and "newly not carried" in result.stdout
+
+
+D = "a owl:DatatypeProperty ; rdfs:domain lib:Book"
+
+
+@pytest.mark.parametrize("turtle,values", [
+    (f"lib:n {D} ; rdfs:range rdfs:Literal .", [5, "x"]),
+    (f"lib:n {D} ; rdfs:range rdfs:Literal . lib:S a sh:NodeShape ; sh:targetClass lib:Book ;"
+     " sh:property [ sh:path lib:n ; sh:datatype rdfs:Literal ] .", [5]),
+    (f"lib:n {D} ; rdfs:range xsd:integer . lib:S a sh:NodeShape ; sh:targetSubjectsOf lib:n ;"
+     " sh:property [ sh:path lib:n ; sh:in (1 2) ; sh:maxCount 1 ] .", [1]),
+    (f"lib:n {D} . lib:S a sh:NodeShape ; sh:targetSubjectsOf lib:n ; sh:property [ sh:path lib:n ; sh:in (1 2.5) ] .",
+     [1, 2.5]),
+    (f'lib:n {D} . lib:S a sh:NodeShape ; sh:targetSubjectsOf lib:n ; sh:property [ sh:path lib:n ; sh:in (1 "Total") ] .',
+     [1, "Total"]),
+])
+def test_valid_values_are_not_refused(tmp_path, turtle, values):
+    _, pack, _ = build(tmp_path, turtle)
+    for value in values:
+        assert not violations(pack, "Book", {"n": value}), value
+
+
+@pytest.mark.parametrize("turtle,start", [
+    ("<http://www.w3.org/ns/prov#p> a owl:DatatypeProperty ; rdfs:domain lib:Book .",
+     "http://www.w3.org/ns/prov: terms outside"),
+    ("lib:note a owl:AnnotationProperty .", "https://example.org/library: annotation properties"),
+    ("lib:source a owl:TransitiveProperty . lib:x owl:sameAs lib:y .", "source: term not carried"),
+    ("lib:S a sh:NodeShape ; sh:targetClass lib:Book ; sh:targetSubjectsOf rdfs:label ; sh:property"
+     " [ sh:path lib:n ; sh:minCount 1 ] .", "S: target sh:targetSubjectsOf label"),
+    (f"lib:n {D}, owl:DatatypeProperty ; rdfs:range [ owl:unionOf (xsd:string) ] . lib:r a owl:ObjectProperty ;"
+     " rdfs:range [ owl:unionOf (lib:Book lib:Ghost) ] .", "r: range names Ghost"),
+    ("lib:Code a sh:PropertyShape, owl:Class ; sh:path lib:n ; sh:minCount 1 .", "source: property shape"),
+])
+def test_more_of_what_was_silent_is_listed(tmp_path, turtle, start):
+    result, _, lost = build(tmp_path, turtle)
+    assert result.returncode == 0, result.stderr
+    assert any(line.startswith(start) for line in lost), lost
+
+
+def test_identical_unnamed_shapes_are_one(tmp_path):
+    shape = "[] a sh:NodeShape ; sh:targetClass lib:Book ; sh:property [ sh:path lib:n ; sh:minCount 1 ] .\n"
+    result, pack, _ = build(tmp_path, f"lib:n {D} .\n" + shape * 2)
+    assert result.returncode == 0, result.stderr
+    assert violations(pack, "Book", {})
+
+
+def test_a_superclass_written_with_the_shapes_counts(tmp_path):
+    (tmp_path / "shapes.ttl").write_text(HEAD + """lib:Zine a owl:Class ; rdfs:subClassOf lib:Book .
+        lib:S a sh:NodeShape ; sh:targetClass lib:Book ; sh:property [ sh:path lib:code ; sh:minCount 1 ] .""")
+    (tmp_path / "library.ttl").write_text(HEAD + f"lib:code {D} .")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["layout"]["shapes"] = ["shapes.ttl"]
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    result = convert(tmp_path, tmp_path / "c.json", tmp_path / "out")
+    assert result.returncode == 0, result.stderr
+    pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
+    assert ("code", "Property count is outside allowed range") in violations(pack, "Zine", {})
