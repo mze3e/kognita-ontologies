@@ -20,7 +20,7 @@ A pack checks the shape of a note: its class, properties, code values, relation 
 
 The rules a pack leaves out are listed in [`tools/not_carried.json`](tools/not_carried.json). One entry can cover more than one rule. The build stops when the list changes, until someone reviews the change and accepts it, and CI checks this on every push.
 
-**Limits in Kognos today.** Kognos reads numbers in a note's front matter as text, so a note with a numeric property fails. It also uses `classification` for its own levels, so `Fact`, `AuthorityScope`, `DocumentElement` and `DocumentSection`, which need PWM's C0 to C3 data class in that field, cannot pass as notes. Both fail safe, and checking entities through the Python API is not affected by the number limit.
+**Limits in Kognos today.** Kognos reads numbers in a note's front matter as text, so a note with a numeric property fails. It refuses `validFrom`, `versionId`, `contentHash`, `approvalStatus` and `classificationCeiling` as front-matter keys, because they resemble its own fields. It also uses `classification` for its own levels, so `Fact`, `AuthorityScope`, `DocumentElement` and `DocumentSection`, which need PWM's C0 to C3 data class in that field, cannot pass as notes. All of these fail safe: the note is refused. Checking entities through the Python API is not affected by the number or key limits. It takes about 0.1 s for each entity with the full pack, because Kognos rebuilds the pack on every check.
 
 The `agov` pack has no wealth classes, so it rejects links into wealth data, such as `aboutClient` or `withClient`. Use the full pack for data that has them.
 

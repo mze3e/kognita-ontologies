@@ -281,5 +281,57 @@ def test_a_changed_query_prefix_changes_the_list():
     assert lost != json.loads((ROOT / "tools" / "not_carried.json").read_text())
 
 
+@needs_source
+def test_every_axiom_on_a_class_or_property_is_listed():
+    from rdflib import OWL, RDF, RDFS, BNode, Graph
+
+    onto = Graph().parse(Path(CHECKOUT) / "docs" / "ontology" / "pwm" / "pwm.ttl")
+    pack = kognita_ontologies.pwm_full()
+    lost = json.loads((ROOT / "tools" / "not_carried.json").read_text())["kognita-pwm-full-ontology"]
+    namespace = str(dict(onto.namespaces())["pwm"])
+    used = {p["path"] for s in pack["shapes"] for p in s["properties"]} | {r["name"] for r in pack["relations"]}
+    used |= {e["name"] for e in pack["entity_types"]}
+    checked, missing = 0, []
+    for term in set(onto.subjects()):
+        name = str(term)[len(namespace):]
+        if not str(term).startswith(namespace) or name not in used:
+            continue
+        for predicate, value in onto.predicate_objects(term):
+            kind = str(predicate).rsplit("#", 1)[-1]
+            named_parent = predicate == RDFS.subClassOf and not isinstance(value, BNode)
+            if predicate not in (RDFS.subClassOf, RDFS.subPropertyOf, OWL.disjointWith, OWL.equivalentClass,
+                                 OWL.inverseOf, OWL.equivalentProperty) or named_parent:
+                continue
+            checked += 1
+            kind = "class restriction" if kind == "subClassOf" else kind
+            if not any(line.startswith(f"{name}: OWL {kind} not carried") for line in lost):
+                missing.append((name, kind))
+    groups = list(onto.subjects(RDF.type, OWL.AllDisjointClasses))
+    assert checked >= 8 and groups
+    assert sum("OWL AllDisjointClasses not carried" in line for line in lost) == len(groups)
+    assert not missing
+
+
+@needs_source
+@pytest.mark.parametrize("added", [
+    "pwm:citesSource rdfs:subPropertyOf pwm:assesses .",
+    "pwm:assesses owl:inverseOf pwm:citesSource .",
+    "[] a owl:AllDisjointClasses ; owl:members ( pwm:Fact pwm:AIAgent ) .",
+    "pwm:citesSource rdfs:domain [ a owl:Class ; owl:intersectionOf ( pwm:Fact pwm:AIAgent ) ] .",
+])
+def test_a_new_axiom_changes_the_list(added):
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import convert
+    finally:
+        sys.path.pop(0)
+    config = json.loads((ROOT / "tools" / "packs.json").read_text())
+    source = convert.Source(Path(CHECKOUT) / config["source_path"], config)
+    prefixes = "".join(f"@prefix {p}: <{n}> . " for p, n in source.graph.namespaces() if p in ("pwm", "owl", "rdfs"))
+    source.graph.parse(data=prefixes + added, format="turtle")
+    _, lost = convert.build(source, config)
+    assert lost != json.loads((ROOT / "tools" / "not_carried.json").read_text())
+
+
 def shape_named(source, name):
     return next(s for s in source.shapes.subjects() if str(s).endswith("#" + name))

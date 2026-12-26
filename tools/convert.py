@@ -84,6 +84,10 @@ class Source:
         return value is not None and str(value) == "true"
 
 
+# OWL and RDFS terms that describe a term and restrict nothing, or that build() handles itself.
+AXIOMS_HANDLED = {RDFS.label, RDFS.comment, RDFS.isDefinedBy, RDFS.seeAlso, RDFS.domain, RDFS.range, OWL.deprecated}
+
+
 def build(source, config):
     g, s = source.graph, source.shapes
     classes = {c for c in g.subjects(RDF.type, OWL.Class)
@@ -155,13 +159,25 @@ def build(source, config):
         forms = {c: {} for c in names}  # class -> extra pattern rules, one shape each
         used = set()  # properties some class of this pack has
 
+        def axioms(term):
+            """Report every axiom on a term that nothing here handles."""
+            for predicate, value in g.predicate_objects(term):
+                if not str(predicate).startswith((str(OWL), str(RDFS))) or predicate in AXIOMS_HANDLED:
+                    continue
+                if predicate == RDFS.subClassOf and not isinstance(value, BNode):
+                    continue  # Named superclasses are flattened into the pack.
+                kind = "class restriction" if predicate == RDFS.subClassOf else predicate.rsplit("#", 1)[-1]
+                note(pack_name, source.local(term), f"OWL {kind} not carried: {source.describe(g, value)}")
+
         for c in names:
-            for parent in g.objects(c, RDFS.subClassOf):
-                if isinstance(parent, BNode):
-                    note(pack_name, source.local(c), f"OWL class restriction not carried: {source.describe(g, parent)}")
-            for predicate in (OWL.equivalentClass, OWL.disjointWith):
-                for value in g.objects(c, predicate):
-                    note(pack_name, source.local(c), f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(g, value)}")
+            axioms(c)
+        for group in (OWL.AllDisjointClasses, OWL.AllDisjointProperties, OWL.AllDifferent):
+            for node in g.subjects(RDF.type, group):
+                members = [m for head in g.objects(node, OWL.members) for m in Collection(g, head)]
+                here = sorted(source.local(m) for m in members
+                              if source.local(m) and source.module.get(m) in spec["modules"])
+                if here:
+                    note(pack_name, here[0], f"OWL {group.rsplit('#', 1)[-1]} not carried: {source.describe(g, node)}")
 
         for term in g.subjects(OWL.deprecated, None):
             if source.local(term) and source.deprecated(term) and source.module.get(term) in spec["modules"]:
@@ -169,6 +185,10 @@ def build(source, config):
 
         for p, kind in sorted(properties.items(), key=lambda item: source.local(item[0])):
             name = source.local(p)
+            for predicate in (RDFS.domain, RDFS.range):
+                for node in g.objects(p, predicate):
+                    if not source.members(node):  # Only a union is read. Anything else restricts nothing.
+                        note(pack_name, name, f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(g, node)}")
             domain = [m for node in g.objects(p, RDFS.domain) for m in source.members(node)]
             open_domain = any(source.local(m) is None for m in domain)  # An external term does not restrict.
             if open_domain:
@@ -178,6 +198,7 @@ def build(source, config):
                 holders = set(names)  # A property with no domain is general, wherever it is defined.
             if holders:
                 used.add(p)
+                axioms(p)
                 for flag in g.objects(p, RDF.type):
                     if flag not in (OWL.ObjectProperty, OWL.DatatypeProperty):
                         note(pack_name, name, f"OWL {str(flag).rsplit('#', 1)[-1]} not carried")
