@@ -56,6 +56,16 @@ kognos validate --pack build/kognita-brick-ontology.json ...
 - The pack records the SHA-256 of each file read.
 - A pack name must have the form `kognita-<domain>-ontology`, because Kognos accepts no other yet.
 
+### OWL restrictions
+
+A restriction stated on a class, as a superclass or an equivalent class, also applies to its subclasses.
+
+- On a value, the type and the minimum and maximum count are checked. `owl:someValuesFrom` checks only that a value is there.
+- On a link, nothing is counted or typed for each class, because Kognos checks one link at a time. Each such rule is listed.
+- A choice (`owl:unionOf`) is listed, not checked.
+
+Set `"links_only_as_restricted": true` when the source means its restrictions as the complete list of where a link is used, as FHIR does. A link with no `rdfs:domain` or `rdfs:range` is then accepted only from the classes that restrict it, to the targets any of them allows. This is stricter than OWL, so it is off unless you set it.
+
 A large ontology makes a large pack. Brick 1.4 gives 1,507 classes and a 9 MB file, takes a few minutes to build, and takes about 0.5 s for each entity checked.
 
 ## Other packs

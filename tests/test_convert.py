@@ -279,3 +279,77 @@ def test_an_import_from_the_shapes_file_is_listed(tmp_path):
     assert result.returncode == 0, result.stderr
     lost = json.loads((tmp_path / "out" / "not_carried.json").read_text())["kognita-library-ontology"]
     assert "source: import of https://example.org/moreshapes not loaded" in lost, lost
+
+
+def only(on, what):
+    return f"[ a owl:Restriction ; owl:onProperty lib:{on} ; {what} ]"
+
+
+def test_restrictions_on_values_are_carried(tmp_path):
+    result, pack, lost = build(tmp_path, f"""lib:n a owl:DatatypeProperty . lib:when a owl:DatatypeProperty .
+        lib:Novel a owl:Class ; rdfs:subClassOf lib:Book .
+        lib:Book rdfs:subClassOf {only('n', 'owl:allValuesFrom xsd:integer')}, {only('n', 'owl:cardinality 1')} .
+        lib:Novel owl:equivalentClass [ owl:intersectionOf (lib:Book {only('when', 'owl:allValuesFrom xsd:date')}
+            {only('when', 'owl:minCardinality 1')}) ] .""")
+    assert result.returncode == 0, result.stderr
+    assert not violations(pack, "Book", {"n": 5})
+    assert ("n", "Expected integer") in violations(pack, "Book", {"n": "5"})
+    assert ("n", "Property count is outside allowed range") in violations(pack, "Book", {})
+    assert ("n", "Property count is outside allowed range") in violations(pack, "Novel", {"when": "2026-01-02"})
+    assert ("when", "Value does not match pattern") in violations(pack, "Novel", {"n": 1, "when": "soon"})
+    assert not violations(pack, "Novel", {"n": 1, "when": "2026-01-02"})
+    assert not any("restriction" in line for line in lost), lost
+
+
+def test_restrictions_on_links_are_listed(tmp_path):
+    _, pack, lost = build(tmp_path, f"""lib:by a owl:ObjectProperty . lib:Author a owl:Class .
+        lib:Book rdfs:subClassOf {only('by', 'owl:allValuesFrom lib:Author')}, {only('by', 'owl:maxCardinality 2')} .""")
+    assert "Book: link rules not checked: by at most 2, by to Author" in lost, lost
+    assert [(r.source_classes, r.target_classes) for r in pack.relations] == [([], [])]
+
+
+def test_links_can_be_held_to_the_classes_that_restrict_them(tmp_path):
+    (tmp_path / "library.ttl").write_text(HEAD + f"""lib:by a owl:ObjectProperty . lib:Author a owl:Class .
+        lib:Editor a owl:Class . lib:Film a owl:Class .
+        lib:Book rdfs:subClassOf {only('by', 'owl:allValuesFrom lib:Author')} .
+        lib:Film rdfs:subClassOf {only('by', 'owl:allValuesFrom lib:Editor')} .""")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["links_only_as_restricted"] = True
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    result = convert(tmp_path, tmp_path / "c.json", tmp_path / "out")
+    assert result.returncode == 0, result.stderr
+    pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
+    assert [(sorted(r.source_classes), sorted(r.target_classes)) for r in pack.relations] == [
+        (["Book", "Film"], ["Author", "Editor"])]
+    lost = json.loads((tmp_path / "out" / "not_carried.json").read_text())["kognita-library-ontology"]
+    assert "by: its target is checked across all classes that use it, not per class" in lost, lost
+
+
+@pytest.mark.parametrize("what", ["owl:hasValue 3", "owl:someValuesFrom xsd:integer",
+                                  "owl:allValuesFrom [ owl:unionOf (xsd:integer xsd:string) ]"])
+def test_a_restriction_a_pack_cannot_state_in_full_stays_listed(tmp_path, what):
+    result, pack, lost = build(tmp_path, f"lib:n a owl:DatatypeProperty . lib:Book rdfs:subClassOf {only('n', what)} .")
+    assert result.returncode == 0, result.stderr
+    assert any(line.startswith("Book: OWL class restriction not carried") for line in lost), lost
+    assert not violations(pack, "Book", {"n": 3})
+
+
+@pytest.mark.parametrize("other,targets", [
+    (lambda: f"[ owl:unionOf ({only('by', 'owl:allValuesFrom lib:Editor')} {only('by', 'owl:maxCardinality 1')}) ]",
+     ["Author", "Editor"]),
+    (lambda: f"[ owl:complementOf {only('by', 'owl:allValuesFrom lib:Editor')} ]", []),
+])
+def test_a_link_used_in_another_way_is_not_refused(tmp_path, other, targets):
+    (tmp_path / "library.ttl").write_text(HEAD + f"""lib:by a owl:ObjectProperty . lib:Author a owl:Class .
+        lib:Editor a owl:Class . lib:Film a owl:Class .
+        lib:Book rdfs:subClassOf {only('by', 'owl:allValuesFrom lib:Author')} .
+        lib:Film rdfs:subClassOf {other()} .""")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["links_only_as_restricted"] = True
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    result = convert(tmp_path, tmp_path / "c.json", tmp_path / "out")
+    assert result.returncode == 0, result.stderr
+    pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
+    (relation,) = pack.relations
+    assert sorted(relation.target_classes) == targets
+    assert not relation.source_classes or "Film" in relation.source_classes
