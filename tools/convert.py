@@ -7,6 +7,7 @@ change is accepted with --accept.
     python tools/convert.py /path/to/kognita [--accept] [--check]
 """
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -21,10 +22,15 @@ BASELINE = ROOT / "tools" / "not_carried.json"
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 DATATYPES = {XSD.boolean: "boolean", XSD.integer: "integer", XSD.nonNegativeInteger: "integer",
              XSD.positiveInteger: "integer", XSD.decimal: "number", XSD.double: "number"}
-# Constraint components a pack can express. Anything else on a shape is reported.
-CARRIED = {SH.path, SH.minCount, SH.maxCount, SH.datatype, SH["in"], SH.pattern, SH.message}
-# Not constraints.
-ANNOTATIONS = {SH.name, SH.description, SH.order, SH.group, SH.severity}
+ZONE = r"(Z|[+-]\d{2}:\d{2})?$"
+# Kognos reads dates as text, so their form is checked by pattern.
+FORMATS = {XSD.date: r"^\d{4}-\d{2}-\d{2}" + ZONE, XSD.dateTime: r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?" + ZONE}
+# Datatypes a pack states in full. Any other loses something and is reported.
+EXACT = {XSD.boolean, XSD.integer, XSD.decimal, XSD.double, XSD.string, XSD.date, XSD.dateTime}
+# What the converter handles on a property constraint and on a shape. Every other SHACL term is reported.
+CARRIED = {SH.path, SH.minCount, SH.maxCount, SH.datatype, SH["in"], SH.pattern}
+ANNOTATIONS = {SH.name, SH.description, SH.order, SH.group, SH.severity, SH.message}
+NODE_HANDLED = {SH.targetClass, SH.property, SH.message, SH.severity, SH.deactivated, SH.prefixes, SH.targetSubjectsOf}
 
 
 class Source:
@@ -52,6 +58,20 @@ class Source:
             return [node]
         union = self.graph.value(node, OWL.unionOf)
         return list(Collection(self.graph, union)) if union else []
+
+    def describe(self, graph, node, seen=()):
+        """A stable description of a value, so a changed bound or query changes the list."""
+        if isinstance(node, URIRef):
+            return self.local(node) or str(node).rsplit("#", 1)[-1]
+        if not isinstance(node, BNode):
+            text = str(node)
+            return text if len(text) <= 60 else "text " + hashlib.sha256(text.encode()).hexdigest()[:12]
+        if node in seen:
+            return "..."
+        if graph.value(node, RDF.first) is not None:
+            return "(" + " ".join(self.describe(graph, item, (*seen, node)) for item in Collection(graph, node)) + ")"
+        return "[" + "; ".join(sorted(f"{self.describe(graph, p)} {self.describe(graph, o, (*seen, node))}"
+                                      for p, o in graph.predicate_objects(node))) + "]"
 
     def deprecated(self, term):
         value = self.graph.value(term, OWL.deprecated)
@@ -89,6 +109,14 @@ def build(source, config):
                 members = list(Collection(s, values))
                 codes[prop] = sorted(str(g.value(m, SKOS.notation) or source.local(m) or m) for m in members)
 
+    patterns = {}  # property -> patterns that hold wherever the property is used
+    for shape in s.subjects(RDF.type, SH.NodeShape):
+        prop = s.value(shape, SH.targetSubjectsOf)
+        for constraint in s.objects(shape, SH.property):
+            pattern = s.value(constraint, SH.pattern)
+            if prop is not None and pattern is not None and s.value(constraint, SH.path) == prop:
+                patterns.setdefault(prop, set()).add(str(pattern))
+
     packs, lost = {}, {}
 
     def note(pack, where, what):
@@ -101,6 +129,20 @@ def build(source, config):
                         for c in sorted(names, key=source.local)]
         relations, shapes = [], []
         declared = {c: {"name": {"path": "name", "datatype": "string"}} for c in names}
+        forms = {c: {} for c in names}  # class -> extra pattern rules, one shape each
+        used = set()  # properties some class of this pack has
+
+        for c in names:
+            for parent in g.objects(c, RDFS.subClassOf):
+                if isinstance(parent, BNode):
+                    note(pack_name, source.local(c), f"OWL class restriction not carried: {source.describe(g, parent)}")
+            for predicate in (OWL.equivalentClass, OWL.disjointWith):
+                for value in g.objects(c, predicate):
+                    note(pack_name, source.local(c), f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(g, value)}")
+
+        for term in g.subjects(OWL.deprecated, None):
+            if source.local(term) and source.deprecated(term) and source.module.get(term) in spec["modules"]:
+                note(pack_name, source.local(term), "deprecated term left out")
 
         for p, kind in sorted(properties.items(), key=lambda item: source.local(item[0])):
             name = source.local(p)
@@ -111,13 +153,22 @@ def build(source, config):
             holders = {d for m in domain if m in classes for d in below[m]} & names
             if not domain:
                 holders = set(names)  # A property with no domain is general, wherever it is defined.
+            if holders:
+                used.add(p)
+                for flag in g.objects(p, RDF.type):
+                    if flag not in (OWL.ObjectProperty, OWL.DatatypeProperty):
+                        note(pack_name, name, f"OWL {str(flag).rsplit('#', 1)[-1]} not carried")
             if kind == OWL.DatatypeProperty or p in codes:
                 ranged = g.value(p, RDFS.range)
                 entry = {"path": name, "datatype": "string" if p in codes else DATATYPES.get(ranged, "string")}
                 if p in codes:
                     entry["allowed_values"] = codes[p]
+                if ranged is not None and ranged not in EXACT and p not in codes:
+                    note(pack_name, name, f"range {source.describe(g, ranged)} only partly carried")
                 for c in holders:
                     declared[c][name] = dict(entry)
+                    for i, pattern in enumerate(sorted(patterns.get(p, set()) | ({FORMATS[ranged]} if ranged in FORMATS else set()))):
+                        forms[c][f"{name}:{i}"] = {"path": name, "pattern": pattern}
                 continue
             if source.module[p] not in spec["modules"] and not holders:
                 continue  # Belongs to another pack and is used by no class here.
@@ -135,64 +186,84 @@ def build(source, config):
             relations.append({"name": name, "source_classes": sorted(source.local(c) for c in holders) if domain else [],
                               "target_classes": sorted(source.local(c) for c in targets) if target else []})
 
-        for shape in sorted(s.subjects(RDF.type, SH.NodeShape), key=str):
+        every_shape = set(s.subjects(RDF.type, SH.NodeShape)) | set(s.subjects(SH.targetClass, None)) \
+            | set(s.subjects(SH.targetSubjectsOf, None)) | set(s.subjects(SH.targetObjectsOf, None))
+        for shape in sorted(every_shape, key=str):
             label = source.local(shape) or str(shape).rsplit("#", 1)[-1]
             if str(s.value(shape, SH.deactivated)) == "true":
                 continue
-            if label.startswith("CodeList_"):
-                continue  # Carried as allowed_values.
-            targets = [t for t in s.objects(shape, SH.targetClass) if t in names]
-            touches = targets or any(s.value(c, SH.path) in properties and source.module.get(s.value(c, SH.path)) in spec["modules"]
-                                     for c in s.objects(shape, SH.property))
-            if not touches:
+            classes_targeted = list(s.objects(shape, SH.targetClass))
+            subjects = list(s.objects(shape, SH.targetSubjectsOf))
+            targets = [t for t in classes_targeted if t in names]
+            # Left out only when every target is known to be absent from this pack.
+            others = set(s.predicates(shape)) & {SH.targetNode, SH.targetObjectsOf, SH.target}
+            if (classes_targeted or subjects) and not targets and not others and not set(subjects) & used:
                 continue
-            if not list(s.objects(shape, SH.targetClass)):
-                note(pack_name, label, "shape not carried: it does not target a class")
-                continue
+            constraints = list(s.objects(shape, SH.property))
             for predicate, value in s.predicate_objects(shape):
+                if not str(predicate).startswith(str(SH)) or predicate in NODE_HANDLED:
+                    continue
                 if predicate == SH.sparql:
+                    query = str(s.value(value, SH.select) or s.value(value, SH.ask) or "")
                     message = s.value(value, SH.message) or s.value(shape, RDFS.label) or "SPARQL constraint"
-                    note(pack_name, label, f"SPARQL constraint not carried: {message}")
-                elif predicate in (SH["not"], SH["or"], SH["xone"], SH["and"], SH.node, SH.closed):
-                    note(pack_name, label, f"sh:{str(predicate).rsplit('#', 1)[-1]} not carried")
+                    digest = hashlib.sha256(query.encode()).hexdigest()[:12]
+                    note(pack_name, label, f"SPARQL constraint not carried: {message} [query {digest}]")
+                else:
+                    note(pack_name, label, f"sh:{str(predicate).rsplit('#', 1)[-1]} {source.describe(s, value)} not carried")
+            for prop in subjects:
+                # Only a code list or pattern on the targeting property itself travels with the property.
+                whole = constraints and all(s.value(c, SH.path) == prop and prop in (set(codes) | set(patterns))
+                                            and set(s.predicates(c)) <= {SH.path, SH["in"], SH.pattern} | ANNOTATIONS
+                                            for c in constraints)
+                if prop in used and not whole:
+                    detail = "; ".join(sorted(source.describe(s, c) for c in constraints)) or "see the shape"
+                    note(pack_name, label, f"rule for any subject of {source.local(prop)} not carried: {detail}")
             rules = []
-            for constraint in s.objects(shape, SH.property):
+            for constraint in constraints if targets else []:
                 path = s.value(constraint, SH.path)
                 name = source.local(path) if isinstance(path, URIRef) else None
                 if name is None:
-                    note(pack_name, label, "property constraint on a path that is not a single pack property")
+                    note(pack_name, label, f"constraint on a path that is not a single pack property: {source.describe(s, constraint)}")
                     continue
                 severity = s.value(constraint, SH.severity) or s.value(shape, SH.severity)
                 if severity not in (None, SH.Violation):
-                    note(pack_name, label, f"{name}: {str(severity).rsplit('#', 1)[-1]} severity rule not enforced")
+                    note(pack_name, label, f"{name}: {str(severity).rsplit('#', 1)[-1]} severity rule not enforced: {source.describe(s, constraint)}")
                     continue
-                extra = sorted({str(k).rsplit("#", 1)[-1] for k in s.predicates(constraint)
-                                if k not in CARRIED | ANNOTATIONS})
-                if extra:
-                    note(pack_name, label, f"{name}: sh:{', sh:'.join(extra)} not carried")
+                for predicate, value in s.predicate_objects(constraint):
+                    if str(predicate).startswith(str(SH)) and predicate not in CARRIED | ANNOTATIONS:
+                        note(pack_name, label, f"{name}: sh:{str(predicate).rsplit('#', 1)[-1]} {source.describe(s, value)} not carried")
                 minimum, maximum = s.value(constraint, SH.minCount), s.value(constraint, SH.maxCount)
+                datatype, values = s.value(constraint, SH.datatype), s.value(constraint, SH["in"])
+                pattern = s.value(constraint, SH.pattern)
                 if properties.get(path) == OWL.ObjectProperty and path not in codes:
-                    if minimum is not None or maximum is not None:
-                        note(pack_name, label, f"{name}: relation cardinality not carried")
+                    for term, value in (("minCount", minimum), ("maxCount", maximum), ("in", values), ("datatype", datatype), ("pattern", pattern)):
+                        if value is not None:
+                            note(pack_name, label, f"{name}: relation sh:{term} {source.describe(s, value)} not carried")
                     continue
                 rule = {"path": name}
-                datatype = s.value(constraint, SH.datatype)
                 if datatype is not None:
                     rule["datatype"] = DATATYPES.get(datatype, "string")
+                    if datatype not in EXACT:
+                        note(pack_name, label, f"{name}: sh:datatype {source.describe(s, datatype)} only partly carried")
+                    if datatype in FORMATS:
+                        rule["pattern"] = FORMATS[datatype]
                 if minimum is not None:
                     rule["min_count"], rule["required"] = int(minimum), int(minimum) > 0
                 if maximum is not None:
                     rule["max_count"] = int(maximum)
-                values = s.value(constraint, SH["in"])
                 if values is not None:
                     rule["allowed_values"] = sorted(str(g.value(m, SKOS.notation) or source.local(m) or m)
                                                     for m in Collection(s, values))
-                pattern = s.value(constraint, SH.pattern)
                 if pattern is not None:
+                    if rule.get("pattern"):
+                        rules.append({"path": name, "pattern": rule["pattern"]})
                     rule["pattern"] = str(pattern)
+                    if s.value(constraint, SH.flags) is not None:
+                        rule.pop("pattern")
                 if maximum is not None and maximum.toPython() < rule.get("min_count", 0):
                     raise ValueError(f"{label}: maxCount below minCount on {name}")
                 rules.append(rule)
+            rules.sort(key=lambda r: json.dumps(r, sort_keys=True))
             # SHACL targets include subclass instances; Kognos matches one class, so repeat the shape.
             for cls in sorted({d for t in targets for d in below[t]} & names, key=source.local):
                 if rules:
@@ -200,6 +271,10 @@ def build(source, config):
                 for rule in rules:
                     declared[cls].setdefault(rule["path"], {"path": rule["path"]})
 
+        for cls in sorted(names, key=source.local):
+            if forms[cls]:
+                shapes.append({"shape_id": f"format:{source.local(cls)}", "target_class": source.local(cls),
+                               "properties": [rule for _, rule in sorted(forms[cls].items())]})
         for cls in sorted(names, key=source.local):
             shapes.append({"shape_id": f"declared:{source.local(cls)}", "target_class": source.local(cls),
                            "properties": [declared[cls][k] for k in sorted(declared[cls])]})
@@ -211,14 +286,20 @@ def build(source, config):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("kognita", type=Path, help="a checkout of the source repository")
-    parser.add_argument("--accept", action="store_true", help="accept a changed list of what is not carried")
-    parser.add_argument("--check", action="store_true", help="fail if the committed packs are out of date")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--accept", action="store_true", help="accept a changed list of what is not carried")
+    mode.add_argument("--check", action="store_true", help="fail if the committed packs are out of date")
     args = parser.parse_args()
     config = json.loads((ROOT / "tools" / "packs.json").read_text())
     folder = args.kognita / config["source_path"]
     packs, lost = build(Source(folder, config), config)
-    commit = subprocess.run(["git", "-C", str(folder), "log", "-1", "--format=%H", "--", "."],
-                            capture_output=True, text=True, check=True).stdout.strip()
+    def git(*command):
+        return subprocess.run(["git", "-C", str(folder), *command, "--", "pwm.ttl", "pwm-shapes.ttl", "src"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+
+    if git("status", "--porcelain"):
+        sys.exit("The source has uncommitted changes, so its commit would not describe the packs.")
+    commit = git("log", "-1", "--format=%H")
     old = json.loads(BASELINE.read_text()) if BASELINE.exists() else {}
     if lost != old and not args.accept:
         for pack in sorted(set(lost) | set(old)):

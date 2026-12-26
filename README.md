@@ -18,7 +18,9 @@ kognos validate --pack kognita-agov-ontology ...
 
 A pack checks the shape of a note: its class, properties, code values, relation endpoints and classification floor. **It is not a control.** Many PWM rules cannot be expressed in a pack, including its SPARQL constraints, relation cardinality and comparisons between values. A note that passes may still break them. Run the SHACL shapes for those rules, and enforce controls in Kognita.
 
-Every rule a pack leaves out is listed in [`tools/not_carried.json`](tools/not_carried.json). The build fails when that list changes, until someone reviews the change and accepts it.
+The rules a pack leaves out are listed in [`tools/not_carried.json`](tools/not_carried.json). One entry can cover more than one rule. The build stops when the list changes, until someone reviews the change and accepts it, and CI checks this on every push.
+
+**Limits in Kognos today.** Kognos reads numbers in a note's front matter as text, so a note with a numeric property fails. It also uses `classification` for its own levels, so `Fact`, `AuthorityScope`, `DocumentElement` and `DocumentSection`, which need PWM's C0 to C3 data class in that field, cannot pass as notes. Both fail safe, and checking entities through the Python API is not affected by the number limit.
 
 The `agov` pack has no wealth classes, so it rejects links into wealth data, such as `aboutClient` or `withClient`. Use the full pack for data that has them.
 

@@ -1,0 +1,24 @@
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the source the packs were built from, and Kognos
+        run: |
+          commit=$(python3 -c "import json; print(json.load(open('src/kognita_ontologies/packs/kognita-agov-ontology.json'))['source']['commit'])")
+          git clone -q https://github.com/mze3e/kognita ../kognita
+          git -C ../kognita checkout -q "$commit"
+          git clone -q --depth 1 https://github.com/mze3e/kognos ../kognos
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[build,test]' -e ../kognos
+      - run: python -m pytest -q
+        env:
+          KOGNITA_CHECKOUT: ../kognita
