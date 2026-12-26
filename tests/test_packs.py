@@ -162,7 +162,7 @@ def test_a_note_file_is_validated(tmp_path):
 @pytest.mark.parametrize("name", NAMES)
 def test_every_property_rule_is_carried_for_every_subclass_or_listed(name):
     """Read the source again, without the converter, and account for each part of each rule."""
-    from rdflib import RDFS, SH, XSD, Graph
+    from rdflib import RDFS, SH, SKOS, XSD, Graph
     from rdflib.collection import Collection
 
     folder = Path(CHECKOUT) / "docs" / "ontology" / "pwm"
@@ -187,7 +187,8 @@ def test_every_property_rule_is_carried_for_every_subclass_or_listed(name):
         if term == SH.pattern:
             return any(r.get("pattern") == str(value) for r in rules)
         if term == SH["in"]:
-            return any(len(r.get("allowed_values", [])) == len(list(Collection(graph, value))) for r in rules)
+            codes = sorted(str(onto.value(m, SKOS.notation) or local(m)) for m in Collection(graph, value))
+            return any(r.get("allowed_values") == codes for r in rules)
         if term == SH.datatype:
             return any(r.get("datatype") == kinds.get(value, "string") for r in rules)
         return False
@@ -208,14 +209,15 @@ def test_every_property_rule_is_carried_for_every_subclass_or_listed(name):
                             if not (listed or external or carried(shapes.get(f"{local(shape)}:{cls}", []), path, term, value))]
     for shape, prop in graph.subject_objects(SH.targetSubjectsOf):
         for constraint in graph.objects(shape, SH.property):
-            pattern = graph.value(constraint, SH.pattern)
-            if pattern is None or graph.value(constraint, SH.path) != prop:
+            if graph.value(constraint, SH.path) != prop:
                 continue
-            for cls in classes:
-                if any(r["path"] == local(prop) for r in shapes[f"declared:{cls}"]):
-                    checked += 1
-                    if not carried(shapes.get(f"format:{cls}", []), local(prop), SH.pattern, pattern):
-                        missing.append((local(shape), cls, local(prop), "pattern"))
+            for term, where in ((SH.pattern, "format"), (SH["in"], "declared")):
+                value = graph.value(constraint, term)
+                for cls in classes if value is not None else ():
+                    if any(r["path"] == local(prop) for r in shapes[f"declared:{cls}"]):
+                        checked += 1
+                        if not carried(shapes.get(f"{where}:{cls}", []), local(prop), term, value):
+                            missing.append((local(shape), cls, local(prop), local(term)))
     assert checked > 500
     assert not missing
 
@@ -262,6 +264,21 @@ def test_a_rule_turned_off_in_the_source_is_not_enforced(tmp_path):
     packs, _ = convert.build(source, config)
     rules = [p for s in packs["kognita-pwm-full-ontology"]["shapes"] for p in s["properties"] if p["path"] == "isin"]
     assert rules and not any("pattern" in r for r in rules)
+
+
+@needs_source
+def test_a_changed_query_prefix_changes_the_list():
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import convert
+    finally:
+        sys.path.pop(0)
+    config = json.loads((ROOT / "tools" / "packs.json").read_text())
+    source = convert.Source(Path(CHECKOUT) / config["source_path"], config)
+    declaration = next(source.shapes.subjects(convert.SH.namespace))
+    source.shapes.remove((declaration, convert.SH.namespace, None))
+    _, lost = convert.build(source, config)
+    assert lost != json.loads((ROOT / "tools" / "not_carried.json").read_text())
 
 
 def shape_named(source, name):

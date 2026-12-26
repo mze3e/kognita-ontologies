@@ -9,6 +9,7 @@ Installing one package should let both tools find a domain, such as agent govern
 1. **One package, two parts per domain.** An ontology pack tells Kognos what the records are. A control pack tells Kognita what to refuse, escalate or send for approval.
 2. **Installing only makes a domain available.** A named person activates it, against an exact content hash.
 3. **Fix how Kognita combines packs first.** Today, loading a second pack can weaken the first (see below).
+4. **Make both tools work for any regulated industry**, and prove it with a small healthcare domain before claiming it.
 
 ## How it would work
 
@@ -80,6 +81,51 @@ The converter already lists what an ontology pack cannot check. The full PWM pac
 
 `[covers]` is a claim by the pack's author, not proof, so the report must say "claimed". The pack's test scenarios are the evidence. Kognita's PWM mapping already links 16 private-banking rules to PWM terms, so that is the starting point.
 
+## Working for any regulated industry
+
+Three layers, only one of which should know the industry:
+
+| Layer | Example | Changes by industry? |
+|---|---|---|
+| Engine | Deny-first decisions, approvals, evidence, revocation | No |
+| Control pack | Suitability must pass, or patient consent must be on record | Yes |
+| Facts | Where an organization stores that consent | Yes, by organization |
+
+An ontology does not create controls. It defines "consent"; someone who knows the regulation still writes the rule.
+
+Some banking ideas are written into Kognita's engine today:
+
+- Recommendations to a client need a suitability check and a relationship manager (`communication.py`).
+- Audiences for claims are fixed as `rm` and `client` (`claims.py`, `verification.py`).
+- Delegated authority is tied to a `client` (`authority.py`).
+
+These become settings that a pack supplies, moved one at a time, with private banking as the first pack and no change to its decisions. **Moving a check into a pack must not make it optional.** A use case names the domain it needs, and Kognita refuses its requests while that domain's pack is not active.
+
+## Importing other ontologies
+
+OWL, RDFS, SKOS or SHACL file -> converter -> JSON pack and a list of gaps -> a person reviews -> Kognos
+
+- **The converter stays outside Kognos.** Kognos has no dependencies, and reading OWL needs a library. Conversion also loses rules, so a person must see what was lost before the pack is used.
+- **It must stop assuming PWM.** Today it expects PWM's file names, prefix and modules.
+- **OWL alone gives few checks.** It describes meaning, and usually does not say which fields a record must have. SHACL does. The converter must say how many checks a pack ends up with.
+- **Large ontologies need a selection**, such as chosen classes and everything they depend on.
+- **Pack names:** Kognos accepts only `kognita-<name>-ontology`. Other authors need their own names.
+- **Licenses:** record the source's license in the pack. Some healthcare terminologies restrict reuse, so check before publishing anything derived from one.
+
+## Healthcare as the second domain
+
+Chosen by the owner. It is a proof that the design is general, not a healthcare product, and not a claim of compliance with any health regulation.
+
+Keep it small, with invented data and three controls:
+
+1. No patient record is read without recorded consent for that purpose.
+2. No clinical recommendation reaches a patient without a clinician's approval.
+3. Only staff assigned to a patient can see that patient's record.
+
+It passes if all three work with a pack and facts alone, and no healthcare word is added to Kognita's engine or to Kognos. Anything that needs engine code shows where the engine is not yet general.
+
+The source ontology is still to be chosen, on license and on whether it includes SHACL or similar rules.
+
 ## Packaging
 
 `pip install kognita-ontologies[agov]` can only add other packages. It cannot select files inside one. Start with a single package and no extras. When there are enough domains to justify splitting, make `kognita-ontologies` an umbrella over one package per domain, and those extras will then work. Pack names stay the same, so nobody has to reactivate.
@@ -90,11 +136,14 @@ Other authors can publish packages in the same format. Installing any package ca
 
 Each is a separate reviewed change. Releases stay with the owner.
 
-1. **Kognita:** rules belong to their pack, name clashes stop the load, and removed rules are shown.
-2. **Kognita:** pack scope and declared facts.
-3. **Kognita:** find installed packs, and require a hash and a named person to load them.
-4. **Kognos:** pin the ontology pack in the vault, and reject duplicate pack names.
-5. **This repository:** add the private-banking control pack with `[covers]`, and the coverage report.
+1. **Kognita:** rules belong to their pack, name clashes stop the load, and dropped rules are shown.
+2. **Converter:** accept any OWL or SHACL source, tested on a public ontology that is not about banking.
+3. **Kognos:** accept other pack names, reject duplicates, and pin the ontology pack in the vault.
+4. **Kognita:** pack scope and declared facts.
+5. **Kognita:** find installed packs, and require a hash and a named person to load them.
+6. **Kognita:** move the banking ideas out of the engine, one at a time.
+7. **This repository:** add the private-banking control pack with `[covers]`, and the coverage report.
+8. **Healthcare proof:** a small ontology pack and control pack.
 
 Step 1 is worth doing even if the rest is not approved.
 

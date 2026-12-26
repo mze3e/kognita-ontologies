@@ -229,7 +229,10 @@ def build(source, config):
                 if predicate == SH.sparql:
                     query = str(s.value(value, SH.select) or s.value(value, SH.ask) or "")
                     message = s.value(value, SH.message) or s.value(shape, RDFS.label) or "SPARQL constraint"
-                    digest = hashlib.sha256(query.encode()).hexdigest()[:12]
+                    # A prefix can change what a query means, so it is part of the digest.
+                    prefixes = sorted(f"{s.value(d, SH.prefix)}={s.value(d, SH.namespace)}"
+                                      for owner in s.objects(value, SH.prefixes) for d in s.objects(owner, SH.declare))
+                    digest = hashlib.sha256("\n".join([query, *prefixes]).encode()).hexdigest()[:12]
                     note(pack_name, label, f"SPARQL constraint not carried: {message} [query {digest}]")
                 else:
                     note(pack_name, label, f"sh:{str(predicate).rsplit('#', 1)[-1]} {source.describe(s, value)} not carried")
