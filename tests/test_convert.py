@@ -253,6 +253,7 @@ def test_identical_unnamed_shapes_are_one(tmp_path):
     result, pack, _ = build(tmp_path, f"lib:n {D} .\n" + shape * 2)
     assert result.returncode == 0, result.stderr
     assert violations(pack, "Book", {})
+    assert len([s for s in pack.shapes if s.shape_id.startswith("shape-")]) == 1
 
 
 def test_a_superclass_written_with_the_shapes_counts(tmp_path):
@@ -411,3 +412,43 @@ def test_a_choice_with_some_value_leaves_the_link_open(tmp_path):
     assert convert(tmp_path, tmp_path / "c.json", tmp_path / "out").returncode == 0
     (relation,) = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json").relations
     assert relation.target_classes == []
+
+
+def test_code_lists_of_different_types_do_not_overlap(tmp_path):
+    shape = "lib:S{0} a sh:NodeShape ; sh:targetSubjectsOf lib:n ; sh:property [ sh:path lib:n ; sh:in ({1}) ] .\n"
+    _, pack, _ = build(tmp_path, f"lib:n {D} .\n" + shape.format(1, "1") + shape.format(2, "true"))
+    assert violations(pack, "Book", {"n": 1}) and violations(pack, "Book", {"n": True})
+
+
+def test_unnamed_shapes_that_differ_only_by_type_both_count(tmp_path):
+    shape = "[] a sh:NodeShape ; sh:targetClass lib:Book ; sh:property [ sh:path lib:n ; sh:in ({0}) ] .\n"
+    result, pack, _ = build(tmp_path, f"lib:n {D} .\n" + shape.format("1") + shape.format('"1"'))
+    assert result.returncode == 0, result.stderr
+    assert len([s for s in pack.shapes if s.shape_id.startswith("shape-")]) == 2
+
+
+@pytest.mark.parametrize("in_shapes,expected", [
+    ("lib:n rdfs:domain lib:Book ; rdfs:range xsd:integer .", None),
+    ("[] a owl:AllDisjointClasses ; owl:members (lib:Book lib:Film) .", "OWL AllDisjointClasses not carried"),
+])
+def test_statements_in_the_shapes_file_are_read(tmp_path, in_shapes, expected):
+    (tmp_path / "shapes.ttl").write_text(HEAD + in_shapes)
+    (tmp_path / "library.ttl").write_text(HEAD + "lib:Film a owl:Class . lib:n a owl:DatatypeProperty .")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["layout"]["shapes"] = ["shapes.ttl"]
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    result = convert(tmp_path, tmp_path / "c.json", tmp_path / "out")
+    assert result.returncode == 0, result.stderr
+    pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
+    lost = json.loads((tmp_path / "out" / "not_carried.json").read_text()).get("kognita-library-ontology", [])
+    if expected:
+        assert any(expected in line for line in lost), lost
+    else:
+        assert ("n", "Expected integer") in violations(pack, "Book", {"n": "5"})
+        assert ("n", "Undeclared property") in violations(pack, "Film", {"n": 5})
+
+
+def test_an_object_property_that_holds_codes_is_listed(tmp_path):
+    _, _, lost = build(tmp_path, """lib:kind a owl:ObjectProperty ; rdfs:domain lib:Book .
+        lib:S a sh:NodeShape ; sh:targetSubjectsOf lib:kind ; sh:property [ sh:path lib:kind ; sh:in (lib:a) ] .""")
+    assert any(line.startswith("codes: ") and "kind" in line for line in lost), lost

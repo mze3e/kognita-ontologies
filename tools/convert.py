@@ -66,7 +66,7 @@ class Source:
         layout = config["layout"]
         head = ""
         if "prefix_file" in layout:
-            head = "".join(line for line in (folder / layout["prefix_file"]).read_text().splitlines(True)
+            head = "".join(line for line in (folder / layout["prefix_file"]).read_text(encoding="utf-8").splitlines(True)
                            if line.startswith("@prefix"))
         self.files = set(layout["graph"]) | set(layout["shapes"])
         if "prefix_file" in layout:
@@ -78,13 +78,17 @@ class Source:
         for target, names in ((self.graph, layout["graph"]), (self.shapes, layout["shapes"])):
             for name in names:
                 target.parse(folder / name, format="turtle")
+        self.extra = Graph()
+        for name in layout["shapes"]:
+            if name not in layout["graph"]:
+                self.extra.parse(folder / name, format="turtle")
         main = layout.get("namespace") or str(dict(self.graph.namespaces())[layout["namespace_prefix"]])
         spaces = [("", main), *layout.get("other_namespaces", {}).items()]
         self.spaces = sorted(spaces, key=lambda item: -len(item[1]))  # The longest match wins.
         self.module = {}
         if "module_files" in layout:
             for name in sorted({m for pack in config["packs"].values() for m in pack["modules"]}):
-                text = (folder / layout["module_files"].format(name)).read_text()
+                text = (folder / layout["module_files"].format(name)).read_text(encoding="utf-8")
                 if layout.get("prefix_file") == layout["module_files"].format(name):
                     text = "".join(line for line in text.splitlines(True) if not line.startswith("@prefix"))
                 for subject in Graph().parse(data=head + text, format="turtle").subjects(RDF.type, None):
@@ -116,8 +120,8 @@ class Source:
         """The named classes of a domain or range, which may be a union."""
         if not isinstance(node, BNode):
             return [node]
-        union = self.graph.value(node, OWL.unionOf)
-        return list(Collection(self.graph, union)) if union else []
+        union = self.stated.value(node, OWL.unionOf)
+        return list(Collection(self.stated, union)) if union else []
 
     def describe(self, graph, node, seen=()):
         """A stable description of a value, so a changed bound or query changes the list."""
@@ -205,7 +209,7 @@ def superclasses(graph, cls):
 
 def build(source, config):
     g, s = source.graph, source.shapes
-    stated_in = g + s  # Superclasses and axioms count wherever they are written.
+    stated_in = source.stated = g + source.extra  # Superclasses, axioms, domains and ranges count wherever they are written.
     class_types = (OWL.Class, RDFS.Class)
     classes = {c for graph in (g, s) for kind in class_types for c in graph.subjects(RDF.type, kind)
                if source.local(c) and c in source.module and not source.deprecated(c)}
@@ -229,7 +233,7 @@ def build(source, config):
     unkinded = set()  # rdf:Property terms whose range does not say whether they hold a value or a link
     for p in g.subjects(RDF.type, RDF.Property):
         if source.local(p) and p in source.module and p not in properties and not source.deprecated(p):
-            ranged = g.value(p, RDFS.range)
+            ranged = stated_in.value(p, RDFS.range)
             if ranged is not None and str(ranged).startswith(str(XSD)):
                 properties[p] = OWL.DatatypeProperty
             elif ranged in classes:
@@ -333,14 +337,15 @@ def build(source, config):
             if not terms <= {SH.path, SH["in"], SH.pattern} or (properties.get(prop) != OWL.DatatypeProperty and prop not in coded):
                 continue  # Reported below.
             bad_pattern = SH.pattern in terms and not (usable(str(s.value(constraint, SH.pattern)))
-                          and DATATYPES.get(g.value(prop, RDFS.range)) == "string")
+                          and DATATYPES.get(stated_in.value(prop, RDFS.range)) == "string")
             if not bad_pattern:
                 general.add(constraint)  # One that cannot be enforced is reported below.
             if SH["in"] in terms:
                 allowed = notations(s.value(constraint, SH["in"]))
-                codes[prop] = [c for c in allowed if c in codes.get(prop, allowed)]
+                known = {(type(c), c) for c in codes.get(prop, allowed)}  # True == 1 in Python, not in SHACL.
+                codes[prop] = [c for c in allowed if (type(c), c) in known]
             if SH.pattern in terms and usable(str(s.value(constraint, SH.pattern))) \
-                    and DATATYPES.get(g.value(prop, RDFS.range)) == "string":
+                    and DATATYPES.get(stated_in.value(prop, RDFS.range)) == "string":
                 patterns.setdefault(prop, set()).add(str(s.value(constraint, SH.pattern)))
 
     as_restricted = config.get("links_only_as_restricted", False)
@@ -446,6 +451,7 @@ def build(source, config):
         forms = {c: {} for c in names}  # class -> extra pattern rules, one shape each
         used = set()  # properties some class of this pack has
         held = set()  # links narrowed to what their restrictions allow
+        unlinked = set()  # object properties whose values are codes
 
         def fully_carried(node):
             if node in carried_nodes:
@@ -485,12 +491,12 @@ def build(source, config):
             if source.module[p] in spec["modules"]:
                 note(pack_name, source.local(p), "property of no stated kind left out", p)
         for group in (OWL.AllDisjointClasses, OWL.AllDisjointProperties, OWL.AllDifferent):
-            for node in g.subjects(RDF.type, group):
-                members = [m for head in g.objects(node, OWL.members) for m in Collection(g, head)]
+            for node in stated_in.subjects(RDF.type, group):
+                members = [m for head in stated_in.objects(node, OWL.members) for m in Collection(stated_in, head)]
                 here = sorted(source.local(m) for m in members
                               if source.local(m) and source.module.get(m) in spec["modules"])
                 if here:
-                    note(pack_name, here[0], f"OWL {group.rsplit('#', 1)[-1]} not carried: {source.describe(g, node)}")
+                    note(pack_name, here[0], f"OWL {group.rsplit('#', 1)[-1]} not carried: {source.describe(stated_in, node)}")
 
         for term in g.subjects(OWL.deprecated, None):
             if source.local(term) and source.deprecated(term) and source.module.get(term) in spec["modules"]:
@@ -502,11 +508,11 @@ def build(source, config):
             def about(what, pack=pack_name, label=name, term=p):
                 note(pack, label, what, term)
             for predicate in (RDFS.domain, RDFS.range):
-                for node in g.objects(p, predicate):
+                for node in stated_in.objects(p, predicate):
                     if not source.members(node):  # Only a union is read. Anything else restricts nothing.
                         about(f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(g, node)}")
-            domain = [m for node in g.objects(p, RDFS.domain) for m in source.members(node)]
-            stated = list(g.objects(p, RDFS.domain))
+            domain = [m for node in stated_in.objects(p, RDFS.domain) for m in source.members(node)]
+            stated = list(stated_in.objects(p, RDFS.domain))
             open_domain = any(source.local(m) is None for m in domain)  # An external term does not restrict.
             if open_domain:
                 domain = []
@@ -518,12 +524,12 @@ def build(source, config):
             if holders:
                 used.add(p)
                 for predicate, word in ((RDFS.domain, "domain"), (RDFS.range, "range")):
-                    for member in (m for node in g.objects(p, predicate) for m in source.members(node)):
+                    for member in (m for node in stated_in.objects(p, predicate) for m in source.members(node)):
                         if kind == OWL.ObjectProperty or predicate == RDFS.domain:
                             if source.local(member) and member not in classes:
                                 about(f"{word} names {source.local(member)}, not a class of this source")
                 for predicate, word in ((RDFS.domain, "domains"), (RDFS.range, "ranges")):
-                    if len(list(g.objects(p, predicate))) > 1:
+                    if len(list(stated_in.objects(p, predicate))) > 1:
                         about(f"several {word} are read as any of them, which is looser than OWL")
                 if (kind == OWL.DatatypeProperty or p in coded) and (
                         open_domain or any(not source.members(node) for node in stated)):
@@ -533,7 +539,9 @@ def build(source, config):
                     if flag not in (OWL.ObjectProperty, OWL.DatatypeProperty, RDF.Property):
                         about(f"OWL {str(flag).rsplit('#', 1)[-1]} not carried")
             if kind == OWL.DatatypeProperty or p in coded:
-                ranges = list(g.objects(p, RDFS.range))
+                if kind == OWL.ObjectProperty and holders:
+                    unlinked.add(name)
+                ranges = list(stated_in.objects(p, RDFS.range))
                 ranged = ranges[0] if len(ranges) == 1 else None
                 entry = {"path": name}
                 if p in coded:  # Codes are text, unless the list holds numbers or booleans.
@@ -549,7 +557,7 @@ def build(source, config):
                 if p in codes:
                     entry["allowed_values"] = codes[p]
                 if ranged is not None and ranged not in EXACT and p not in coded:
-                    about(f"range {source.describe(g, ranged)} only partly carried")
+                    about(f"range {source.describe(stated_in, ranged)} only partly carried")
                 for c in holders:
                     declared[c][name] = dict(entry)
                     for i, pattern in enumerate(sorted(patterns.get(p, set()) | ({FORMATS[ranged]} if ranged in FORMATS else set()))):
@@ -557,11 +565,11 @@ def build(source, config):
                 continue
             if source.module[p] not in spec["modules"] and not holders:
                 continue  # Belongs to another pack and is used by no class here.
-            target = [m for node in g.objects(p, RDFS.range) for m in source.members(node)]
+            target = [m for node in stated_in.objects(p, RDFS.range) for m in source.members(node)]
             uses = {c: found for c, found in link_uses.get(p, {}).items() if c in names}
             # A use written in a way that is not read here would be refused, so then the link stays open.
             unread = any(node not in read for node in stated_in.subjects(OWL.onProperty, p))
-            if as_restricted and uses and not unread and not stated and not (p, RDFS.range, None) in g:
+            if as_restricted and uses and not unread and not stated and not (p, RDFS.range, None) in stated_in:
                 domain = list(uses)
                 holders = set(uses)
                 # A class that restricts only the count says nothing about the target.
@@ -583,6 +591,8 @@ def build(source, config):
             relations.append({"name": name, "source_classes": sorted(source.local(c) for c in holders) if domain else [],
                               "target_classes": sorted(source.local(c) for c in targets) if target else []})
 
+        if unlinked:
+            note(pack_name, "codes", f"these hold a code from a list, so they are not links and no range is checked: {', '.join(sorted(unlinked))}")
         # A link rule shows for the class it is stated on, or for the class that inherits it from outside the pack.
         narrowed = {p for p in link_uses if any(r["name"] == source.local(p) and r["target_classes"] for r in relations)
                     and p in held}
@@ -600,9 +610,16 @@ def build(source, config):
             | set(s.subjects(SH.targetSubjectsOf, None)) | set(s.subjects(SH.targetObjectsOf, None)) \
             | set(s.subjects(SH.targetNode, None)) | set(s.subjects(SH.target, None))
 
+        def exact(node, seen=()):
+            if not isinstance(node, BNode):
+                return node.n3()
+            if node in seen:
+                return "..."
+            return "[" + ";".join(sorted(f"{p.n3()} {exact(o, (*seen, node))}" for p, o in s.predicate_objects(node))) + "]"
+
         def base_label(shape):
             if isinstance(shape, BNode):  # Its id changes on every run, so name it by what it says.
-                return "shape-" + hashlib.sha256(source.describe(s, shape).encode()).hexdigest()[:12]
+                return "shape-" + hashlib.sha256(exact(shape).encode()).hexdigest()[:12]
             return source.local(shape) or str(shape).rsplit("#", 1)[-1]
 
         labels = [base_label(shape) for shape in every_shape]
@@ -677,7 +694,7 @@ def build(source, config):
                 minimum, maximum = s.value(constraint, SH.minCount), s.value(constraint, SH.maxCount)
                 datatype, values = s.value(constraint, SH.datatype), s.value(constraint, SH["in"])
                 pattern = s.value(constraint, SH.pattern)
-                effective = DATATYPES.get(datatype if datatype is not None else g.value(path, RDFS.range))
+                effective = DATATYPES.get(datatype if datatype is not None else stated_in.value(path, RDFS.range))
                 if pattern is not None and (effective != "string" or not usable(str(pattern))):
                     note(pack_name, label, f"{name}: sh:pattern {source.describe(s, pattern)} not carried")
                     pattern = None
@@ -787,7 +804,7 @@ def main():
     if not default and not args.out:
         parser.error("--out is required with another --config")
     out, baseline = args.out or PACKS, args.out / "not_carried.json" if args.out else BASELINE
-    config = json.loads(args.config.read_text())
+    config = json.loads(args.config.read_text(encoding="utf-8"))
     folder = args.source / config.get("source_path", "")
     source = Source(folder, config)
     packs, lost = build(source, config)
@@ -800,7 +817,7 @@ def main():
 
         if git("status", "--porcelain"):
             sys.exit("The source has uncommitted changes, so its commit would not describe the packs.")
-        origin = {"repository": config["source_repository"], "path": config["source_path"],
+        origin = {"repository": config["source_repository"], "path": config.get("source_path", ""),
                   "commit": git("log", "-1", "--format=%H")}
     else:  # Downloaded files have no commit, so their hashes identify them.
         origin = {"files": {name: hashlib.sha256((folder / name).read_bytes()).hexdigest() for name in source.files}}
