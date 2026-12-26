@@ -185,6 +185,24 @@ def restrictions(graph, classes_up):
 COUNTS = {OWL.cardinality: "exactly", OWL.minCardinality: "at least", OWL.maxCardinality: "at most"}
 
 
+def superclasses(graph, cls):
+    """The named classes every instance of cls belongs to, one step up."""
+    def members(node, seen):
+        both = graph.value(node, OWL.intersectionOf)
+        for member in Collection(graph, both) if both and node not in seen else ():
+            if isinstance(member, BNode):
+                yield from members(member, {*seen, node})
+            else:
+                yield member
+
+    for predicate in (RDFS.subClassOf, OWL.equivalentClass):
+        for node in graph.objects(cls, predicate):
+            if isinstance(node, BNode):
+                yield from members(node, set())
+            elif predicate == RDFS.subClassOf:
+                yield node
+
+
 def build(source, config):
     g, s = source.graph, source.shapes
     stated_in = g + s  # Superclasses and axioms count wherever they are written.
@@ -196,8 +214,8 @@ def build(source, config):
         """Every named superclass, whether or not it is a class of this source."""
         found, todo = {cls}, [cls]
         while todo:
-            for parent in stated_in.objects(todo.pop(), RDFS.subClassOf):
-                if not isinstance(parent, BNode) and parent not in found:
+            for parent in superclasses(stated_in, todo.pop()):
+                if parent not in found:
                     found.add(parent)
                     todo.append(parent)
         return found
@@ -329,6 +347,7 @@ def build(source, config):
     value_rules = {}  # (class, property) -> rule fields, from its own and inherited restrictions
     link_uses = {}  # property -> class -> the classes its restrictions allow as a target
     link_notes = {}  # class it is stated on -> texts about links that are not checked
+    link_targets = {}  # class it is stated on -> (property, text), unless the pack narrows the link to them
     carried_nodes = set()  # restrictions a pack states in full
     read = set()  # restrictions that say where their property is used
 
@@ -346,8 +365,12 @@ def build(source, config):
                 continue  # Reported as a restriction that is not carried.
             if options:  # Any one of them may hold, so only the targets they allow between them are known.
                 if properties[prop] == OWL.ObjectProperty:
-                    found = {m for option in options for value in stated_in.objects(option, OWL.allValuesFrom)
-                             for m in source.members(value) or [value]}
+                    # "Some value is an X" as one of the choices allows other targets beside it.
+                    open_choice = any((option, term, None) in stated_in
+                                      for option in options for term in (OWL.someValuesFrom, OWL.hasValue))
+                    found = set() if open_choice else {
+                        m for option in options for value in stated_in.objects(option, OWL.allValuesFrom)
+                        for m in source.members(value) or [value]}
                     link_uses.setdefault(prop, {}).setdefault(c, set()).update(found)
                     read.update(options)
                 continue  # The choice itself stays listed.
@@ -361,19 +384,16 @@ def build(source, config):
                 uses = link_uses.setdefault(prop, {}).setdefault(c, set())
                 if values is not None:
                     uses |= set(source.members(values)) or {values}
-                    if not as_restricted:
-                        link_notes.setdefault(stated_on, set()).add(
-                            f"{source.local(prop)} to {source.describe(stated_in, values)}")
-                    else:
-                        carried_nodes.add(node)
+                    link_targets.setdefault(stated_on, set()).add(
+                        (prop, f"{source.local(prop)} to {source.describe(stated_in, values)}"))
                 if count:
                     number = next(said[term] for term in COUNTS if term in said)
                     link_notes.setdefault(stated_on, set()).add(f"{source.local(prop)} {count} {number}")
                 if some is not None:
                     link_notes.setdefault(stated_on, set()).add(
                         f"{source.local(prop)} at least 1 {source.describe(stated_in, some)}")
-                if count or some is not None:
-                    carried_nodes.add(node)  # Listed with the class's link rules.
+                if set(said) <= set(COUNTS) | {OWL.allValuesFrom, OWL.someValuesFrom}:
+                    carried_nodes.add(node)  # Listed with the class's link rules, or narrowed.
                 continue
             rule = value_rules.setdefault((c, prop), {})
             whole = set(said) <= set(COUNTS) | {OWL.allValuesFrom, OWL.someValuesFrom}
@@ -389,6 +409,8 @@ def build(source, config):
             low = max([int(said[term]) for term in (OWL.cardinality, OWL.minCardinality) if term in said]
                       + ([1] if some is not None else []), default=0)
             high = min([int(said[term]) for term in (OWL.cardinality, OWL.maxCardinality) if term in said], default=None)
+            if low and (None, RDFS.subPropertyOf, prop) in stated_in:
+                low, whole = 0, False  # A value of a subproperty counts in OWL, and Kognos would not see it.
             if low:
                 rule["min_count"], rule["required"] = max(low, rule.get("min_count", 0)), True
             if high is not None:
@@ -397,9 +419,15 @@ def build(source, config):
                 whole = False  # Only that a value exists is checked, not that it has this type.
             if whole and (low or high is not None or values is not None):
                 carried_nodes.add(node)
+    impossible = {}  # class -> texts about restrictions that cannot all be met
     for (c, prop), rule in value_rules.items():
         if rule.get("max_count", rule.get("min_count", 0)) < rule.get("min_count", 0):
-            raise ValueError(f"{source.local(c)}: restrictions on {source.local(prop)} allow no value")
+            for field in ("min_count", "max_count", "required"):
+                rule.pop(field, None)
+            impossible.setdefault(c, set()).add(f"the counts on {source.local(prop)} allow no value")
+        if len(rule.get("patterns", ())) > 1:
+            rule.pop("patterns")
+            impossible.setdefault(c, set()).add(f"{source.local(prop)} must have two forms at once")
 
     packs, lost, listed = {}, {}, {}
 
@@ -417,13 +445,14 @@ def build(source, config):
         declared = {c: {"name": {"path": "name", "datatype": "string"}} for c in names}
         forms = {c: {} for c in names}  # class -> extra pattern rules, one shape each
         used = set()  # properties some class of this pack has
+        held = set()  # links narrowed to what their restrictions allow
 
         def fully_carried(node):
             if node in carried_nodes:
                 return True
             both = stated_in.value(node, OWL.intersectionOf)
             members = list(Collection(stated_in, both)) if both else []
-            return bool(members) and all(isinstance(m, BNode) and fully_carried(m) or m in classes for m in members)
+            return bool(members) and all(not isinstance(m, BNode) or fully_carried(m) for m in members)
 
         def axioms(term):
             """Report every axiom on a term that nothing here handles."""
@@ -441,13 +470,12 @@ def build(source, config):
 
         for c in names:
             axioms(c)
-        for c, texts in link_notes.items():
-            if c in names:
-                note(pack_name, source.local(c), f"link rules not checked: {', '.join(sorted(texts))}", c)
+        for c in names & set(impossible):
+            note(pack_name, source.local(c), f"restrictions not checked: {', '.join(sorted(impossible[c]))}", c)
         outside = {}
         for c in names:
-            for parent in stated_in.objects(c, RDFS.subClassOf):
-                if not isinstance(parent, BNode) and parent != OWL.Thing and parent not in names:
+            for parent in superclasses(stated_in, c):
+                if parent != OWL.Thing and parent not in names:
                     outside.setdefault(source.describe(g, parent), set()).add(source.local(c))
         for parent, children in outside.items():
             note(pack_name, "superclass", f"{parent} is not a class of this pack, named by {', '.join(sorted(children))}")
@@ -538,6 +566,8 @@ def build(source, config):
                 holders = set(uses)
                 # A class that restricts only the count says nothing about the target.
                 target = [] if any(not found for found in uses.values()) else sorted(set().union(*uses.values()), key=str)
+                if target and all(source.local(m) is not None for m in target):
+                    held.add(p)
                 if len({frozenset(found) for found in uses.values()}) > 1:
                     about("its target is checked across all classes that use it, not per class")
             open_target = any(source.local(m) is None for m in target)
@@ -552,6 +582,19 @@ def build(source, config):
                 about("relation not restricted: its source or target is an external term")
             relations.append({"name": name, "source_classes": sorted(source.local(c) for c in holders) if domain else [],
                               "target_classes": sorted(source.local(c) for c in targets) if target else []})
+
+        # A link rule shows for the class it is stated on, or for the class that inherits it from outside the pack.
+        narrowed = {p for p in link_uses if any(r["name"] == source.local(p) and r["target_classes"] for r in relations)
+                    and p in held}
+        link_lines = {}
+        for stated_on in set(link_notes) | set(link_targets):
+            texts = set(link_notes.get(stated_on, ())) \
+                | {text for prop, text in link_targets.get(stated_on, ()) if prop not in narrowed}
+            if texts and (stated_on in names or any(stated_on in up[c] for c in names)):
+                link_lines[stated_on] = texts
+        for stated_on, texts in link_lines.items():
+            note(pack_name, source.local(stated_on) or str(stated_on),
+                 f"link rules not checked: {', '.join(sorted(texts))}", stated_on)
 
         every_shape = set(s.subjects(RDF.type, SH.NodeShape)) | set(s.subjects(SH.targetClass, None)) \
             | set(s.subjects(SH.targetSubjectsOf, None)) | set(s.subjects(SH.targetObjectsOf, None)) \

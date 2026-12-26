@@ -353,3 +353,61 @@ def test_a_link_used_in_another_way_is_not_refused(tmp_path, other, targets):
     (relation,) = pack.relations
     assert sorted(relation.target_classes) == targets
     assert not relation.source_classes or "Film" in relation.source_classes
+
+
+@pytest.mark.parametrize("how", ["owl:equivalentClass", "rdfs:subClassOf"])
+def test_a_class_named_in_an_intersection_is_a_superclass(tmp_path, how):
+    _, pack, lost = build(tmp_path, f"""lib:n a owl:DatatypeProperty . lib:m a owl:DatatypeProperty .
+        lib:code a owl:DatatypeProperty ; rdfs:domain lib:Book .
+        lib:Book rdfs:subClassOf {only('n', 'owl:minCardinality 1')} .
+        lib:Novel a owl:Class ; {how} [ owl:intersectionOf (lib:Book {only('m', 'owl:minCardinality 1')}) ] .""")
+    assert ("n", "Property count is outside allowed range") in violations(pack, "Novel", {"m": "x"})
+    assert not violations(pack, "Novel", {"n": "x", "m": "x", "code": "c"})
+    assert not any("Class" in line or "restriction" in line for line in lost), lost
+
+
+@pytest.mark.parametrize("extra", [
+    "lib:by rdfs:domain lib:Book .",
+    f"lib:Film rdfs:subClassOf [ owl:complementOf {only('by', 'owl:allValuesFrom lib:Editor')} ] .",
+    f"lib:Film rdfs:subClassOf {only('by', 'owl:maxCardinality 1')} .",
+])
+def test_a_link_that_cannot_be_narrowed_is_listed(tmp_path, extra):
+    (tmp_path / "library.ttl").write_text(HEAD + f"""lib:by a owl:ObjectProperty . lib:Author a owl:Class .
+        lib:Editor a owl:Class . lib:Film a owl:Class .
+        lib:Book rdfs:subClassOf {only('by', 'owl:allValuesFrom lib:Author')} .
+        {extra}""")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["links_only_as_restricted"] = True
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    result = convert(tmp_path, tmp_path / "c.json", tmp_path / "out")
+    assert result.returncode == 0, result.stderr
+    lost = json.loads((tmp_path / "out" / "not_carried.json").read_text())["kognita-library-ontology"]
+    assert any(line.startswith("Book: link rules not checked: by to Author") for line in lost), lost
+
+
+@pytest.mark.parametrize("turtle,line", [
+    (f"lib:Book rdfs:subClassOf {only('n', 'owl:minCardinality 1')}, {only('n', 'owl:maxCardinality 0')} .",
+     "Book: restrictions not checked: the counts on n allow no value"),
+    (f"lib:Book rdfs:subClassOf {only('n', 'owl:allValuesFrom xsd:date')}, {only('n', 'owl:allValuesFrom xsd:dateTime')} .",
+     "Book: restrictions not checked: n must have two forms at once"),
+    (f"lib:k a owl:DatatypeProperty ; rdfs:subPropertyOf lib:n . lib:Book rdfs:subClassOf {only('n', 'owl:minCardinality 1')} .",
+     "Book: OWL class restriction not carried"),
+])
+def test_restrictions_that_would_refuse_valid_data_are_only_listed(tmp_path, turtle, line):
+    result, pack, lost = build(tmp_path, "lib:n a owl:DatatypeProperty . " + turtle)
+    assert result.returncode == 0, result.stderr
+    assert any(found.startswith(line) for found in lost), lost
+    assert not violations(pack, "Book", {})
+
+
+def test_a_choice_with_some_value_leaves_the_link_open(tmp_path):
+    (tmp_path / "library.ttl").write_text(HEAD + f"""lib:by a owl:ObjectProperty . lib:Author a owl:Class .
+        lib:Editor a owl:Class .
+        lib:Book rdfs:subClassOf [ owl:unionOf ({only('by', 'owl:allValuesFrom lib:Author')}
+            {only('by', 'owl:someValuesFrom lib:Editor')}) ] .""")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["links_only_as_restricted"] = True
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    assert convert(tmp_path, tmp_path / "c.json", tmp_path / "out").returncode == 0
+    (relation,) = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json").relations
+    assert relation.target_classes == []
