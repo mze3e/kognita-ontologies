@@ -53,7 +53,7 @@ kognos validate --pack build/kognita-brick-ontology.json ...
 - A term of the main namespace keeps its local name. A term of another listed namespace is written `prefix.name`. If two terms would share a name, the build stops.
 - Terms in modules are grouped by the files named in `module_files`. Without it, each namespace is a group, `main` or its prefix.
 - What the pack leaves out is written to `not_carried.json` in the output folder. Read it before relying on the pack. Once it is there, a changed list stops the build until you pass `--accept`.
-- The pack records the SHA-256 of each source file.
+- The pack records the SHA-256 of each file read.
 - A pack name must have the form `kognita-<domain>-ontology`, because Kognos accepts no other yet.
 
 A large ontology makes a large pack. Brick 1.4 gives 1,507 classes and a 9 MB file, takes a few minutes to build, and takes about 0.5 s for each entity checked.

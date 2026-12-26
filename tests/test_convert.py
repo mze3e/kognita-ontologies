@@ -62,8 +62,9 @@ def test_a_plain_property_is_a_value_or_a_link_by_its_range(library):
     "Item: constraint on a path that is not a single pack property",
     "note: several domains are read as any of them",
     "origin: domain is external or unreadable",
-    "superclasses: 1 links to classes outside this pack",
-    "axioms: 3 on external terms, unnamed classes or negative assertions",
+    "superclass: https://example.org/elsewhere#Thing is not a class of this pack, named by Item",
+    "source: unnamed class subClassOf",
+    "source: negative property assertion",
 ])
 def test_what_is_not_carried_is_listed(library, start):
     assert any(line.startswith(start) for line in library[2]), library[2]
@@ -112,3 +113,99 @@ def test_brick_converts_and_its_rules_hold(tmp_path):
     assert ("rec.poeType", "Value is not allowed") in violations(pack, "Ethernet_Port", {"rec.poeType": "zzz"})
     assert ("ref.ifcGlobalID", "Property count is outside allowed range") in violations(
         pack, "ref.IFCReference", {})
+
+
+HEAD = """@prefix lib: <https://example.org/library#> .
+@prefix ext: <https://example.org/elsewhere#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+lib:Book a owl:Class .
+"""
+
+
+def build(tmp_path, turtle, *extra):
+    (tmp_path / "library.ttl").write_text(HEAD + turtle)
+    result = convert(tmp_path, LIBRARY / "library.json", tmp_path / "out", *extra)
+    if result.returncode:
+        return result, None, []
+    pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
+    return result, pack, json.loads((tmp_path / "out" / "not_carried.json").read_text()).get(
+        "kognita-library-ontology", [])
+
+
+def test_a_property_with_no_range_takes_any_value(tmp_path):
+    _, pack, _ = build(tmp_path, """lib:n a owl:DatatypeProperty ; rdfs:domain lib:Book .
+        lib:S a sh:NodeShape ; sh:targetClass lib:Book ; sh:property [ sh:path lib:n ; sh:datatype xsd:int ] .""")
+    assert not violations(pack, "Book", {"n": 5})
+    assert ("n", "Expected integer") in violations(pack, "Book", {"n": "5"})
+
+
+def test_a_rule_on_an_outside_superclass_still_applies(tmp_path):
+    _, pack, _ = build(tmp_path, """lib:Book rdfs:subClassOf ext:Doc .
+        lib:code a owl:DatatypeProperty ; rdfs:domain lib:Book .
+        lib:S a sh:NodeShape ; sh:targetClass ext:Doc ; sh:property [ sh:path lib:code ; sh:minCount 1 ] .""")
+    assert ("code", "Property count is outside allowed range") in violations(pack, "Book", {})
+
+
+def test_number_and_boolean_lists_accept_their_values(tmp_path):
+    _, pack, lost = build(tmp_path, """lib:n a owl:DatatypeProperty ; rdfs:domain lib:Book ; rdfs:range xsd:integer .
+        lib:b a owl:DatatypeProperty ; rdfs:domain lib:Book ; rdfs:range xsd:boolean .
+        lib:S a sh:NodeShape ; sh:targetClass lib:Book ;
+            sh:property [ sh:path lib:n ; sh:in (1 2 3) ; sh:pattern "^[0-9]+$" ] , [ sh:path lib:b ; sh:in (true) ] .""")
+    assert not violations(pack, "Book", {"n": 2, "b": True})
+    assert ("n", "Value is not allowed") in violations(pack, "Book", {"n": 4})
+    assert any(line.startswith("S: n: sh:pattern") for line in lost), lost
+
+
+@pytest.mark.parametrize("turtle,start", [
+    ("ext:Foo a owl:Class .", "https://example.org/elsewhere: terms outside"),
+    ("lib:r a owl:TransitiveProperty .", "r: term not carried"),
+    ("lib:Novel rdfs:subClassOf lib:Book .", "Novel: term not carried"),
+    ("lib:n a owl:DatatypeProperty ; rdfs:domain ext:Doc . lib:Book rdfs:subClassOf ext:Other .", "n: domain is external"),
+    ("lib:x owl:sameAs lib:y .", "source: https://example.org/library#x sameAs"),
+    ("<https://example.org/library> a owl:Ontology ; owl:imports <https://example.org/other> .", "source: import of"),
+    ("lib:r a owl:ObjectProperty ; rdfs:range lib:Book, lib:Member . lib:Member a owl:Class .", "r: several ranges"),
+    ('lib:S a sh:NodeShape ; sh:targetClass ext:Doc ; sh:closed true .', "S: shape not carried"),
+    ("lib:S a sh:NodeShape ; sh:targetSubjectsOf rdfs:label ; sh:property [ sh:path lib:n ] .", "S: shape not carried"),
+    ('lib:code a owl:DatatypeProperty ; rdfs:domain lib:Book . '
+     'lib:S a sh:NodeShape ; sh:targetClass lib:Book ; sh:property [ sh:path lib:code ; sh:pattern "^\\\\p{L}+$" ] .',
+     "S: code: sh:pattern"),
+])
+def test_what_was_silent_is_now_listed(tmp_path, turtle, start):
+    result, _, lost = build(tmp_path, turtle)
+    assert result.returncode == 0, result.stderr
+    assert any(line.startswith(start) for line in lost), lost
+
+
+def test_a_class_declared_only_with_the_shapes_is_kept(tmp_path):
+    (tmp_path / "shapes.ttl").write_text(HEAD + "lib:Zine a rdfs:Class, sh:NodeShape .")
+    (tmp_path / "library.ttl").write_text(HEAD)
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["layout"]["shapes"] = ["shapes.ttl"]
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    assert convert(tmp_path, tmp_path / "c.json", tmp_path / "out").returncode == 0
+    pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
+    assert "Zine" in {e.name for e in pack.entity_types}
+
+
+def test_a_property_of_both_kinds_stops_the_build(tmp_path):
+    result, _, _ = build(tmp_path, "lib:r a owl:ObjectProperty, owl:DatatypeProperty .")
+    assert result.returncode != 0 and "cannot be both" in result.stderr
+
+
+def test_an_unnamed_shape_builds_the_same_twice(tmp_path):
+    turtle = "[] a sh:NodeShape ; sh:targetClass lib:Book ; sh:closed true ."
+    assert build(tmp_path, turtle)[0].returncode == 0
+    assert build(tmp_path, turtle, "--check")[0].returncode == 0
+
+
+def test_check_fails_without_the_list(tmp_path):
+    assert build(tmp_path, "")[0].returncode == 0
+    (tmp_path / "out" / "not_carried.json").unlink()
+    result = build(tmp_path, "", "--check")[0]
+    assert result.returncode != 0 and "is missing" in result.stderr
+    result = build(tmp_path, "lib:x owl:sameAs lib:y .")[0]
+    assert result.returncode != 0 and "newly not carried" in result.stdout
