@@ -266,3 +266,16 @@ def test_a_superclass_written_with_the_shapes_counts(tmp_path):
     assert result.returncode == 0, result.stderr
     pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
     assert ("code", "Property count is outside allowed range") in violations(pack, "Zine", {})
+
+
+def test_an_import_from_the_shapes_file_is_listed(tmp_path):
+    (tmp_path / "shapes.ttl").write_text(HEAD + "<https://example.org/shapes> a owl:Ontology ;"
+                                         " owl:imports <https://example.org/moreshapes> .")
+    (tmp_path / "library.ttl").write_text(HEAD)
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["layout"]["shapes"] = ["shapes.ttl"]
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    result = convert(tmp_path, tmp_path / "c.json", tmp_path / "out")
+    assert result.returncode == 0, result.stderr
+    lost = json.loads((tmp_path / "out" / "not_carried.json").read_text())["kognita-library-ontology"]
+    assert "source: import of https://example.org/moreshapes not loaded" in lost, lost

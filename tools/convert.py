@@ -223,8 +223,8 @@ def build(source, config):
     for shape in s.subjects(RDF.type, SH.PropertyShape):
         if shape in classes or (shape, SH.targetClass, None) in s:
             elsewhere.add(f"property shape {shape} has its own target, which is not carried")
-    loaded = set(g.subjects(RDF.type, OWL.Ontology))
-    for value in g.objects(None, OWL.imports):
+    loaded = set(stated_in.subjects(RDF.type, OWL.Ontology))
+    for value in stated_in.objects(None, OWL.imports):
         if value not in loaded:
             elsewhere.add(f"import of {value} not loaded")
     for node in g.subjects(RDF.type, OWL.NegativePropertyAssertion):
