@@ -1,1 +1,45 @@
 # kognita-ontologies
+
+Ontology packs for [Kognos](https://github.com/mze3e/kognos), generated from the OWL and SHACL sources in [Kognita](https://github.com/mze3e/kognita/tree/main/docs/ontology/pwm). Not yet published to PyPI.
+
+| Pack | Covers |
+|---|---|
+| `kognita-agov-ontology` | Agent and AI governance: authority, evidence, gateways, lifecycle, assurance |
+| `kognita-pwm-full-ontology` | All of the above, plus private wealth management |
+
+Kognos keeps its own small `kognita-pwm-ontology` as the default. Installing this package changes nothing until you name a pack:
+
+```sh
+pip install -e .          # from a checkout of this repository
+kognos validate --pack kognita-agov-ontology ...
+```
+
+## What a pack is, and is not
+
+A pack checks the shape of a note: its class, properties, code values, relation endpoints and classification floor. **It is not a control.** Many PWM rules cannot be expressed in a pack, including its SPARQL constraints, relation cardinality and comparisons between values. A note that passes may still break them. Run the SHACL shapes for those rules, and enforce controls in Kognita.
+
+The rules a pack leaves out are listed in [`tools/not_carried.json`](tools/not_carried.json). One entry can cover more than one rule. The build stops when the list changes, until someone reviews the change and accepts it, and CI checks this on every push.
+
+**Limits in Kognos today.** Kognos reads numbers in a note's front matter as text, so a note with a numeric property fails. It refuses `validFrom`, `versionId`, `contentHash`, `approvalStatus` and `classificationCeiling` as front-matter keys, because they resemble its own fields. It also uses `classification` for its own levels, so `Fact`, `AuthorityScope`, `DocumentElement` and `DocumentSection`, which need PWM's C0 to C3 data class in that field, cannot pass as notes. All of these fail safe: the note is refused. Checking entities through the Python API is not affected by the number or key limits. It takes about 0.1 s for each entity with the full pack, because Kognos rebuilds the pack on every check.
+
+The `agov` pack has no wealth classes, so it rejects links into wealth data, such as `aboutClient` or `withClient`. Use the full pack for data that has them.
+
+Wealth classes have a `confidential` classification floor and governance classes `internal`, set in [`tools/packs.json`](tools/packs.json). PWM itself does not set floors.
+
+A [proposal](docs/domain-packages.md) covers adding Kognita control packs to this package. It is not built.
+
+## Rebuilding
+
+The sources stay in Kognita for now. With a checkout of it:
+
+```sh
+pip install -e '.[build,test]'
+python tools/convert.py ../kognita            # add --accept after reviewing a changed list
+KOGNITA_CHECKOUT=../kognita python -m pytest  # also needs Kognos installed
+```
+
+Each pack records the source commit it was built from.
+
+## Other ontologies
+
+Kognos also loads a pack from a plain JSON file, and from any installed package that registers a `kognos.ontology_packs` entry point. A JSON file is only data. Installing a package runs its code, so install packs only from sources you trust.

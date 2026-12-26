@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kognita-ontologies"
+version = "0.1.0.dev0"
+description = "Ontology packs for Kognos, generated from the Kognita OWL and SHACL sources"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+build = ["rdflib>=7"]
+test = ["pytest>=8", "rdflib>=7"]
+
+[project.entry-points."kognos.ontology_packs"]
+kognita-agov-ontology = "kognita_ontologies:agov"
+kognita-pwm-full-ontology = "kognita_ontologies:pwm_full"
+
+[tool.setuptools.package-data]
+kognita_ontologies = ["packs/*.json"]

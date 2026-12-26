@@ -1,0 +1,20 @@
+{
+  "source_repository": "mze3e/kognita",
+  "source_path": "docs/ontology/pwm",
+  "packs": {
+    "kognita-agov-ontology": {
+      "modules": ["00-header", "06-governance", "07-evidence", "09-gateways-run-replay", "10-ingestion-policy-lifecycle", "11-agents-authority-fleets", "12-trust-resilience-assurance"]
+    },
+    "kognita-pwm-full-ontology": {
+      "modules": ["00-header", "02-core-parties", "03-compliance-suitability", "04-mandates-accounts-products", "05-interactions", "06-governance", "07-evidence", "09-gateways-run-replay", "10-ingestion-policy-lifecycle", "11-agents-authority-fleets", "12-trust-resilience-assurance", "13-business-scope", "91-deprecated"]
+    }
+  },
+  "classification_floors": {
+    "default": "internal",
+    "02-core-parties": "confidential",
+    "03-compliance-suitability": "confidential",
+    "04-mandates-accounts-products": "confidential",
+    "05-interactions": "confidential",
+    "13-business-scope": "confidential"
+  }
+}
