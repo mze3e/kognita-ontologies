@@ -233,10 +233,10 @@ def build(source, config):
     unkinded = set()  # rdf:Property terms whose range does not say whether they hold a value or a link
     for p in g.subjects(RDF.type, RDF.Property):
         if source.local(p) and p in source.module and p not in properties and not source.deprecated(p):
-            ranged = stated_in.value(p, RDFS.range)
-            if ranged is not None and str(ranged).startswith(str(XSD)):
+            ranges = list(stated_in.objects(p, RDFS.range))
+            if ranges and all(str(r).startswith(str(XSD)) for r in ranges):
                 properties[p] = OWL.DatatypeProperty
-            elif ranged in classes:
+            elif ranges and all(r in classes for r in ranges):
                 properties[p] = OWL.ObjectProperty
             else:
                 unkinded.add(p)
@@ -261,6 +261,11 @@ def build(source, config):
                 (shape, RDF.type, kind) in graph for kind in class_types for graph in (s, g)):
             found.append(shape)
         return found
+
+    def range_of(prop):
+        """Its range when it has exactly one. Picking one of several would change from run to run."""
+        ranges = list(stated_in.objects(prop, RDFS.range))
+        return ranges[0] if len(ranges) == 1 else None
 
     def short_hash(values):
         return hashlib.sha256("\n".join(sorted(values)).encode()).hexdigest()[:12]
@@ -287,7 +292,7 @@ def build(source, config):
         if value not in loaded:
             elsewhere.add(f"import of {value} not loaded")
     for node in g.subjects(RDF.type, OWL.NegativePropertyAssertion):
-        elsewhere.add(f"negative property assertion {source.describe(g, node)}")
+        elsewhere.add(f"negative property assertion {source.describe(stated_in, node)}")
 
     def active(node):
         return str(s.value(node, SH.deactivated)) != "true"
@@ -337,7 +342,7 @@ def build(source, config):
             if not terms <= {SH.path, SH["in"], SH.pattern} or (properties.get(prop) != OWL.DatatypeProperty and prop not in coded):
                 continue  # Reported below.
             bad_pattern = SH.pattern in terms and not (usable(str(s.value(constraint, SH.pattern)))
-                          and DATATYPES.get(stated_in.value(prop, RDFS.range)) == "string")
+                          and DATATYPES.get(range_of(prop)) == "string")
             if not bad_pattern:
                 general.add(constraint)  # One that cannot be enforced is reported below.
             if SH["in"] in terms:
@@ -345,7 +350,7 @@ def build(source, config):
                 known = {(type(c), c) for c in codes.get(prop, allowed)}  # True == 1 in Python, not in SHACL.
                 codes[prop] = [c for c in allowed if (type(c), c) in known]
             if SH.pattern in terms and usable(str(s.value(constraint, SH.pattern))) \
-                    and DATATYPES.get(stated_in.value(prop, RDFS.range)) == "string":
+                    and DATATYPES.get(range_of(prop)) == "string":
                 patterns.setdefault(prop, set()).add(str(s.value(constraint, SH.pattern)))
 
     as_restricted = config.get("links_only_as_restricted", False)
@@ -482,7 +487,7 @@ def build(source, config):
         for c in names:
             for parent in superclasses(stated_in, c):
                 if parent != OWL.Thing and parent not in names:
-                    outside.setdefault(source.describe(g, parent), set()).add(source.local(c))
+                    outside.setdefault(source.describe(stated_in, parent), set()).add(source.local(c))
         for parent, children in outside.items():
             note(pack_name, "superclass", f"{parent} is not a class of this pack, named by {', '.join(sorted(children))}")
         for text in elsewhere:
@@ -510,7 +515,7 @@ def build(source, config):
             for predicate in (RDFS.domain, RDFS.range):
                 for node in stated_in.objects(p, predicate):
                     if not source.members(node):  # Only a union is read. Anything else restricts nothing.
-                        about(f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(g, node)}")
+                        about(f"OWL {predicate.rsplit('#', 1)[-1]} not carried: {source.describe(stated_in, node)}")
             domain = [m for node in stated_in.objects(p, RDFS.domain) for m in source.members(node)]
             stated = list(stated_in.objects(p, RDFS.domain))
             open_domain = any(source.local(m) is None for m in domain)  # An external term does not restrict.
@@ -694,7 +699,7 @@ def build(source, config):
                 minimum, maximum = s.value(constraint, SH.minCount), s.value(constraint, SH.maxCount)
                 datatype, values = s.value(constraint, SH.datatype), s.value(constraint, SH["in"])
                 pattern = s.value(constraint, SH.pattern)
-                effective = DATATYPES.get(datatype if datatype is not None else stated_in.value(path, RDFS.range))
+                effective = DATATYPES.get(datatype if datatype is not None else range_of(path))
                 if pattern is not None and (effective != "string" or not usable(str(pattern))):
                     note(pack_name, label, f"{name}: sh:pattern {source.describe(s, pattern)} not carried")
                     pattern = None

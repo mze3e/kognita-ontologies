@@ -15,9 +15,10 @@ LIBRARY = ROOT / "tests" / "fixtures" / "library"
 BRICK = os.environ.get("BRICK_DIR")
 
 
-def convert(source, config, out, *extra):
+def convert(source, config, out, *extra, env=None):
     return subprocess.run([sys.executable, str(ROOT / "tools" / "convert.py"), str(source), "--config", str(config),
-                           "--out", str(out), *extra], capture_output=True, text=True)
+                           "--out", str(out), *extra], capture_output=True, text=True,
+                          env={**os.environ, **env} if env else None)
 
 
 @pytest.fixture(scope="module")
@@ -452,3 +453,21 @@ def test_an_object_property_that_holds_codes_is_listed(tmp_path):
     _, _, lost = build(tmp_path, """lib:kind a owl:ObjectProperty ; rdfs:domain lib:Book .
         lib:S a sh:NodeShape ; sh:targetSubjectsOf lib:kind ; sh:property [ sh:path lib:kind ; sh:in (lib:a) ] .""")
     assert any(line.startswith("codes: ") and "kind" in line for line in lost), lost
+
+
+def test_a_property_with_several_ranges_builds_the_same_every_time(tmp_path):
+    (tmp_path / "library.ttl").write_text(HEAD + """lib:p a rdf:Property ; rdfs:range lib:Book, ext:Person .
+        lib:n a owl:DatatypeProperty ; rdfs:range xsd:string, xsd:integer .
+        lib:S a sh:NodeShape ; sh:targetSubjectsOf lib:n ; sh:property [ sh:path lib:n ; sh:pattern "a" ] .""")
+    seen = set()
+    for seed in range(8):
+        result = convert(tmp_path, LIBRARY / "library.json", tmp_path / str(seed), env={"PYTHONHASHSEED": str(seed)})
+        assert result.returncode == 0, result.stderr
+        seen.add(tuple((tmp_path / str(seed) / name).read_text()
+                       for name in ("kognita-library-ontology.json", "not_carried.json")))
+    assert len(seen) == 1
+
+
+def test_a_domain_that_is_not_read_is_listed_with_what_it_says(tmp_path):
+    _, _, lost = build(tmp_path, "lib:n a owl:DatatypeProperty ; rdfs:domain [ owl:complementOf lib:Book ] .")
+    assert any(line.startswith("n: OWL domain not carried: [") and "Book" in line for line in lost), lost
