@@ -6594,6 +6594,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -6606,8 +6610,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -6680,6 +6692,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -6692,8 +6708,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -6766,6 +6790,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -6778,8 +6806,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -6852,6 +6888,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -6864,8 +6904,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -6938,6 +6986,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -6950,8 +7002,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7024,6 +7084,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7036,8 +7100,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7110,6 +7182,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7122,8 +7198,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7196,6 +7280,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7208,8 +7296,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7282,6 +7378,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7294,8 +7394,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7368,6 +7476,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7380,8 +7492,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7454,6 +7574,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7466,8 +7590,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7540,6 +7672,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7552,8 +7688,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7626,6 +7770,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7638,8 +7786,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7712,6 +7868,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7724,8 +7884,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7798,6 +7966,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7810,8 +7982,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7884,6 +8064,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7896,8 +8080,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -7970,6 +8162,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -7982,8 +8178,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8056,6 +8260,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8068,8 +8276,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8142,6 +8358,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8154,8 +8374,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8228,6 +8456,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8240,8 +8472,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8314,6 +8554,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8326,8 +8570,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8400,6 +8652,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8412,8 +8668,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8486,6 +8750,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8498,8 +8766,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8572,6 +8848,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8584,8 +8864,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8658,6 +8946,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8670,8 +8962,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8744,6 +9044,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8756,8 +9060,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8830,6 +9142,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8842,8 +9158,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -8916,6 +9240,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -8928,8 +9256,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9002,6 +9338,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9014,8 +9354,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9088,6 +9436,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9100,8 +9452,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9174,6 +9534,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9186,8 +9550,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9264,6 +9636,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9276,8 +9652,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9350,6 +9734,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9362,8 +9750,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9436,6 +9832,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9448,8 +9848,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9522,6 +9930,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9534,8 +9946,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9608,6 +10028,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9620,8 +10044,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9694,6 +10126,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9706,8 +10142,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9780,6 +10224,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9792,8 +10240,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9866,6 +10322,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9878,8 +10338,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -9952,6 +10420,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -9964,8 +10436,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10038,6 +10518,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10050,8 +10534,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10124,6 +10616,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10136,8 +10632,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10210,6 +10714,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10222,8 +10730,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10296,6 +10812,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10308,8 +10828,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10382,6 +10910,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10394,8 +10926,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10468,6 +11008,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10480,8 +11024,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10554,6 +11106,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10566,8 +11122,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10640,6 +11204,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10652,8 +11220,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10726,6 +11302,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10738,8 +11318,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10812,6 +11400,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10824,8 +11416,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10898,6 +11498,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10910,8 +11514,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -10984,6 +11596,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -10996,8 +11612,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11078,6 +11702,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11090,8 +11718,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11164,6 +11800,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11176,8 +11816,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11250,6 +11898,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11262,8 +11914,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11336,6 +11996,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11348,8 +12012,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11422,6 +12094,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11434,8 +12110,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11508,6 +12192,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11520,8 +12208,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11594,6 +12290,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11606,8 +12306,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11680,6 +12388,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11692,8 +12404,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11766,6 +12486,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11778,8 +12502,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11852,6 +12584,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11864,8 +12600,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -11942,6 +12686,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -11954,8 +12702,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12028,6 +12784,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12040,8 +12800,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12114,6 +12882,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12126,8 +12898,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12200,6 +12980,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12212,8 +12996,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12286,6 +13078,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12298,8 +13094,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12372,6 +13176,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12384,8 +13192,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12458,6 +13274,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12470,8 +13290,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12544,6 +13372,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12556,8 +13388,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12630,6 +13470,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12642,8 +13486,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12716,6 +13568,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "effectiveAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12732,8 +13588,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12806,6 +13670,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12818,8 +13686,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12892,6 +13768,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12904,8 +13784,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -12978,6 +13866,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -12990,8 +13882,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13064,6 +13964,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13076,8 +13980,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13150,6 +14062,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13162,8 +14078,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13236,6 +14160,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13248,8 +14176,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13322,6 +14258,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13334,8 +14274,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13408,6 +14356,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13420,8 +14372,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13494,6 +14454,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13506,8 +14470,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13580,6 +14552,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13592,8 +14568,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13666,6 +14650,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13678,8 +14666,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13752,6 +14748,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13764,8 +14764,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13838,6 +14846,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13850,8 +14862,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -13924,6 +14944,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -13936,8 +14960,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14010,6 +15042,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14022,8 +15058,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14096,6 +15140,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14108,8 +15156,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14182,6 +15238,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14194,8 +15254,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14268,6 +15336,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14280,8 +15352,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14354,6 +15434,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14366,8 +15450,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14440,6 +15532,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14452,8 +15548,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14526,6 +15630,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14538,8 +15646,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14612,6 +15728,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14624,8 +15744,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14698,6 +15826,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14710,8 +15842,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14784,6 +15924,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14796,8 +15940,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14870,6 +16022,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14882,8 +16038,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -14956,6 +16120,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -14968,8 +16136,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15042,6 +16218,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15054,8 +16234,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15128,6 +16316,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15140,8 +16332,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15214,6 +16414,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "executedAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15230,8 +16434,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15304,6 +16516,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15316,8 +16532,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15390,6 +16614,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15402,8 +16630,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15476,6 +16712,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15488,8 +16728,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15562,6 +16810,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15574,8 +16826,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15648,6 +16908,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15660,8 +16924,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15734,6 +17006,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15746,8 +17022,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15820,6 +17104,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15832,8 +17120,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15906,6 +17202,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -15918,8 +17218,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -15992,6 +17300,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16004,8 +17316,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16078,6 +17398,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16090,8 +17414,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16164,6 +17496,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16176,8 +17512,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16250,6 +17594,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16262,8 +17610,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16336,6 +17692,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16348,8 +17708,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16422,6 +17790,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16434,8 +17806,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16508,6 +17888,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16520,8 +17904,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16594,6 +17986,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16606,8 +18002,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16680,6 +18084,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16692,8 +18100,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16766,6 +18182,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16778,8 +18198,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16852,6 +18280,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16864,8 +18296,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -16938,6 +18378,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -16950,8 +18394,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17024,6 +18476,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17036,8 +18492,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17110,6 +18574,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17122,8 +18590,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17196,6 +18672,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17208,8 +18688,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17282,6 +18770,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17294,8 +18786,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17368,6 +18868,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17380,8 +18884,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17454,6 +18966,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17466,8 +18982,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17540,6 +19064,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17552,8 +19080,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17626,6 +19162,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17638,8 +19178,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17712,6 +19260,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17724,8 +19276,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17798,6 +19358,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17810,8 +19374,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17884,6 +19456,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17896,8 +19472,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -17970,6 +19554,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -17982,8 +19570,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18056,6 +19652,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18068,8 +19668,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18142,6 +19750,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18154,8 +19766,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18228,6 +19848,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18240,8 +19864,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18314,6 +19946,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18326,8 +19962,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18400,6 +20044,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18412,8 +20060,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18486,6 +20142,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18498,8 +20158,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18572,6 +20240,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18584,8 +20256,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18658,6 +20338,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18670,8 +20354,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18744,6 +20436,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18756,8 +20452,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18830,6 +20534,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18842,8 +20550,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -18916,6 +20632,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -18928,8 +20648,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19002,6 +20730,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19014,8 +20746,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19088,6 +20828,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19100,8 +20844,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19174,6 +20926,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19186,8 +20942,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19260,6 +21024,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19272,8 +21040,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19346,6 +21122,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19358,8 +21138,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19432,6 +21220,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19444,8 +21236,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19518,6 +21318,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19530,8 +21334,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19604,6 +21416,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19616,12 +21432,20 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
     },
     {
      "path": "memoryExpiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19694,6 +21518,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19706,8 +21534,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19780,6 +21616,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19792,8 +21632,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19866,6 +21714,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19878,8 +21730,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -19952,6 +21812,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -19964,8 +21828,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20038,6 +21910,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20050,8 +21926,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20124,6 +22008,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20136,8 +22024,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20210,6 +22106,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20222,8 +22122,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20296,6 +22204,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20308,8 +22220,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20382,6 +22302,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20394,8 +22318,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20468,6 +22400,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20480,8 +22416,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20558,6 +22502,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20570,8 +22518,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20644,6 +22600,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20656,8 +22616,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20730,6 +22698,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20742,8 +22714,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20816,6 +22796,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20828,8 +22812,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20902,6 +22894,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -20914,8 +22910,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -20988,6 +22992,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21000,8 +23008,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21074,6 +23090,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21086,8 +23106,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21160,6 +23188,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21172,8 +23204,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21246,6 +23286,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21258,8 +23302,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21332,6 +23384,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21344,8 +23400,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21418,6 +23482,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21430,8 +23498,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21504,6 +23580,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21516,8 +23596,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21590,6 +23678,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21602,8 +23694,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21676,6 +23776,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21688,8 +23792,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21762,6 +23874,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21774,8 +23890,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21848,6 +23972,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21860,8 +23988,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -21934,6 +24070,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -21946,8 +24086,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22020,6 +24168,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22032,8 +24184,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22106,6 +24266,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22118,8 +24282,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22192,6 +24364,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22204,8 +24380,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22278,6 +24462,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22290,8 +24478,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22364,6 +24560,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22376,8 +24576,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22450,6 +24658,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22462,8 +24674,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22536,6 +24756,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22548,8 +24772,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22622,6 +24854,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22634,8 +24870,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22708,6 +24952,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22720,8 +24968,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22794,6 +25050,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22806,8 +25066,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22880,6 +25148,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22892,8 +25164,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -22966,6 +25246,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -22978,8 +25262,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23052,6 +25344,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23064,8 +25360,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23138,6 +25442,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23150,8 +25458,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23224,6 +25540,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23236,8 +25556,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23310,6 +25638,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23322,8 +25654,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23396,6 +25736,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23408,8 +25752,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23482,6 +25834,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23494,8 +25850,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23568,6 +25932,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23580,8 +25948,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23654,6 +26030,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23666,8 +26046,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23740,6 +26128,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23752,8 +26144,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23826,6 +26226,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23838,8 +26242,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23912,6 +26324,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -23924,8 +26340,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -23998,6 +26422,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24010,8 +26438,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24084,6 +26520,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24096,8 +26536,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24170,6 +26618,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24182,8 +26634,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24256,6 +26716,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24268,8 +26732,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24342,6 +26814,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24354,8 +26830,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24432,6 +26916,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24444,8 +26932,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24518,6 +27014,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24530,8 +27030,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24604,6 +27112,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24616,8 +27128,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24690,6 +27210,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24702,8 +27226,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24776,6 +27308,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24788,8 +27324,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24862,6 +27406,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24874,8 +27422,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -24948,6 +27504,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -24960,8 +27520,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25034,6 +27602,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25046,8 +27618,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25120,6 +27700,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25132,8 +27716,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25206,6 +27798,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25218,8 +27814,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25292,6 +27896,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25304,8 +27912,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25378,6 +27994,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25390,8 +28010,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25464,6 +28092,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25476,8 +28108,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25550,6 +28190,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25562,8 +28206,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25636,6 +28288,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25648,8 +28304,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25722,6 +28386,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25734,8 +28402,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25808,6 +28484,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25820,8 +28500,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25894,6 +28582,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25906,8 +28598,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -25984,6 +28684,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -25996,8 +28700,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26074,6 +28786,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26086,8 +28802,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26160,6 +28884,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26172,8 +28900,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26246,6 +28982,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26258,8 +28998,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26332,6 +29080,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26344,8 +29096,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26418,6 +29178,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26430,8 +29194,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26508,6 +29280,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26520,8 +29296,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26554,6 +29338,10 @@
     {
      "path": "reviewedAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
+    },
+    {
+     "path": "taxResidenceCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "validFrom",
@@ -26594,6 +29382,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26606,8 +29398,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26680,6 +29480,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26692,8 +29496,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26766,6 +29578,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26778,8 +29594,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26852,6 +29676,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26864,8 +29692,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -26938,6 +29774,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -26950,8 +29790,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27024,6 +29872,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27036,8 +29888,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27110,6 +29970,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27122,8 +29986,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27196,6 +30068,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27208,8 +30084,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27282,6 +30166,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27294,8 +30182,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27368,6 +30264,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27380,8 +30280,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27454,6 +30362,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27466,8 +30378,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27540,6 +30460,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27552,8 +30476,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27626,6 +30558,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27638,8 +30574,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27712,6 +30656,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27724,8 +30672,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27802,6 +30758,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27814,8 +30774,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27888,6 +30856,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27900,8 +30872,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",
@@ -27974,6 +30954,10 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "domicileCountry",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "expiresAt",
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
@@ -27986,8 +30970,16 @@
      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
     },
     {
+     "path": "jurisdictionCode",
+     "pattern": "^[A-Z]{2}$"
+    },
+    {
      "path": "legalEntityIdentifier",
      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+    },
+    {
+     "path": "nationalityCountry",
+     "pattern": "^[A-Z]{2}$"
     },
     {
      "path": "nextReviewDate",

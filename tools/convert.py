@@ -23,10 +23,10 @@ SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 DATATYPES = {XSD.boolean: "boolean", XSD.integer: "integer", XSD.nonNegativeInteger: "integer",
              XSD.positiveInteger: "integer", XSD.decimal: "number", XSD.double: "number"}
 ZONE = r"(Z|[+-]\d{2}:\d{2})?$"
-# Kognos reads dates as text, so their form is checked by pattern.
+# Kognos reads dates as text, so only their form is checked: 2026-02-30 passes.
 FORMATS = {XSD.date: r"^\d{4}-\d{2}-\d{2}" + ZONE, XSD.dateTime: r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?" + ZONE}
 # Datatypes a pack states in full. Any other loses something and is reported.
-EXACT = {XSD.boolean, XSD.integer, XSD.decimal, XSD.double, XSD.string, XSD.date, XSD.dateTime}
+EXACT = {XSD.boolean, XSD.integer, XSD.decimal, XSD.double, XSD.string}
 # What the converter handles on a property constraint and on a shape. Every other SHACL term is reported.
 CARRIED = {SH.path, SH.minCount, SH.maxCount, SH.datatype, SH["in"], SH.pattern}
 ANNOTATIONS = {SH.name, SH.description, SH.order, SH.group, SH.severity, SH.message}
@@ -62,7 +62,13 @@ class Source:
     def describe(self, graph, node, seen=()):
         """A stable description of a value, so a changed bound or query changes the list."""
         if isinstance(node, URIRef):
-            return self.local(node) or str(node).rsplit("#", 1)[-1]
+            name = self.local(node) or str(node).rsplit("#", 1)[-1]
+            rules = [(p, o) for p, o in graph.predicate_objects(node) if str(p).startswith(str(SH)) and p != SH.message]
+            if graph is not self.shapes or not rules or node in seen:
+                return name
+            # Another shape used here: a change to its rules must show, not only a change of name.
+            text = "; ".join(sorted(f"{self.describe(graph, p)} {self.describe(graph, o, (*seen, node))}" for p, o in rules))
+            return f"{name} [rules {hashlib.sha256(text.encode()).hexdigest()[:12]}]"
         if not isinstance(node, BNode):
             text = str(node)
             return text if len(text) <= 60 else "text " + hashlib.sha256(text.encode()).hexdigest()[:12]
@@ -100,22 +106,39 @@ def build(source, config):
             if source.local(p) and p in source.module and not source.deprecated(p):
                 properties[p] = kind
 
-    codes = {}  # property -> allowed notations, from the generated code-list shapes
-    for shape in s.subjects(RDF.type, SH.NodeShape):
-        prop = s.value(shape, SH.targetSubjectsOf)
-        for constraint in s.objects(shape, SH.property):
-            values = s.value(constraint, SH["in"])
-            if prop is not None and values is not None and s.value(constraint, SH.path) == prop:
-                members = list(Collection(s, values))
-                codes[prop] = sorted(str(g.value(m, SKOS.notation) or source.local(m) or m) for m in members)
+    def active(node):
+        return str(s.value(node, SH.deactivated)) != "true"
 
-    patterns = {}  # property -> patterns that hold wherever the property is used
+    def severity(shape, constraint):
+        return s.value(constraint, SH.severity) or s.value(shape, SH.severity) or SH.Violation
+
+    def notations(values):
+        return sorted(str(g.value(m, SKOS.notation) or source.local(m) or m) for m in Collection(s, values))
+
+    # Rules for any subject of a property, about that property, travel with the property.
+    coded = set()  # properties whose values are codes, whether or not the list is enforced
+    codes, patterns, general = {}, {}, set()
     for shape in s.subjects(RDF.type, SH.NodeShape):
-        prop = s.value(shape, SH.targetSubjectsOf)
+        subjects = set(s.objects(shape, SH.targetSubjectsOf))
         for constraint in s.objects(shape, SH.property):
-            pattern = s.value(constraint, SH.pattern)
-            if prop is not None and pattern is not None and s.value(constraint, SH.path) == prop:
-                patterns.setdefault(prop, set()).add(str(pattern))
+            prop, values = s.value(constraint, SH.path), s.value(constraint, SH["in"])
+            if prop in subjects and values is not None:
+                coded.add(prop)
+    for shape in s.subjects(RDF.type, SH.NodeShape):
+        subjects = set(s.objects(shape, SH.targetSubjectsOf))
+        for constraint in s.objects(shape, SH.property):
+            prop = s.value(constraint, SH.path)
+            if prop not in subjects or not active(shape) or not active(constraint) or severity(shape, constraint) != SH.Violation:
+                continue
+            terms = {t for t in s.predicates(constraint) if str(t).startswith(str(SH))} - ANNOTATIONS - {SH.deactivated}
+            if not terms <= {SH.path, SH["in"], SH.pattern} or (properties.get(prop) != OWL.DatatypeProperty and prop not in coded):
+                continue  # Reported below.
+            general.add(constraint)
+            if SH["in"] in terms:
+                allowed = notations(s.value(constraint, SH["in"]))
+                codes[prop] = [c for c in allowed if c in codes.get(prop, allowed)]
+            if SH.pattern in terms:
+                patterns.setdefault(prop, set()).add(str(s.value(constraint, SH.pattern)))
 
     packs, lost = {}, {}
 
@@ -158,12 +181,12 @@ def build(source, config):
                 for flag in g.objects(p, RDF.type):
                     if flag not in (OWL.ObjectProperty, OWL.DatatypeProperty):
                         note(pack_name, name, f"OWL {str(flag).rsplit('#', 1)[-1]} not carried")
-            if kind == OWL.DatatypeProperty or p in codes:
+            if kind == OWL.DatatypeProperty or p in coded:
                 ranged = g.value(p, RDFS.range)
-                entry = {"path": name, "datatype": "string" if p in codes else DATATYPES.get(ranged, "string")}
+                entry = {"path": name, "datatype": "string" if p in coded else DATATYPES.get(ranged, "string")}
                 if p in codes:
                     entry["allowed_values"] = codes[p]
-                if ranged is not None and ranged not in EXACT and p not in codes:
+                if ranged is not None and ranged not in EXACT and p not in coded:
                     note(pack_name, name, f"range {source.describe(g, ranged)} only partly carried")
                 for c in holders:
                     declared[c][name] = dict(entry)
@@ -190,7 +213,7 @@ def build(source, config):
             | set(s.subjects(SH.targetSubjectsOf, None)) | set(s.subjects(SH.targetObjectsOf, None))
         for shape in sorted(every_shape, key=str):
             label = source.local(shape) or str(shape).rsplit("#", 1)[-1]
-            if str(s.value(shape, SH.deactivated)) == "true":
+            if not active(shape):
                 continue
             classes_targeted = list(s.objects(shape, SH.targetClass))
             subjects = list(s.objects(shape, SH.targetSubjectsOf))
@@ -199,7 +222,7 @@ def build(source, config):
             others = set(s.predicates(shape)) & {SH.targetNode, SH.targetObjectsOf, SH.target}
             if (classes_targeted or subjects) and not targets and not others and not set(subjects) & used:
                 continue
-            constraints = list(s.objects(shape, SH.property))
+            constraints = [c for c in s.objects(shape, SH.property) if active(c)]
             for predicate, value in s.predicate_objects(shape):
                 if not str(predicate).startswith(str(SH)) or predicate in NODE_HANDLED:
                     continue
@@ -210,14 +233,13 @@ def build(source, config):
                     note(pack_name, label, f"SPARQL constraint not carried: {message} [query {digest}]")
                 else:
                     note(pack_name, label, f"sh:{str(predicate).rsplit('#', 1)[-1]} {source.describe(s, value)} not carried")
+            left = sorted(source.describe(s, c) for c in constraints if c not in general)
             for prop in subjects:
-                # Only a code list or pattern on the targeting property itself travels with the property.
-                whole = constraints and all(s.value(c, SH.path) == prop and prop in (set(codes) | set(patterns))
-                                            and set(s.predicates(c)) <= {SH.path, SH["in"], SH.pattern} | ANNOTATIONS
-                                            for c in constraints)
-                if prop in used and not whole:
-                    detail = "; ".join(sorted(source.describe(s, c) for c in constraints)) or "see the shape"
-                    note(pack_name, label, f"rule for any subject of {source.local(prop)} not carried: {detail}")
+                if prop in used and (left or not constraints):
+                    note(pack_name, label, f"rule for any subject of {source.local(prop)} not carried: {'; '.join(left) or 'see the shape'}")
+            if not targets and not subjects:  # Used by other shapes, or aimed at nodes a pack cannot name.
+                for text in left:
+                    note(pack_name, label, f"rule not carried: {text}")
             rules = []
             for constraint in constraints if targets else []:
                 path = s.value(constraint, SH.path)
@@ -225,17 +247,17 @@ def build(source, config):
                 if name is None:
                     note(pack_name, label, f"constraint on a path that is not a single pack property: {source.describe(s, constraint)}")
                     continue
-                severity = s.value(constraint, SH.severity) or s.value(shape, SH.severity)
-                if severity not in (None, SH.Violation):
-                    note(pack_name, label, f"{name}: {str(severity).rsplit('#', 1)[-1]} severity rule not enforced: {source.describe(s, constraint)}")
+                level = severity(shape, constraint)
+                if level != SH.Violation:
+                    note(pack_name, label, f"{name}: {str(level).rsplit('#', 1)[-1]} severity rule not enforced: {source.describe(s, constraint)}")
                     continue
                 for predicate, value in s.predicate_objects(constraint):
-                    if str(predicate).startswith(str(SH)) and predicate not in CARRIED | ANNOTATIONS:
+                    if str(predicate).startswith(str(SH)) and predicate not in CARRIED | ANNOTATIONS | {SH.deactivated}:
                         note(pack_name, label, f"{name}: sh:{str(predicate).rsplit('#', 1)[-1]} {source.describe(s, value)} not carried")
                 minimum, maximum = s.value(constraint, SH.minCount), s.value(constraint, SH.maxCount)
                 datatype, values = s.value(constraint, SH.datatype), s.value(constraint, SH["in"])
                 pattern = s.value(constraint, SH.pattern)
-                if properties.get(path) == OWL.ObjectProperty and path not in codes:
+                if properties.get(path) == OWL.ObjectProperty and path not in coded:
                     for term, value in (("minCount", minimum), ("maxCount", maximum), ("in", values), ("datatype", datatype), ("pattern", pattern)):
                         if value is not None:
                             note(pack_name, label, f"{name}: relation sh:{term} {source.describe(s, value)} not carried")
@@ -252,8 +274,7 @@ def build(source, config):
                 if maximum is not None:
                     rule["max_count"] = int(maximum)
                 if values is not None:
-                    rule["allowed_values"] = sorted(str(g.value(m, SKOS.notation) or source.local(m) or m)
-                                                    for m in Collection(s, values))
+                    rule["allowed_values"] = notations(values)
                 if pattern is not None:
                     if rule.get("pattern"):
                         rules.append({"path": name, "pattern": rule["pattern"]})
@@ -293,6 +314,7 @@ def main():
     config = json.loads((ROOT / "tools" / "packs.json").read_text())
     folder = args.kognita / config["source_path"]
     packs, lost = build(Source(folder, config), config)
+
     def git(*command):
         return subprocess.run(["git", "-C", str(folder), *command, "--", "pwm.ttl", "pwm-shapes.ttl", "src"],
                               capture_output=True, text=True, check=True).stdout.strip()

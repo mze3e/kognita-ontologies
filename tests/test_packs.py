@@ -159,24 +159,64 @@ def test_a_note_file_is_validated(tmp_path):
 
 
 @needs_source
-def test_every_value_rule_is_carried_or_listed():
-    from rdflib import SH, Graph
+@pytest.mark.parametrize("name", NAMES)
+def test_every_property_rule_is_carried_for_every_subclass_or_listed(name):
+    """Read the source again, without the converter, and account for each part of each rule."""
+    from rdflib import RDFS, SH, XSD, Graph
+    from rdflib.collection import Collection
 
-    graph = Graph().parse(Path(CHECKOUT) / "docs" / "ontology" / "pwm" / "pwm-shapes.ttl")
-    lost = json.loads((ROOT / "tools" / "not_carried.json").read_text())["kognita-pwm-full-ontology"]
-    pack = kognita_ontologies.pwm_full()
-    carried = {(s["shape_id"].split(":")[0], p["path"]) for s in pack["shapes"] for p in s["properties"]}
+    folder = Path(CHECKOUT) / "docs" / "ontology" / "pwm"
+    graph, onto = Graph().parse(folder / "pwm-shapes.ttl"), Graph().parse(folder / "pwm.ttl")
+    pack = json.loads((ROOT / "src" / "kognita_ontologies" / "packs" / f"{name}.json").read_text())
+    lost = json.loads((ROOT / "tools" / "not_carried.json").read_text())[name]
     classes = {e["name"] for e in pack["entity_types"]}
-    listed = {line.split(": ", 1)[0] for line in lost}
-    missing = []
+    shapes = {s["shape_id"]: s["properties"] for s in pack["shapes"]}
+    kinds = {XSD.boolean: "boolean", XSD.integer: "integer", XSD.nonNegativeInteger: "integer",
+             XSD.positiveInteger: "integer", XSD.decimal: "number", XSD.double: "number"}
+    harmless = {SH.path, SH.message, SH.name, SH.description}
+
+    def local(term):
+        return str(term).rsplit("#", 1)[-1]
+
+    def carried(rules, path, term, value):
+        rules = [r for r in rules if r["path"] == path]
+        if term == SH.minCount:
+            return any(r.get("min_count") == int(value) and r["required"] == (int(value) > 0) for r in rules)
+        if term == SH.maxCount:
+            return any(r.get("max_count") == int(value) for r in rules)
+        if term == SH.pattern:
+            return any(r.get("pattern") == str(value) for r in rules)
+        if term == SH["in"]:
+            return any(len(r.get("allowed_values", [])) == len(list(Collection(graph, value))) for r in rules)
+        if term == SH.datatype:
+            return any(r.get("datatype") == kinds.get(value, "string") for r in rules)
+        return False
+
+    missing, checked = [], 0
     for shape, target in graph.subject_objects(SH.targetClass):
-        label = str(shape).rsplit("#", 1)[-1]
-        if str(target).rsplit("#", 1)[-1] not in classes:
-            continue
+        below = {local(c) for c in onto.transitive_subjects(RDFS.subClassOf, target)} & classes
+        for constraint in graph.objects(shape, SH.property) if local(target) in classes else ():
+            path = local(graph.value(constraint, SH.path))
+            for term, value in graph.predicate_objects(constraint):
+                if term in harmless or not str(term).startswith(str(SH)):
+                    continue
+                checked += 1
+                listed = any(line.startswith((f"{local(shape)}: {path}: sh:{local(term)} ",
+                                              f"{local(shape)}: {path}: relation sh:{local(term)} ")) for line in lost)
+                external = any(line.startswith(f"{local(shape)}: constraint on a path") and f"path {path}" in line for line in lost)
+                missing += [(local(shape), cls, path, local(term)) for cls in below
+                            if not (listed or external or carried(shapes.get(f"{local(shape)}:{cls}", []), path, term, value))]
+    for shape, prop in graph.subject_objects(SH.targetSubjectsOf):
         for constraint in graph.objects(shape, SH.property):
-            path = str(graph.value(constraint, SH.path)).rsplit("#", 1)[-1]
-            if (label, path) not in carried and label not in listed:
-                missing.append((label, path))
+            pattern = graph.value(constraint, SH.pattern)
+            if pattern is None or graph.value(constraint, SH.path) != prop:
+                continue
+            for cls in classes:
+                if any(r["path"] == local(prop) for r in shapes[f"declared:{cls}"]):
+                    checked += 1
+                    if not carried(shapes.get(f"format:{cls}", []), local(prop), SH.pattern, pattern):
+                        missing.append((local(shape), cls, local(prop), "pattern"))
+    assert checked > 500
     assert not missing
 
 
@@ -184,20 +224,45 @@ ADDED_RULES = {
     "a query on any subject of a property": "pwmsh:Added a sh:NodeShape ; sh:targetSubjectsOf pwm:currency ; sh:sparql [ sh:select 'SELECT 1' ] .",
     "a second rule on an existing class": "pwmsh:FactShape sh:property [ sh:path pwm:currency ; sh:maxLength 1 ] .",
     "a node rule": "pwmsh:FactShape sh:nodeKind sh:IRI .",
+    "a stricter rule in a shape other shapes use": "pwmsh:ApprovedMaterialityShape sh:property [ sh:path pwm:approvedBy ; sh:minCount 2 ] .",
+    "a general rule softened to a warning": "pwmsh:ISINShape sh:severity sh:Warning .",
     "rules about objects": "pwmsh:Added a sh:NodeShape ; sh:targetObjectsOf pwm:currency ; sh:nodeKind sh:IRI .",
 }
 
 
-@needs_source
-@pytest.mark.parametrize("added", ADDED_RULES)
-def test_a_new_rule_the_packs_cannot_carry_stops_the_build(tmp_path, added):
+def check_with(tmp_path, added):
     folder = tmp_path / "docs" / "ontology" / "pwm"
     shutil.copytree(Path(CHECKOUT) / "docs" / "ontology" / "pwm" / "src", folder / "src")
     for name in ("pwm.ttl", "pwm-shapes.ttl"):
         shutil.copy(Path(CHECKOUT) / "docs" / "ontology" / "pwm" / name, folder / name)
     with (folder / "pwm-shapes.ttl").open("a") as shapes:
-        shapes.write("\n" + ADDED_RULES[added] + "\n")
+        shapes.write("\n" + added + "\n")
     for command in (["init", "-q"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-qm", "x"]):
         subprocess.run(["git", "-C", str(tmp_path), *command], check=True)
-    result = subprocess.run([sys.executable, str(ROOT / "tools" / "convert.py"), str(tmp_path), "--check"], capture_output=True, text=True)
+    return subprocess.run([sys.executable, str(ROOT / "tools" / "convert.py"), str(tmp_path), "--check"], capture_output=True, text=True)
+
+
+@needs_source
+@pytest.mark.parametrize("added", ADDED_RULES)
+def test_a_new_rule_the_packs_cannot_carry_stops_the_build(tmp_path, added):
+    result = check_with(tmp_path, ADDED_RULES[added])
     assert result.returncode and "newly not carried" in result.stdout
+
+
+@needs_source
+def test_a_rule_turned_off_in_the_source_is_not_enforced(tmp_path):
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import convert
+    finally:
+        sys.path.pop(0)
+    config = json.loads((ROOT / "tools" / "packs.json").read_text())
+    source = convert.Source(Path(CHECKOUT) / config["source_path"], config)
+    source.shapes.parse(data=f"@prefix sh: <{convert.SH}> . <{shape_named(source, 'ISINShape')}> sh:deactivated true .", format="turtle")
+    packs, _ = convert.build(source, config)
+    rules = [p for s in packs["kognita-pwm-full-ontology"]["shapes"] for p in s["properties"] if p["path"] == "isin"]
+    assert rules and not any("pattern" in r for r in rules)
+
+
+def shape_named(source, name):
+    return next(s for s in source.shapes.subjects() if str(s).endswith("#" + name))
