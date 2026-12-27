@@ -164,7 +164,6 @@ def test_number_and_boolean_lists_accept_their_values(tmp_path):
 @pytest.mark.parametrize("turtle,start", [
     ("ext:Foo a owl:Class .", "https://example.org/elsewhere: terms outside"),
     ("lib:r a owl:TransitiveProperty .", "r: term not carried"),
-    ("lib:Novel rdfs:subClassOf lib:Book .", "Novel: term not carried"),
     ("lib:n a owl:DatatypeProperty ; rdfs:domain ext:Doc . lib:Book rdfs:subClassOf ext:Other .", "n: domain is external"),
     ("lib:x owl:sameAs lib:y .", "source: https://example.org/library#x sameAs"),
     ("<https://example.org/library> a owl:Ontology ; owl:imports <https://example.org/other> .", "source: import of"),
@@ -471,3 +470,27 @@ def test_a_property_with_several_ranges_builds_the_same_every_time(tmp_path):
 def test_a_domain_that_is_not_read_is_listed_with_what_it_says(tmp_path):
     _, _, lost = build(tmp_path, "lib:n a owl:DatatypeProperty ; rdfs:domain [ owl:complementOf lib:Book ] .")
     assert any(line.startswith("n: OWL domain not carried: [") and "Book" in line for line in lost), lost
+
+
+def test_a_subclass_link_makes_a_class(tmp_path):
+    _, pack, _ = build(tmp_path, """lib:code a owl:DatatypeProperty ; rdfs:domain lib:Book .
+        lib:Novella rdfs:subClassOf lib:Short . lib:Short rdfs:subClassOf lib:Book .
+        lib:code rdfs:subClassOf lib:Book .""")
+    names = {e.name for e in pack.entity_types}
+    assert {"Novella", "Short"} <= names and "code" not in names
+    assert not violations(pack, "Novella", {"code": "x"})
+
+
+def test_a_source_can_name_types_whose_members_are_classes(tmp_path):
+    turtle = """lib:Kind a owl:Class . lib:Atlas a lib:Kind .
+        lib:S a sh:NodeShape ; sh:targetClass lib:Kind ; sh:property [ sh:path lib:n ; sh:minCount 1 ] .
+        lib:n a owl:DatatypeProperty ."""
+    _, pack, lost = build(tmp_path, turtle)
+    assert "Atlas" not in {e.name for e in pack.entity_types} and "Atlas: term not carried" not in lost
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["class_types"] = ["https://example.org/library#Kind"]
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    assert convert(tmp_path, tmp_path / "c.json", tmp_path / "out").returncode == 0
+    pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
+    # A member of the type is not a subclass of it, so the type's rules do not reach it.
+    assert not violations(pack, "Atlas", {})

@@ -51,6 +51,7 @@ kognos validate --pack build/kognita-brick-ontology.json ...
 ```
 
 - A term of the main namespace keeps its local name. A term of another listed namespace is written `prefix.name`. If two terms would share a name, the build stops.
+- A term at either end of an `rdfs:subClassOf` link is a class, declared or not. Some sources also record their classes as members of a type. Name those types in `class_types`.
 - Terms in modules are grouped by the files named in `module_files`. Without it, each namespace is a group, `main` or its prefix.
 - What the pack leaves out is written to `not_carried.json` in the output folder. Read it before relying on the pack. Once it is there, a changed list stops the build until you pass `--accept`.
 - The pack records the SHA-256 of each file read.

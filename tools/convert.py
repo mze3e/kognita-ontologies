@@ -213,6 +213,14 @@ def build(source, config):
     class_types = (OWL.Class, RDFS.Class)
     classes = {c for graph in (g, s) for kind in class_types for c in graph.subjects(RDF.type, kind)
                if source.local(c) and c in source.module and not source.deprecated(c)}
+    # Some sources write classes without declaring them. Either end of a subclass link is a class in RDF,
+    # and a source may name types whose members are classes.
+    implied = {term for link in stated_in.subject_objects(RDFS.subClassOf) for term in link}
+    implied |= {member for kind in config.get("class_types", ()) for member in stated_in.subjects(RDF.type, URIRef(kind))}
+    a_property = {p for kind in (RDF.Property, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
+                  for p in stated_in.subjects(RDF.type, kind)}
+    classes |= {c for c in implied - a_property
+                if isinstance(c, URIRef) and source.local(c) and c in source.module and not source.deprecated(c)}
 
     def all_ancestors(cls):
         """Every named superclass, whether or not it is a class of this source."""
