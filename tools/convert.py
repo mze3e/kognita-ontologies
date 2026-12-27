@@ -543,7 +543,7 @@ def build(source, config):
                 if here:
                     note(pack_name, here[0], f"OWL {group.rsplit('#', 1)[-1]} not carried: {source.describe(stated_in, node)}")
 
-        for term in g.subjects(OWL.deprecated, None):
+        for term in {*g.subjects(OWL.deprecated, None), *g.subjects(RDF.type, OWL.DeprecatedClass)}:
             if source.local(term) and source.deprecated(term) and source.module.get(term) in spec["modules"]:
                 note(pack_name, source.local(term), "deprecated term left out", term)
 

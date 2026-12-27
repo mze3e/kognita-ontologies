@@ -525,8 +525,8 @@ def test_a_type_the_config_names_treats_its_members_as_classes(tmp_path):
 
 @pytest.mark.parametrize("marker", ["a owl:DeprecatedClass", "owl:deprecated true"])
 def test_a_deprecated_class_is_left_out_even_when_a_link_names_it(tmp_path, marker):
-    _, pack, _ = build(tmp_path, f"lib:Old rdfs:subClassOf lib:Book ; {marker} .")
-    assert "Old" not in {e.name for e in pack.entity_types}
+    _, pack, lost = build(tmp_path, f"lib:Old rdfs:subClassOf lib:Book ; {marker} .")
+    assert "Old" not in {e.name for e in pack.entity_types} and "Old: deprecated term left out" in lost
 
 
 def test_a_long_chain_of_datatypes_builds(tmp_path):
