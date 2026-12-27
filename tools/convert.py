@@ -157,7 +157,7 @@ class Source:
 
     def deprecated(self, term):
         value = self.graph.value(term, OWL.deprecated)
-        return value is not None and str(value) == "true"
+        return value is not None and str(value) == "true" or (term, RDF.type, OWL.DeprecatedClass) in self.graph
 
 
 # OWL and RDFS terms that describe a term and restrict nothing, or that build() handles itself.
@@ -235,13 +235,20 @@ def build(source, config):
     not_classes |= {p for link in stated_in.subject_objects(RDFS.subPropertyOf) for p in link}
     datatypes = {RDFS.Literal, *stated_in.subjects(RDF.type, RDFS.Datatype)}
     datatypes |= {o for o in stated_in.objects(None, RDFS.subClassOf) if str(o).startswith(str(XSD))}
-    for datatype in datatypes:
-        not_classes |= set(stated_in.transitive_subjects(RDFS.subClassOf, datatype))
+    todo = list(datatypes)
+    while todo:
+        for kind in stated_in.subjects(RDFS.subClassOf, todo.pop()):
+            if kind not in datatypes:
+                datatypes.add(kind)
+                todo.append(kind)
+    not_classes |= datatypes
     classes |= usable({term for link in stated_in.subject_objects(RDFS.subClassOf) for term in link})
     named = config.get("class_types", [])
     if not isinstance(named, list) or not all(isinstance(kind, str) for kind in named):
         raise ValueError("class_types must be a list of full IRIs")
+    named_members = set()  # Those that cannot be classes are listed as not carried.
     for kind in named:
+        named_members |= set(stated_in.subjects(RDF.type, URIRef(kind)))
         members = usable(set(stated_in.subjects(RDF.type, URIRef(kind))))
         if not members:
             raise ValueError(f"class_types names {kind}, but nothing of that type can be a class. Write the full IRI.")
@@ -290,8 +297,8 @@ def build(source, config):
     def targets_of(shape):
         """sh:targetClass, and the class itself when a node shape is also a class."""
         found = list(s.objects(shape, SH.targetClass))
-        if (shape, RDF.type, SH.NodeShape) in s and any(
-                (shape, RDF.type, kind) in graph for kind in class_types for graph in (s, g)):
+        if (shape, RDF.type, SH.NodeShape) in s and (shape in classes or any(
+                (shape, RDF.type, kind) in graph for kind in class_types for graph in (s, g))):
             found.append(shape)
         return found
 
@@ -797,7 +804,7 @@ def build(source, config):
             shapes.append({"shape_id": f"declared:{source.local(cls)}", "target_class": source.local(cls),
                            "properties": [declared[cls][k] for k in sorted(declared[cls])]})
         terms = {t for kind in TERM_TYPES for graph in (g, s) for t in graph.subjects(RDF.type, kind)} \
-            | {t for predicate in TERM_AXIOMS for t in stated_in.subjects(predicate, None)}
+            | {t for predicate in TERM_AXIOMS for t in stated_in.subjects(predicate, None)} | named_members
         annotations = set(stated_in.subjects(RDF.type, OWL.AnnotationProperty))
         carried = {r["name"] for r in relations}
         foreign, undeclared = {}, {}  # one line for each namespace

@@ -509,6 +509,32 @@ def test_a_datatype_is_not_a_class(tmp_path, datatype):
     assert "Pct: term not carried" in lost and any(line.startswith("q: ") for line in lost), lost
 
 
+def test_a_type_the_config_names_treats_its_members_as_classes(tmp_path):
+    (tmp_path / "library.ttl").write_text(HEAD + """lib:Kind a owl:Class . lib:Atlas a lib:Kind, sh:NodeShape ;
+            sh:property [ sh:path lib:n ; sh:minCount 1 ] .
+        lib:n a owl:DatatypeProperty . lib:Pct a lib:Kind, rdfs:Datatype .""")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["class_types"] = ["https://example.org/library#Kind"]
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    assert convert(tmp_path, tmp_path / "c.json", tmp_path / "out").returncode == 0
+    pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
+    assert ("n", "Property count is outside allowed range") in violations(pack, "Atlas", {})
+    lost = json.loads((tmp_path / "out" / "not_carried.json").read_text())["kognita-library-ontology"]
+    assert "Pct" not in {e.name for e in pack.entity_types} and "Pct: term not carried" in lost
+
+
+@pytest.mark.parametrize("marker", ["a owl:DeprecatedClass", "owl:deprecated true"])
+def test_a_deprecated_class_is_left_out_even_when_a_link_names_it(tmp_path, marker):
+    _, pack, _ = build(tmp_path, f"lib:Old rdfs:subClassOf lib:Book ; {marker} .")
+    assert "Old" not in {e.name for e in pack.entity_types}
+
+
+def test_a_long_chain_of_datatypes_builds(tmp_path):
+    chain = "".join(f"lib:D{i} rdfs:subClassOf lib:D{i + 1} . " for i in range(1500))
+    _, pack, _ = build(tmp_path, chain + "lib:D1500 rdfs:subClassOf rdfs:Literal .")
+    assert not any(e.name.startswith("D") for e in pack.entity_types)
+
+
 @pytest.mark.parametrize("value", [
     ["https://example.org/library#Kindd"], ["lib:Kind"], "https://example.org/library#Kind",
     ["http://www.w3.org/2002/07/owl#DatatypeProperty"], None, 3, [3],
