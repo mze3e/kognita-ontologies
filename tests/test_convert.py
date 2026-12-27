@@ -475,9 +475,11 @@ def test_a_domain_that_is_not_read_is_listed_with_what_it_says(tmp_path):
 def test_a_subclass_link_makes_a_class(tmp_path):
     _, pack, _ = build(tmp_path, """lib:code a owl:DatatypeProperty ; rdfs:domain lib:Book .
         lib:Novella rdfs:subClassOf lib:Short . lib:Short rdfs:subClassOf lib:Book .
-        lib:code rdfs:subClassOf lib:Book .""")
+        lib:Leaflet rdfs:subClassOf lib:Printed .
+        lib:code rdfs:subClassOf lib:Book .
+        lib:unique a owl:FunctionalProperty ; rdfs:subClassOf lib:Book .""")
     names = {e.name for e in pack.entity_types}
-    assert {"Novella", "Short"} <= names and "code" not in names
+    assert {"Novella", "Short", "Leaflet", "Printed"} <= names and not {"code", "unique"} & names
     assert not violations(pack, "Novella", {"code": "x"})
 
 
@@ -494,3 +496,43 @@ def test_a_source_can_name_types_whose_members_are_classes(tmp_path):
     pack = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json")
     # A member of the type is not a subclass of it, so the type's rules do not reach it.
     assert not violations(pack, "Atlas", {})
+
+
+@pytest.mark.parametrize("datatype", [
+    "lib:Pct a rdfs:Datatype ; rdfs:subClassOf rdfs:Literal .",
+    "lib:Pct rdfs:subClassOf lib:Number . lib:Number rdfs:subClassOf rdfs:Literal .",
+    "lib:Pct rdfs:subClassOf xsd:integer .",
+])
+def test_a_datatype_is_not_a_class(tmp_path, datatype):
+    _, pack, lost = build(tmp_path, datatype + " lib:q a rdf:Property ; rdfs:domain lib:Book ; rdfs:range lib:Pct .")
+    assert not {"Pct", "Number"} & {e.name for e in pack.entity_types}
+    assert "Pct: term not carried" in lost and any(line.startswith("q: ") for line in lost), lost
+
+
+@pytest.mark.parametrize("value", [
+    ["https://example.org/library#Kindd"], ["lib:Kind"], "https://example.org/library#Kind",
+    ["http://www.w3.org/2002/07/owl#DatatypeProperty"], None, 3, [3],
+])
+def test_class_types_that_name_nothing_stop_the_build(tmp_path, value):
+    (tmp_path / "library.ttl").write_text(HEAD + "lib:Kind a owl:Class . lib:Atlas a lib:Kind . lib:n a owl:DatatypeProperty .")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["class_types"] = value
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    result = convert(tmp_path, tmp_path / "c.json", tmp_path / "out")
+    assert result.returncode != 0 and "ValueError: class_types" in result.stderr
+
+
+def test_undeclared_classes_belong_to_the_module_that_links_them(tmp_path):
+    (tmp_path / "core.ttl").write_text(HEAD + "lib:Leaflet rdfs:subClassOf lib:Printed . lib:Book rdfs:subClassOf lib:Elsewhere .")
+    (tmp_path / "library.ttl").write_text(HEAD + "lib:Leaflet rdfs:subClassOf lib:Printed . lib:Book rdfs:subClassOf lib:Elsewhere ."
+                                          " lib:Elsewhere a owl:Class .")
+    config = json.loads((LIBRARY / "library.json").read_text())
+    config["layout"]["module_files"] = "{}.ttl"
+    for pack in config["packs"].values():
+        pack["modules"] = ["core"]
+    (tmp_path / "c.json").write_text(json.dumps(config))
+    result = convert(tmp_path, tmp_path / "c.json", tmp_path / "out")
+    assert result.returncode == 0, result.stderr
+    names = {e.name for e in ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json").entity_types}
+    # Another file declares Elsewhere, so it is not taken into this module.
+    assert {"Leaflet", "Printed"} <= names and "Elsewhere" not in names

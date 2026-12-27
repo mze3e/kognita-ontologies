@@ -48,6 +48,9 @@ ZONE = r"(Z|[+-]\d{2}:\d{2})?$"
 FORMATS = {XSD.date: r"^\d{4}-\d{2}-\d{2}" + ZONE, XSD.dateTime: r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?" + ZONE}
 # Datatypes a pack states in full. Any other loses something and is reported.
 EXACT = {XSD.boolean, XSD.integer, XSD.decimal, XSD.double, XSD.string}
+PROPERTY_TYPES = (RDF.Property, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty, OWL.OntologyProperty,
+                  OWL.FunctionalProperty, OWL.InverseFunctionalProperty, OWL.TransitiveProperty, OWL.SymmetricProperty,
+                  OWL.AsymmetricProperty, OWL.ReflexiveProperty, OWL.IrreflexiveProperty, OWL.DeprecatedProperty)
 # What the converter handles on a property constraint and on a shape. Every other SHACL term is reported.
 CARRIED = {SH.path, SH.minCount, SH.maxCount, SH.datatype, SH["in"], SH.pattern}
 ANNOTATIONS = {SH.name, SH.description, SH.order, SH.group, SH.severity, SH.message}
@@ -87,14 +90,23 @@ class Source:
         self.spaces = sorted(spaces, key=lambda item: -len(item[1]))  # The longest match wins.
         self.module = {}
         if "module_files" in layout:
+            linked = {}
             for name in sorted({m for pack in config["packs"].values() for m in pack["modules"]}):
                 text = (folder / layout["module_files"].format(name)).read_text(encoding="utf-8")
                 if layout.get("prefix_file") == layout["module_files"].format(name):
                     text = "".join(line for line in text.splitlines(True) if not line.startswith("@prefix"))
-                for subject in Graph().parse(data=head + text, format="turtle").subjects(RDF.type, None):
+                found = Graph().parse(data=head + text, format="turtle")
+                for subject in found.subjects(RDF.type, None):
                     self.module.setdefault(subject, name)
+                linked[name] = {term for link in found.subject_objects(RDFS.subClassOf) for term in link}
+            # A term that no file declares belongs to the first module that links it.
+            for name, terms in linked.items():
+                for term in terms:
+                    if (term, RDF.type, None) not in self.graph and (term, RDF.type, None) not in self.extra:
+                        self.module.setdefault(term, name)
         else:
-            for subject in [*self.graph.subjects(), *self.shapes.subjects()]:
+            parents = [o for graph in (self.graph, self.shapes) for o in graph.objects(None, RDFS.subClassOf)]
+            for subject in [*self.graph.subjects(), *self.shapes.subjects(), *parents]:
                 for prefix, space in self.spaces:
                     if str(subject).startswith(space):
                         self.module.setdefault(subject, prefix or "main")
@@ -214,13 +226,26 @@ def build(source, config):
     classes = {c for graph in (g, s) for kind in class_types for c in graph.subjects(RDF.type, kind)
                if source.local(c) and c in source.module and not source.deprecated(c)}
     # Some sources write classes without declaring them. Either end of a subclass link is a class in RDF,
-    # and a source may name types whose members are classes.
-    implied = {term for link in stated_in.subject_objects(RDFS.subClassOf) for term in link}
-    implied |= {member for kind in config.get("class_types", ()) for member in stated_in.subjects(RDF.type, URIRef(kind))}
-    a_property = {p for kind in (RDF.Property, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
-                  for p in stated_in.subjects(RDF.type, kind)}
-    classes |= {c for c in implied - a_property
+    # and a source may name types whose members are classes. Properties and datatypes never are.
+    def usable(terms):
+        return {c for c in terms - not_classes
                 if isinstance(c, URIRef) and source.local(c) and c in source.module and not source.deprecated(c)}
+
+    not_classes = {p for kind in PROPERTY_TYPES for p in stated_in.subjects(RDF.type, kind)}
+    not_classes |= {p for link in stated_in.subject_objects(RDFS.subPropertyOf) for p in link}
+    datatypes = {RDFS.Literal, *stated_in.subjects(RDF.type, RDFS.Datatype)}
+    datatypes |= {o for o in stated_in.objects(None, RDFS.subClassOf) if str(o).startswith(str(XSD))}
+    for datatype in datatypes:
+        not_classes |= set(stated_in.transitive_subjects(RDFS.subClassOf, datatype))
+    classes |= usable({term for link in stated_in.subject_objects(RDFS.subClassOf) for term in link})
+    named = config.get("class_types", [])
+    if not isinstance(named, list) or not all(isinstance(kind, str) for kind in named):
+        raise ValueError("class_types must be a list of full IRIs")
+    for kind in named:
+        members = usable(set(stated_in.subjects(RDF.type, URIRef(kind))))
+        if not members:
+            raise ValueError(f"class_types names {kind}, but nothing of that type can be a class. Write the full IRI.")
+        classes |= members
 
     def all_ancestors(cls):
         """Every named superclass, whether or not it is a class of this source."""
