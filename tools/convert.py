@@ -48,6 +48,9 @@ ZONE = r"(Z|[+-]\d{2}:\d{2})?$"
 FORMATS = {XSD.date: r"^\d{4}-\d{2}-\d{2}" + ZONE, XSD.dateTime: r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?" + ZONE}
 # Datatypes a pack states in full. Any other loses something and is reported.
 EXACT = {XSD.boolean, XSD.integer, XSD.decimal, XSD.double, XSD.string}
+PROPERTY_TYPES = (RDF.Property, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty, OWL.OntologyProperty,
+                  OWL.FunctionalProperty, OWL.InverseFunctionalProperty, OWL.TransitiveProperty, OWL.SymmetricProperty,
+                  OWL.AsymmetricProperty, OWL.ReflexiveProperty, OWL.IrreflexiveProperty, OWL.DeprecatedProperty)
 # What the converter handles on a property constraint and on a shape. Every other SHACL term is reported.
 CARRIED = {SH.path, SH.minCount, SH.maxCount, SH.datatype, SH["in"], SH.pattern}
 ANNOTATIONS = {SH.name, SH.description, SH.order, SH.group, SH.severity, SH.message}
@@ -87,14 +90,23 @@ class Source:
         self.spaces = sorted(spaces, key=lambda item: -len(item[1]))  # The longest match wins.
         self.module = {}
         if "module_files" in layout:
+            linked = {}
             for name in sorted({m for pack in config["packs"].values() for m in pack["modules"]}):
                 text = (folder / layout["module_files"].format(name)).read_text(encoding="utf-8")
                 if layout.get("prefix_file") == layout["module_files"].format(name):
                     text = "".join(line for line in text.splitlines(True) if not line.startswith("@prefix"))
-                for subject in Graph().parse(data=head + text, format="turtle").subjects(RDF.type, None):
+                found = Graph().parse(data=head + text, format="turtle")
+                for subject in found.subjects(RDF.type, None):
                     self.module.setdefault(subject, name)
+                linked[name] = {term for link in found.subject_objects(RDFS.subClassOf) for term in link}
+            # A term that no file declares belongs to the first module that links it.
+            for name, terms in linked.items():
+                for term in terms:
+                    if (term, RDF.type, None) not in self.graph and (term, RDF.type, None) not in self.extra:
+                        self.module.setdefault(term, name)
         else:
-            for subject in [*self.graph.subjects(), *self.shapes.subjects()]:
+            parents = [o for graph in (self.graph, self.shapes) for o in graph.objects(None, RDFS.subClassOf)]
+            for subject in [*self.graph.subjects(), *self.shapes.subjects(), *parents]:
                 for prefix, space in self.spaces:
                     if str(subject).startswith(space):
                         self.module.setdefault(subject, prefix or "main")
@@ -145,7 +157,7 @@ class Source:
 
     def deprecated(self, term):
         value = self.graph.value(term, OWL.deprecated)
-        return value is not None and str(value) == "true"
+        return value is not None and str(value) == "true" or (term, RDF.type, OWL.DeprecatedClass) in self.graph
 
 
 # OWL and RDFS terms that describe a term and restrict nothing, or that build() handles itself.
@@ -213,6 +225,34 @@ def build(source, config):
     class_types = (OWL.Class, RDFS.Class)
     classes = {c for graph in (g, s) for kind in class_types for c in graph.subjects(RDF.type, kind)
                if source.local(c) and c in source.module and not source.deprecated(c)}
+    # Some sources write classes without declaring them. Either end of a subclass link is a class in RDF,
+    # and a source may name types whose members are classes. Properties and datatypes never are.
+    def usable(terms):
+        return {c for c in terms - not_classes
+                if isinstance(c, URIRef) and source.local(c) and c in source.module and not source.deprecated(c)}
+
+    not_classes = {p for kind in PROPERTY_TYPES for p in stated_in.subjects(RDF.type, kind)}
+    not_classes |= {p for link in stated_in.subject_objects(RDFS.subPropertyOf) for p in link}
+    datatypes = {RDFS.Literal, *stated_in.subjects(RDF.type, RDFS.Datatype)}
+    datatypes |= {o for o in stated_in.objects(None, RDFS.subClassOf) if str(o).startswith(str(XSD))}
+    todo = list(datatypes)
+    while todo:
+        for kind in stated_in.subjects(RDFS.subClassOf, todo.pop()):
+            if kind not in datatypes:
+                datatypes.add(kind)
+                todo.append(kind)
+    not_classes |= datatypes
+    classes |= usable({term for link in stated_in.subject_objects(RDFS.subClassOf) for term in link})
+    named = config.get("class_types", [])
+    if not isinstance(named, list) or not all(isinstance(kind, str) for kind in named):
+        raise ValueError("class_types must be a list of full IRIs")
+    named_members = set()  # Those that cannot be classes are listed as not carried.
+    for kind in named:
+        named_members |= set(stated_in.subjects(RDF.type, URIRef(kind)))
+        members = usable(set(stated_in.subjects(RDF.type, URIRef(kind))))
+        if not members:
+            raise ValueError(f"class_types names {kind}, but nothing of that type can be a class. Write the full IRI.")
+        classes |= members
 
     def all_ancestors(cls):
         """Every named superclass, whether or not it is a class of this source."""
@@ -257,8 +297,8 @@ def build(source, config):
     def targets_of(shape):
         """sh:targetClass, and the class itself when a node shape is also a class."""
         found = list(s.objects(shape, SH.targetClass))
-        if (shape, RDF.type, SH.NodeShape) in s and any(
-                (shape, RDF.type, kind) in graph for kind in class_types for graph in (s, g)):
+        if (shape, RDF.type, SH.NodeShape) in s and (shape in classes or any(
+                (shape, RDF.type, kind) in graph for kind in class_types for graph in (s, g))):
             found.append(shape)
         return found
 
@@ -503,7 +543,7 @@ def build(source, config):
                 if here:
                     note(pack_name, here[0], f"OWL {group.rsplit('#', 1)[-1]} not carried: {source.describe(stated_in, node)}")
 
-        for term in g.subjects(OWL.deprecated, None):
+        for term in {*g.subjects(OWL.deprecated, None), *g.subjects(RDF.type, OWL.DeprecatedClass)}:
             if source.local(term) and source.deprecated(term) and source.module.get(term) in spec["modules"]:
                 note(pack_name, source.local(term), "deprecated term left out", term)
 
@@ -764,7 +804,7 @@ def build(source, config):
             shapes.append({"shape_id": f"declared:{source.local(cls)}", "target_class": source.local(cls),
                            "properties": [declared[cls][k] for k in sorted(declared[cls])]})
         terms = {t for kind in TERM_TYPES for graph in (g, s) for t in graph.subjects(RDF.type, kind)} \
-            | {t for predicate in TERM_AXIOMS for t in stated_in.subjects(predicate, None)}
+            | {t for predicate in TERM_AXIOMS for t in stated_in.subjects(predicate, None)} | named_members
         annotations = set(stated_in.subjects(RDF.type, OWL.AnnotationProperty))
         carried = {r["name"] for r in relations}
         foreign, undeclared = {}, {}  # one line for each namespace
