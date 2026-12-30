@@ -91,3 +91,9 @@ def test_a_changed_rule_gets_another_identifier():
 def test_every_left_out_rule_of_the_published_packs_has_its_own_identifier(name):
     lines = json.loads((ROOT / "tools" / "not_carried.json").read_text())[name]
     assert len({coverage.constraint_id(line) for line in lines}) == len(set(lines))
+
+
+def test_a_rule_in_an_indented_list_is_found(files):
+    (files[0] / "loans" / "policy" / "more.yaml").write_text("freshness: {}\nrules:\n  - id: in-a-list\n    regime: X\n")
+    result = json.loads(files[1]('[covers]\nin-a-list = ["Loan"]\n', "--json").stdout)
+    assert result["claimed_terms"] == {"Loan": ["loans/in-a-list"]}

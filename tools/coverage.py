@@ -54,7 +54,7 @@ def claims_of(folder):
     rules = set()
     for path in sorted((folder / "policy").rglob("*.y*ml")):
         if ".scenarios." not in path.name:
-            rules |= set(re.findall(r"^(?:- )?\s*id:\s*[\"']?([^\"'\s#]+)", path.read_text(encoding="utf-8"), re.M))
+            rules |= set(re.findall(r"^\s*(?:-\s+)?id:\s*[\"']?([^\"'\s#]+)", path.read_text(encoding="utf-8"), re.M))
     covers = checked(meta.get("covers", {}), folder)
     missing = sorted(set(covers) - rules)
     if missing:
