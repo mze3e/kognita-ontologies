@@ -57,6 +57,17 @@ kognos validate --pack build/kognita-brick-ontology.json ...
 - The pack records the SHA-256 of each file read.
 - A pack name must have the form `kognita-<domain>-ontology`, because Kognos accepts no other yet.
 
+### Which rules have no control
+
+`tools/coverage.py` lists the ontology terms and left-out rules that have a claimed control in Kognita, and those that have none:
+
+```sh
+python tools/coverage.py --ontology kognita-pwm-full-ontology --controls path/to/control-pack \
+    --map ../kognita/docs/ontology/pwm/mapping/kognita-pwm-map.json
+```
+
+A control pack makes its claims in `[covers]` in `pack.toml`. Each left-out rule has an identifier, such as `query:1a8dee92ba8e`, which changes when the rule changes, so an old claim stops the report. A claim is its author's word, not proof, and a claim on a term does not cover the rules on that term.
+
 ### OWL restrictions
 
 A restriction stated on a class, as a superclass or an equivalent class, also applies to its subclasses.
