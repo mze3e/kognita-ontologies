@@ -66,7 +66,7 @@ python tools/coverage.py --ontology kognita-pwm-full-ontology --controls path/to
     --map ../kognita/docs/ontology/pwm/mapping/kognita-pwm-map.json
 ```
 
-A control pack makes its claims in `[covers]` in `pack.toml`. Each left-out rule has an identifier, such as `query:1a8dee92ba8e`, which changes when the rule changes, so an old claim stops the report. A claim is its author's word, not proof, and a claim on a term does not cover the rules on that term.
+A control pack makes its claims in `[covers]` in `pack.toml`. Each left-out rule has an identifier, such as `query:3468a606d936`, which changes when the rule changes, so an old claim stops the report. A claim is its author's word, not proof, and a claim on a term does not cover the rules on that term.
 
 ### OWL restrictions
 

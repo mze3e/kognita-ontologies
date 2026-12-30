@@ -5,7 +5,7 @@
 A control pack claims what its rules act on, in ``[covers]`` of its ``pack.toml``:
 
     [covers]
-    mandate = ["Mandate", "InvestmentRestriction", "query:1a8dee92ba8e"]
+    mandate = ["Mandate", "InvestmentRestriction", "query:3468a606d936"]
 
 A plain name is an ontology term. ``query:ID`` or ``rule:ID`` names one rule
 that the ontology pack could not carry, by the identifier this report prints. A
@@ -30,8 +30,9 @@ QUERY = re.compile(r"\[query ([0-9a-f]{12})\]$")
 
 
 def constraint_id(line):
-    found = QUERY.search(line)
-    return f"query:{found[1]}" if found else "rule:" + hashlib.sha256(line.encode()).hexdigest()[:12]
+    # Two shapes can share one query, so the whole line is hashed, not only the query.
+    kind = "query" if QUERY.search(line) else "rule"
+    return f"{kind}:{hashlib.sha256(line.encode()).hexdigest()[:12]}"
 
 
 def terms_of(pack):
