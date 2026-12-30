@@ -165,3 +165,25 @@ Agreed by the owner on 26 December 2026.
 3. **Where does the private-banking pack live?** Decided: keep the copy in Kognita until this package is released, then move it once. Two live copies would drift apart.
 4. **Should there be an agent governance control pack?** Decided: not yet. Kognita already enforces much of that domain in code, so run the coverage report first and write rules only for real gaps.
 5. **How is the approver authenticated?** Kognita has no authenticated approver today. Its approval functions and breaker commands accept a typed name, so one person, or an agent with a shell, could supply both names for a two-person approval. Step 5 must add one. Decided: each approver signs the `content_hash` and the change they were shown, with a key only they hold. The alternative is an identity supplied by the host's own sign-in. Either way, the two people must differ.
+
+### Review the shipped private-banking inventory
+
+Run this from the ontology checkout beside Kognita.
+
+```sh
+python tools/coverage.py --ontology kognita-pwm-full-ontology \
+  --controls ../kognita/src/kognita/packs/data/private-banking \
+  --control-covers controls/private-banking.toml --json
+```
+
+The external file contains claims only. Kognita remains the sole source of
+the live policy until the planned package release. The report checks the
+pack name, exact rule inventory, ontology and compatibility with any
+inline claims. A change to policy meaning still needs human review.
+
+The initial inventory takes the private-banking entries from Kognita's
+`docs/ontology/pwm/mapping/kognita-pwm-map.json` and keeps only converted
+terms. Two links to `CrossBorderActivityScheme` remain outside the converted
+vocabulary. The 16 controls name 32 terms. They claim no individual omitted
+constraint, so all 868 omitted constraints remain without known coverage.
+Use the original `--map` separately to review the wider, unfiltered mapping.

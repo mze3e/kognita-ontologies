@@ -97,3 +97,31 @@ def test_a_rule_in_an_indented_list_is_found(files):
     (files[0] / "loans" / "policy" / "more.yaml").write_text("freshness: {}\nrules:\n  - id: in-a-list\n    regime: X\n")
     result = json.loads(files[1]('[covers]\nin-a-list = ["Loan"]\n', "--json").stdout)
     assert result["claimed_terms"] == {"Loan": ["loans/in-a-list"]}
+
+
+def test_external_inventory(files):
+    root, run = files
+    sidecar = root / "claims.toml"
+    args = ("--control-covers", str(sidecar), "--json")
+    header = 'name = "loans"\nontology = "kognita-library-ontology"\n[covers]\n'
+    entries = 'late = ["Loan"]\nloan-limit = ["Member"]\n'
+    sidecar.write_text(header + entries)
+    result = json.loads(run("", *args).stdout)
+    assert result["claimed_terms"] == {"Loan": ["loans/late"], "Member": ["loans/loan-limit"]}
+    assert len(result["no_known_control"]) == 2
+    assert "conflicting claims" in run('[covers]\nlate = ["Member"]', *args).stderr
+    for bad in (header + 'late = ["Loan"]', header + entries + 'extra = ["Loan"]',
+                header.replace("loans", "other") + entries, header.replace("library", "other") + entries):
+        sidecar.write_text(bad)
+        assert run("", *args).returncode != 0
+
+
+def test_banking_inventory_against_ontology():
+    path = ROOT / "controls/private-banking.toml"
+    data = coverage.tomllib.loads(path.read_text())
+    pack = json.loads((ROOT / "src/kognita_ontologies/packs/kognita-pwm-full-ontology.json").read_text())
+    assert data["ontology"] == pack["name"]
+    assert len(data["covers"]) == 16
+    terms = set().union(*coverage.checked(data["covers"], path).values())
+    assert len(terms) == 32
+    assert terms <= coverage.terms_of(pack)
