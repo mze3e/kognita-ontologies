@@ -55,7 +55,7 @@ def test_a_plain_property_is_a_value_or_a_link_by_its_range(library):
     _, pack, lost = library
     assert ("pages", "Expected integer") in violations(pack, "Book", {"shelfMark": "x", "pages": "many"})
     relation = next(r for r in pack.relations if r.name == "borrowedBy")
-    assert (relation.source_classes, relation.target_classes) == (["Book", "Item"], ["Member"])
+    assert (list(relation.source_classes), list(relation.target_classes)) == (["Book", "Item"], ["Member"])
     assert "mystery: property of no stated kind left out" in lost
 
 
@@ -306,7 +306,7 @@ def test_restrictions_on_links_are_listed(tmp_path):
     _, pack, lost = build(tmp_path, f"""lib:by a owl:ObjectProperty . lib:Author a owl:Class .
         lib:Book rdfs:subClassOf {only('by', 'owl:allValuesFrom lib:Author')}, {only('by', 'owl:maxCardinality 2')} .""")
     assert "Book: link rules not checked: by at most 2, by to Author" in lost, lost
-    assert [(r.source_classes, r.target_classes) for r in pack.relations] == [([], [])]
+    assert [(list(r.source_classes), list(r.target_classes)) for r in pack.relations] == [([], [])]
 
 
 def test_links_can_be_held_to_the_classes_that_restrict_them(tmp_path):
@@ -411,7 +411,7 @@ def test_a_choice_with_some_value_leaves_the_link_open(tmp_path):
     (tmp_path / "c.json").write_text(json.dumps(config))
     assert convert(tmp_path, tmp_path / "c.json", tmp_path / "out").returncode == 0
     (relation,) = ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json").relations
-    assert relation.target_classes == []
+    assert list(relation.target_classes) == []
 
 
 def test_code_lists_of_different_types_do_not_overlap(tmp_path):
