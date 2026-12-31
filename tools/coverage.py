@@ -5,7 +5,7 @@
 A control pack claims what its rules act on, in ``[covers]`` of its ``pack.toml``:
 
     [covers]
-    mandate = ["Mandate", "InvestmentRestriction", "query:3468a606d936"]
+    mandate = ["Mandate", "InvestmentRestriction", "query:a8c7aaf86c1a"]
 
 A plain name is an ontology term. ``query:ID`` or ``rule:ID`` names one rule
 that the ontology pack could not carry, by the identifier this report prints. A
