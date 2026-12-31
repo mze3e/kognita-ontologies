@@ -14,7 +14,9 @@ jobs:
           commit=$(python3 -c "import json; print(json.load(open('src/kognita_ontologies/packs/kognita-agov-ontology.json'))['source']['commit'])")
           git clone -q https://github.com/mze3e/kognita ../kognita
           git -C ../kognita checkout -q "$commit"
-          git clone -q --depth 1 https://github.com/mze3e/kognos ../kognos
+          git init -q ../kognos
+          git -C ../kognos fetch -q --depth 1 https://github.com/mze3e/kognos b541386b8ea7e260f8c66b02adf8d79fa4e4414b
+          git -C ../kognos checkout -q --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
