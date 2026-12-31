@@ -125,3 +125,33 @@ def test_banking_inventory_against_ontology():
     terms = set().union(*coverage.checked(data["covers"], path).values())
     assert len(terms) == 32
     assert terms <= coverage.terms_of(pack)
+
+
+def test_shipped_banking_coverage():
+    """Exercise the public reporting command against an independent controls checkout."""
+    import os
+
+    source = os.getenv("KOGNITA_CONTROLS_ROOT")
+    if not source:
+        pytest.skip("set KOGNITA_CONTROLS_ROOT to the Kognita controls checkout")
+    checkout = Path(source)
+    controls = checkout / "src/kognita/packs/data/private-banking"
+    mapping = checkout / "docs/ontology/pwm/mapping/kognita-pwm-map.json"
+    sidecar = ROOT / "controls/private-banking.toml"
+    name = "kognita-pwm-full-ontology"
+    pack = json.loads((ROOT / f"src/kognita_ontologies/packs/{name}.json").read_text())
+    terms = coverage.terms_of(pack)
+    inventory = coverage.claims_of(controls)
+    declared = coverage.apply_external(sidecar, name, inventory)
+    mapped = {key: set(values) for key, values in coverage.claims_of_map(mapping).items()
+              if key.startswith("private-banking/")}
+    assert mapped.keys() == inventory.keys()
+    assert {key: set(values) for key, values in declared.items()} == {
+        key: values & terms for key, values in mapped.items()}
+    result = subprocess.run([sys.executable, str(ROOT / "tools/coverage.py"), "--ontology", name,
+                             "--controls", str(controls), "--control-covers", str(sidecar), "--json"],
+                            check=True, text=True, capture_output=True)
+    report = json.loads(result.stdout)
+    assert not report["controls_with_no_claim"]
+    assert not report["claimed_rules"]
+    assert len(report["no_known_control"]) == 868

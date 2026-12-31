@@ -187,3 +187,13 @@ terms. Two links to `CrossBorderActivityScheme` remain outside the converted
 vocabulary. The 16 controls name 32 terms. They claim no individual omitted
 constraint, so all 868 omitted constraints remain without known coverage.
 Use the original `--map` separately to review the wider, unfiltered mapping.
+
+### Synchronize control changes
+
+The coverage job uses Kognita revision `a2bdee4bd1ee36b0a5c75b53dcc9a47f2d5975df`.
+Use a separate checkout from the older ontology conversion source. Run
+`KOGNITA_CONTROLS_ROOT=../kognita python -m pytest -q tests/test_coverage.py`
+with the proposed Kognita revision. The test compares the shipped inventory,
+the PWM map projected onto converted terms and the external claims, then runs
+the report CLI. When any input changes, review the mapping and uncovered
+constraints together and update the pin and inventory in the same PR.
