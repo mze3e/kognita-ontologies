@@ -562,3 +562,18 @@ def test_undeclared_classes_belong_to_the_module_that_links_them(tmp_path):
     names = {e.name for e in ontology.load_ontology_pack(tmp_path / "out" / "kognita-library-ontology.json").entity_types}
     # Another file declares Elsewhere, so it is not taken into this module.
     assert {"Leaflet", "Printed"} <= names and "Elsewhere" not in names
+
+
+def test_named_query_tracks_target_class_independently_of_order(tmp_path):
+    def omitted(targets):
+        folder = tmp_path / str(len(list(tmp_path.iterdir())))
+        folder.mkdir()
+        result, _, lost = build(folder, f"""lib:Gift a owl:Class .
+            lib:LoanShape a sh:NodeShape ; sh:targetClass {targets} ;
+            sh:sparql [ sh:select "SELECT ?this WHERE {{ ?this ?p ?o }}" ] .""")
+        assert result.returncode == 0, result.stderr
+        line, = [line for line in lost if "SPARQL constraint" in line]
+        return line
+
+    assert omitted("lib:Book") != omitted("lib:Gift")
+    assert omitted("lib:Book, lib:Gift") == omitted("lib:Gift, lib:Book")

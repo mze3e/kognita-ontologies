@@ -155,3 +155,9 @@ def test_shipped_banking_coverage():
     assert not report["controls_with_no_claim"]
     assert not report["claimed_rules"]
     assert len(report["no_known_control"]) == 868
+
+
+def test_unclaimed_terms_are_listed_in_both_formats(files):
+    covers = '[covers]\nloan-limit = ["Member"]\n'
+    assert json.loads(files[1](covers, "--json").stdout)["unclaimed_terms"] == ["Loan", "dueDate", "lentTo"]
+    assert "Terms without a claimed control: 3\n  Loan\n  dueDate\n  lentTo" in files[1](covers).stdout

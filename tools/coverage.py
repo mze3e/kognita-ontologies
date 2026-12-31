@@ -114,6 +114,7 @@ def report(pack, lines, claims, mapped=()):
     return {
         "ontology": pack["name"], "version": pack["version"],
         "claimed_terms": tidy(claimed_terms),
+        "unclaimed_terms": sorted(terms - claimed_terms.keys()),
         "claimed_rules": tidy(claimed_rules),
         "no_known_control": {i: known[i] for i in sorted(set(known) - set(claimed_rules))},
         "controls_with_no_claim": sorted(r for r in everything if not any(
@@ -165,7 +166,8 @@ def main():
     for item in queries:
         for line in result["no_known_control"][item]:
             print(f"  {item}  {QUERY.sub('', line).replace('SPARQL constraint not carried: ', '').strip()}")
-    for title, key in (("Controls that claim nothing", "controls_with_no_claim"),
+    for title, key in (("Terms without a claimed control", "unclaimed_terms"),
+                       ("Controls that claim nothing", "controls_with_no_claim"),
                        ("Mapped names that this pack does not have", "mapped_names_not_in_pack")):
         if result[key]:
             print(f"{title}: {len(result[key])}")
