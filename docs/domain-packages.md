@@ -211,3 +211,36 @@ the two built-in reports. No built-in private-banking claim cites a query.
 When an external claims file uses an old `query:` identifier, review the
 query and its applicable targets again before using the new identifier.
 The generated ontology packs themselves are unchanged.
+
+### Rehearse the banking move without activating it
+
+The preview is a partial projection for offline comparison. Never register
+or activate it. Kognita still ships and runs the sole complete pack. From
+this checkout with the pinned public controls checkout alongside it, run
+
+```sh
+work=$(mktemp -d)
+python tools/stage_banking.py ../kognita "$work/preview"
+python tools/coverage.py --ontology kognita-pwm-full-ontology --controls "$work/preview" --json
+```
+
+The external plan in `controls/private-banking-preview.toml` names ten
+portable rule inputs and their types. The tool copies each corresponding
+policy and scenario unchanged into a fresh directory. It includes the
+term claims and omits client and product tables. The host test supplies
+fictional facts from `tests/fixtures/fictional-discussion.toml`. The staging
+command checks all 32 original paths against the declared inventory.
+It does not compute suitability or look up a customer's records.
+
+Six rules stay outside this projection. Contact frequency needs its window
+and count semantics. KYC onboarding, suitability reports and client
+communication need the existing human workflows. Communication content
+and AI disclosure need the existing checks at delivery. Every live rule
+remains in force, including these six.
+
+Before relocation, reproduce all sixteen rules and their scenarios against
+the exact candidate package, compare ordinary decisions and citations with
+the shipped pack, and prepare one coordinated consumer switch after the
+package release is approved. Keep the complete original pack available for
+rollback. Discarding the temporary directory ends this rehearsal. The
+preview cannot serve as the release artifact.

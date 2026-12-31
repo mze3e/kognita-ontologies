@@ -1,0 +1,30 @@
+# Offline projection only. Kognita continues to own all live controls.
+source = "private-banking"
+deferred = [
+  "contact-frequency", "kyc-onboarding", "suitability-report",
+  "client-communication", "client-communication-content", "client-ai-disclosure",
+]
+
+[inputs]
+booking-center = "booking_center"
+client-domicile = "client_domicile"
+rm-location = "rm_location"
+cross-border-solicitation = "solicitation"
+research-distribution = "research_distribution"
+product-eligibility = "product_eligible"
+suitability = "suitable"
+mandate = "within_mandate"
+concentration = "within_concentration"
+relationship-manager = "relationship_manager"
+
+[facts]
+booking_center = "string"
+client_domicile = "string"
+rm_location = "string"
+solicitation = "string"
+research_distribution = "string"
+product_eligible = "boolean"
+suitable = "boolean"
+within_mandate = "boolean"
+within_concentration = "boolean"
+relationship_manager = "string"
