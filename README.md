@@ -73,13 +73,3 @@ A large ontology makes a large pack. Brick 1.4 gives 1,507 classes and a 9 MB fi
 ## Other packs
 
 Kognos also loads a pack from a plain JSON file, and from any installed package that registers a `kognos.ontology_packs` entry point. A JSON file is only data. Installing a package runs its code, so install packs only from sources you trust.
-
-### Integration order for immutable ontology collections
-
-Land kognita-ontologies #5 before Kognos #16. The converter tests accept
-both list and tuple collections and compare every class in order. #4 also
-contains those compatibility assertions so its checks can run independently.
-Land #4 before #6. Each workflow checks the exact Kognos #16 revision
-`b541386b8ea7e260f8c66b02adf8d79fa4e4414b`. Keep the ontology conversion
-source at the commit recorded in the generated pack. The coverage inventory
-has its own input revision because shipped controls evolve separately.
