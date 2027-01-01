@@ -708,7 +708,12 @@ def build(source, config):
                     # A prefix can change what a query means, so it is part of the digest.
                     prefixes = sorted(f"{s.value(d, SH.prefix)}={s.value(d, SH.namespace)}"
                                       for owner in s.objects(value, SH.prefixes) for d in s.objects(owner, SH.declare))
-                    digest = hashlib.sha256("\n".join([query, *prefixes]).encode()).hexdigest()[:12]
+                    # A named shape can keep its query while changing who it applies to.
+                    applicability = sorted({(str(SH.targetClass), exact(c)) for c in classes_targeted}
+                                           | {(str(SH.targetSubjectsOf), exact(p)) for p in subjects}
+                                           | {(str(p), exact(o)) for p in others for o in s.objects(shape, p)})
+                    identity = json.dumps([query, prefixes, applicability], separators=(",", ":"))
+                    digest = hashlib.sha256(identity.encode()).hexdigest()[:12]
                     note(pack_name, label, f"SPARQL constraint not carried: {message} [query {digest}]")
                 else:
                     note(pack_name, label, f"sh:{str(predicate).rsplit('#', 1)[-1]} {source.describe(s, value)} not carried")

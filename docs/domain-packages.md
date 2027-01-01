@@ -197,3 +197,17 @@ with the proposed Kognita revision. The test compares the shipped inventory,
 the PWM map projected onto converted terms and the external claims, then runs
 the report CLI. When any input changes, review the mapping and uncovered
 constraints together and update the pin and inventory in the same PR.
+
+### Reviewing omitted query claims after a target change
+
+The report lists terms without a claim under `unclaimed_terms` and keeps
+unclaimed constraints in `no_known_control`. A named shape can change its
+target without changing its SPARQL text. The converter now includes declared
+targets and implicit class targets in the query identifier input, in stable
+order. Rebuild external conversions before relying on this distinction.
+
+The identifier format change regenerates all 143 query fingerprints across
+the two built-in reports. No built-in private-banking claim cites a query.
+When an external claims file uses an old `query:` identifier, review the
+query and its applicable targets again before using the new identifier.
+The generated ontology packs themselves are unchanged.
