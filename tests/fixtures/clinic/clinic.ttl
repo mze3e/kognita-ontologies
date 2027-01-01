@@ -1,0 +1,21 @@
+@prefix c: <https://example.org/clinic#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Invented for this test. It copies no healthcare terminology.
+<https://example.org/clinic> a owl:Ontology ; owl:versionInfo "1.0" .
+
+c:Patient a owl:Class .
+c:Clinician a owl:Class .
+c:Consent a owl:Class, sh:NodeShape ;
+    sh:property [ sh:path c:carePurpose ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "CARE" "RESEARCH" ) ] .
+c:Recommendation a owl:Class, sh:NodeShape ;
+    sh:property [ sh:path c:advice ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+c:carePurpose a owl:DatatypeProperty ; rdfs:domain c:Consent ; rdfs:range xsd:string .
+c:advice a owl:DatatypeProperty ; rdfs:domain c:Recommendation ; rdfs:range xsd:string .
+c:givenBy a owl:ObjectProperty ; rdfs:domain c:Consent ; rdfs:range c:Patient .
+c:assignedTo a owl:ObjectProperty ; rdfs:domain c:Clinician ; rdfs:range c:Patient .
+c:approvedBy a owl:ObjectProperty ; rdfs:domain c:Recommendation ; rdfs:range c:Clinician .

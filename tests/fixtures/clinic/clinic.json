@@ -1,0 +1,5 @@
+{
+ "layout": {"graph": ["clinic.ttl"], "shapes": ["clinic.ttl"], "namespace": "https://example.org/clinic#"},
+ "packs": {"kognita-clinic-ontology": {"modules": ["main"]}},
+ "classification_floors": {"default": "confidential"}
+}

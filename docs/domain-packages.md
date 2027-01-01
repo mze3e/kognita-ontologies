@@ -133,7 +133,7 @@ Keep it small, with invented data and three controls:
 
 It passes if all three work with a pack and facts alone, and no healthcare word is added to Kognita's engine or to Kognos. Anything that needs engine code shows where the engine is not yet general.
 
-The source ontology is still to be chosen, on license and on whether it includes SHACL or similar rules.
+The source ontology is still to be chosen, on license and on whether it includes SHACL or similar rules. Until then, `tests/fixtures/clinic` holds an invented one that copies no healthcare terminology, and `tests/test_clinic.py` converts it and checks notes with Kognos. The control packs are tested in Kognita.
 
 ## Packaging
 
