@@ -62,6 +62,24 @@ def claims_of(folder):
     return {f"{meta['name']}/{rule}": covers.get(rule, []) for rule in sorted(rules)}
 
 
+def apply_external(path, ontology, controls):
+    """Require a complete inventory for exactly one supplied pack."""
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    name = data.get("name")
+    if not isinstance(name, str) or not name or "/" in name or data.get("ontology") != ontology:
+        raise SystemExit(f"{path}: expected a control pack name and ontology {ontology}")
+    covers = checked(data.get("covers"), path)
+    incoming = {f"{name}/{rule}": names for rule, names in covers.items()}
+    existing = {r: names for r, names in controls.items() if r.startswith(name + "/")}
+    if not existing or existing.keys() != incoming.keys():
+        delta = ", ".join(sorted(existing.keys() ^ incoming.keys()))
+        raise SystemExit(f"{path}: control inventory mismatch for {name}: {delta}")
+    for rule, names in existing.items():
+        if names and set(names) != set(incoming[rule]):
+            raise SystemExit(f"{path}: conflicting claims for {rule}")
+    return incoming
+
+
 def claims_of_engine(path):
     covers = checked(tomllib.loads(path.read_text(encoding="utf-8")).get("covers"), path)
     return {f"engine/{rule}": names for rule, names in covers.items()}
@@ -109,6 +127,7 @@ def main():
     parser.add_argument("--ontology", required=True, help="a pack name in this repository, or a pack file")
     parser.add_argument("--not-carried", type=Path, help="default: not_carried.json beside the pack file, or in tools/")
     parser.add_argument("--controls", type=Path, nargs="*", default=[], help="control pack folders")
+    parser.add_argument("--control-covers", type=Path, help="external claims for one supplied control pack")
     parser.add_argument("--engine", type=Path, help="claims for rules that Kognita enforces in code")
     parser.add_argument("--map", type=Path, help="Kognita's kognita-pwm-map.json")
     parser.add_argument("--json", action="store_true", help="print the whole report")
@@ -120,12 +139,19 @@ def main():
     lines = json.loads(lost.read_text(encoding="utf-8")).get(pack["name"])
     if lines is None:
         raise SystemExit(f"{lost} has no list for {pack['name']}")
-    claims = claims_of_engine(args.engine) if args.engine else {}
+    claims = {}
     for folder in args.controls:
         new = claims_of(folder)
         if claims.keys() & new.keys():
             raise SystemExit(f"{folder}: this control pack was given twice")
         claims |= new
+    if args.control_covers:
+        claims |= apply_external(args.control_covers, pack["name"], claims)
+    if args.engine:
+        engine = claims_of_engine(args.engine)
+        if claims.keys() & engine.keys():
+            raise SystemExit("control pack collides with engine claims")
+        claims |= engine
     result = report(pack, lines, claims, claims_of_map(args.map) if args.map else ())
     if args.json:
         print(json.dumps(result, indent=1))

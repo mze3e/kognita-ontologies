@@ -1,0 +1,20 @@
+name = "private-banking"
+ontology = "kognita-pwm-full-ontology"
+
+[covers]
+booking-center = ["BookingCenter", "ClientRelationship", "CrossBorderRule", "bookingCenterCode", "isBookedAt", "jurisdictionCode"]
+client-ai-disclosure = ["ClientCommunication", "aiDisclosureGiven"]
+client-communication = ["ClientCommunication"]
+client-communication-content = ["ClientCommunication"]
+client-domicile = ["CrossBorderRule", "clientDomicileCode", "domicileCountry", "residenceCountry"]
+concentration = ["ConcentrationLimit", "InvestmentRestriction", "hasRestriction", "limitValue"]
+contact-frequency = ["Portfolio"]
+cross-border-solicitation = ["CrossBorderRule", "appliesToActivity", "permitted"]
+kyc-onboarding = ["CustomerDueDiligence"]
+mandate = ["InvestmentRestriction", "Mandate", "governedByMandate", "hasRestriction", "usesMandate"]
+product-eligibility = ["ApprovedProductList", "appliesToProduct"]
+relationship-manager = ["ClientRelationship", "CoverageAssignment", "RelationshipManager", "assignedRelationshipManager", "coversRelationship"]
+research-distribution = ["CrossBorderRule", "ResearchPublication", "appliesToActivity"]
+rm-location = ["CrossBorderRule", "RelationshipManager", "jurisdictionCode"]
+suitability = ["SuitabilityAssessment", "productRiskLevel"]
+suitability-report = ["SuitabilityReport"]
