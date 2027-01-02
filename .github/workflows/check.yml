@@ -14,7 +14,9 @@ jobs:
           commit=$(python3 -c "import json; print(json.load(open('src/kognita_ontologies/packs/kognita-agov-ontology.json'))['source']['commit'])")
           git clone -q https://github.com/mze3e/kognita ../kognita
           git -C ../kognita checkout -q "$commit"
-          git clone -q --depth 1 https://github.com/mze3e/kognos ../kognos
+          git init -q ../kognos
+          git -C ../kognos fetch -q --depth 1 https://github.com/mze3e/kognos b541386b8ea7e260f8c66b02adf8d79fa4e4414b
+          git -C ../kognos checkout -q --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -25,7 +27,18 @@ jobs:
           echo "c2f56d581510602668e3d85e89b01d3ba16efc7b50afd288441c0eb7fbef16f6  $(ls ../brick-wheel/*.whl)" | sha256sum -c
           mkdir -p ../brick
           unzip -p ../brick-wheel/*.whl brickschema/ontologies/1.4/Brick.ttl > ../brick/Brick.ttl
+      - name: Check out the public control inventory separately from the converter source
+        uses: actions/checkout@v4
+        with:
+          repository: mze3e/kognita
+          ref: a2bdee4bd1ee36b0a5c75b53dcc9a47f2d5975df
+          path: control-source
+          sparse-checkout: |
+            src/kognita/packs/data/private-banking
+            docs/ontology/pwm/mapping
+          persist-credentials: false
       - run: python -m pytest -q
         env:
           KOGNITA_CHECKOUT: ../kognita
+          KOGNITA_CONTROLS_ROOT: control-source
           BRICK_DIR: ../brick

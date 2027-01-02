@@ -133,7 +133,7 @@ Keep it small, with invented data and three controls:
 
 It passes if all three work with a pack and facts alone, and no healthcare word is added to Kognita's engine or to Kognos. Anything that needs engine code shows where the engine is not yet general.
 
-The source ontology is still to be chosen, on license and on whether it includes SHACL or similar rules.
+The source ontology is still to be chosen, on license and on whether it includes SHACL or similar rules. Until then, `tests/fixtures/clinic` holds an invented one that copies no healthcare terminology, and `tests/test_clinic.py` converts it and checks notes with Kognos. The control packs are tested in Kognita.
 
 ## Packaging
 
@@ -165,3 +165,82 @@ Agreed by the owner on 26 December 2026.
 3. **Where does the private-banking pack live?** Decided: keep the copy in Kognita until this package is released, then move it once. Two live copies would drift apart.
 4. **Should there be an agent governance control pack?** Decided: not yet. Kognita already enforces much of that domain in code, so run the coverage report first and write rules only for real gaps.
 5. **How is the approver authenticated?** Kognita has no authenticated approver today. Its approval functions and breaker commands accept a typed name, so one person, or an agent with a shell, could supply both names for a two-person approval. Step 5 must add one. Decided: each approver signs the `content_hash` and the change they were shown, with a key only they hold. The alternative is an identity supplied by the host's own sign-in. Either way, the two people must differ.
+
+### Review the shipped private-banking inventory
+
+Run this from the ontology checkout beside Kognita.
+
+```sh
+python tools/coverage.py --ontology kognita-pwm-full-ontology \
+  --controls ../kognita/src/kognita/packs/data/private-banking \
+  --control-covers controls/private-banking.toml --json
+```
+
+The external file contains claims only. Kognita remains the sole source of
+the live policy until the planned package release. The report checks the
+pack name, exact rule inventory, ontology and compatibility with any
+inline claims. A change to policy meaning still needs human review.
+
+The initial inventory takes the private-banking entries from Kognita's
+`docs/ontology/pwm/mapping/kognita-pwm-map.json` and keeps only converted
+terms. Two links to `CrossBorderActivityScheme` remain outside the converted
+vocabulary. The 16 controls name 32 terms. They claim no individual omitted
+constraint, so all 868 omitted constraints remain without known coverage.
+Use the original `--map` separately to review the wider, unfiltered mapping.
+
+### Synchronize control changes
+
+The coverage job uses Kognita revision `a2bdee4bd1ee36b0a5c75b53dcc9a47f2d5975df`.
+Use a separate checkout from the older ontology conversion source. Run
+`KOGNITA_CONTROLS_ROOT=../kognita python -m pytest -q tests/test_coverage.py`
+with the proposed Kognita revision. The test compares the shipped inventory,
+the PWM map projected onto converted terms and the external claims, then runs
+the report CLI. When any input changes, review the mapping and uncovered
+constraints together and update the pin and inventory in the same PR.
+
+### Reviewing omitted query claims after a target change
+
+The report lists terms without a claim under `unclaimed_terms` and keeps
+unclaimed constraints in `no_known_control`. A named shape can change its
+target without changing its SPARQL text. The converter now includes declared
+targets and implicit class targets in the query identifier input, in stable
+order. Rebuild external conversions before relying on this distinction.
+
+The identifier format change regenerates all 143 query fingerprints across
+the two built-in reports. No built-in private-banking claim cites a query.
+When an external claims file uses an old `query:` identifier, review the
+query and its applicable targets again before using the new identifier.
+The generated ontology packs themselves are unchanged.
+
+### Rehearse the banking move without activating it
+
+The preview is a partial projection for offline comparison. Never register
+or activate it. Kognita still ships and runs the sole complete pack. From
+this checkout with the pinned public controls checkout alongside it, run
+
+```sh
+work=$(mktemp -d)
+python tools/stage_banking.py ../kognita "$work/preview"
+python tools/coverage.py --ontology kognita-pwm-full-ontology --controls "$work/preview" --json
+```
+
+The external plan in `controls/private-banking-preview.toml` names ten
+portable rule inputs and their types. The tool copies each corresponding
+policy and scenario unchanged into a fresh directory. It includes the
+term claims and omits client and product tables. The host test supplies
+fictional facts from `tests/fixtures/fictional-discussion.toml`. The staging
+command checks all 32 original paths against the declared inventory.
+It does not compute suitability or look up a customer's records.
+
+Six rules stay outside this projection. Contact frequency needs its window
+and count semantics. KYC onboarding, suitability reports and client
+communication need the existing human workflows. Communication content
+and AI disclosure need the existing checks at delivery. Every live rule
+remains in force, including these six.
+
+Before relocation, reproduce all sixteen rules and their scenarios against
+the exact candidate package, compare ordinary decisions and citations with
+the shipped pack, and prepare one coordinated consumer switch after the
+package release is approved. Keep the complete original pack available for
+rollback. Discarding the temporary directory ends this rehearsal. The
+preview cannot serve as the release artifact.

@@ -57,6 +57,17 @@ kognos validate --pack build/kognita-brick-ontology.json ...
 - The pack records the SHA-256 of each file read.
 - A pack name must have the form `kognita-<domain>-ontology`, because Kognos accepts no other yet.
 
+### Which rules have no control
+
+`tools/coverage.py` lists the ontology terms and left-out rules that have a claimed control in Kognita, and those that have none:
+
+```sh
+python tools/coverage.py --ontology kognita-pwm-full-ontology --controls path/to/control-pack \
+    --map ../kognita/docs/ontology/pwm/mapping/kognita-pwm-map.json
+```
+
+A control pack makes its claims in `[covers]` in `pack.toml`. Each left-out rule has an identifier, such as `query:a8c7aaf86c1a`, which changes when the rule changes, so an old claim stops the report. A claim is its author's word, not proof, and a claim on a term does not cover the rules on that term.
+
 ### OWL restrictions
 
 A restriction stated on a class, as a superclass or an equivalent class, also applies to its subclasses.
@@ -73,3 +84,13 @@ A large ontology makes a large pack. Brick 1.4 gives 1,507 classes and a 9 MB fi
 ## Other packs
 
 Kognos also loads a pack from a plain JSON file, and from any installed package that registers a `kognos.ontology_packs` entry point. A JSON file is only data. Installing a package runs its code, so install packs only from sources you trust.
+
+### Integration order for immutable ontology collections
+
+Land kognita-ontologies #5 before Kognos #16. The converter tests accept
+both list and tuple collections and compare every class in order. #4 also
+contains those compatibility assertions so its checks can run independently.
+Land #4 before #6, then #7 after #6. Each workflow checks the exact Kognos #16 revision
+`b541386b8ea7e260f8c66b02adf8d79fa4e4414b`. Keep the ontology conversion
+source at the commit recorded in the generated pack. The coverage inventory
+has its own input revision because shipped controls evolve separately.

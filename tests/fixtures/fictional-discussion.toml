@@ -1,0 +1,15 @@
+principal = "example-adviser"
+purpose = "CLIENT_DISCUSSION"
+tool = "discuss_product"
+
+[facts]
+booking_center = "SG"
+client_domicile = "SG"
+rm_location = "SG"
+solicitation = "permitted"
+research_distribution = "permitted"
+product_eligible = true
+suitable = true
+within_mandate = true
+within_concentration = true
+relationship_manager = "example-adviser"
