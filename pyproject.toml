@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kognita-ontologies"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Ontology packs for Kognos, generated from the Kognita OWL and SHACL sources"
 readme = "README.md"
 license = "MIT"
