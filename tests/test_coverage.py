@@ -99,6 +99,15 @@ def test_a_rule_in_an_indented_list_is_found(files):
     assert result["claimed_terms"] == {"Loan": ["loans/in-a-list"]}
 
 
+def test_an_id_inside_a_block_scalar_is_not_a_rule(files):
+    (files[0] / "loans" / "policy" / "late.yaml").write_text(
+        "id: late\ndescription: |\n  id: phantom\n  still indented\nseverity: high\n")
+    result = files[1]('[covers]\nphantom = ["Loan"]\n')
+    assert result.returncode != 0 and "rules the pack does not have: phantom" in result.stderr
+    result = json.loads(files[1]('[covers]\nlate = ["Loan"]\n', "--json").stdout)
+    assert result["claimed_terms"] == {"Loan": ["loans/late"]}
+
+
 def test_external_inventory(files):
     root, run = files
     sidecar = root / "claims.toml"

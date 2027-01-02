@@ -60,6 +60,7 @@ def test_records_keep_their_floor_and_consent_names_a_purpose(built):
 @pytest.mark.parametrize("kind, start, end, ok", [
     ("approvedBy", "Recommendation", "Clinician", True), ("approvedBy", "Recommendation", "Patient", False),
     ("assignedTo", "Clinician", "Patient", True), ("givenBy", "Consent", "Clinician", False),
+    ("givenBy", "Consent", "Patient", True),
 ])
 def test_links_join_only_the_right_kinds(built, kind, start, end, ok):
     pack = ontology.load_ontology_pack(built[0])

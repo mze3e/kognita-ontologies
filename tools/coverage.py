@@ -27,6 +27,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERY = re.compile(r"\[query ([0-9a-f]{12})\]$")
+ID_LINE = re.compile(r"^\s*(?:-\s+)?id:\s*[\"']?([^\"'\s#]+)")
+BLOCK_SCALAR_OPEN = re.compile(r":\s*[|>][+-]?\d*\s*(?:#.*)?$")
+
+
+def rule_ids(text):
+    """The ``id:`` keys of a policy file, without a YAML parser.
+
+    Line-based, not a single regex over the whole text: a line that only looks
+    like ``id: ...`` because it sits inside a block scalar (``key: |`` or
+    ``key: >``, indented under the key that opened it) is skipped rather than
+    counted as a rule.
+    """
+    ids, block_indent = set(), None
+    for line in text.splitlines():
+        if block_indent is not None:
+            if line.strip() == "" or len(line) - len(line.lstrip(" ")) > block_indent:
+                continue
+            block_indent = None
+        match = ID_LINE.match(line)
+        if match:
+            ids.add(match.group(1))
+        elif BLOCK_SCALAR_OPEN.search(line):
+            block_indent = len(line) - len(line.lstrip(" "))
+    return ids
 
 
 def constraint_id(line):
@@ -54,7 +78,7 @@ def claims_of(folder):
     rules = set()
     for path in sorted((folder / "policy").rglob("*.y*ml")):
         if ".scenarios." not in path.name:
-            rules |= set(re.findall(r"^\s*(?:-\s+)?id:\s*[\"']?([^\"'\s#]+)", path.read_text(encoding="utf-8"), re.M))
+            rules |= rule_ids(path.read_text(encoding="utf-8"))
     covers = checked(meta.get("covers", {}), folder)
     missing = sorted(set(covers) - rules)
     if missing:
